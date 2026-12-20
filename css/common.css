@@ -78,7 +78,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .home-hero h1 { font-size: clamp(28px, 6.1vw, 39px); letter-spacing: .035em; margin: 18px 0 10px; }
 .hero-copy { font-size: clamp(15px, 3.75vw, 18px); line-height: 1.75; }
 .hero-illustration { display:flex; position:relative; align-items:center; justify-content:center; gap:6px; margin:7px auto 3px; max-width:460px; }
-.hero-illustration .art { position:relative; width:min(290px,66vw,calc(100% - 76px)); top: 15px; margin-block:3px -10px; }
+.hero-illustration .art { position:relative; width:min(290px,66vw,calc(100% - 76px)); top: 15px; margin-block:3px -10px; background-position-x:66%; }
 .scene-sparkles { position:absolute; inset:0; pointer-events:none; }
 .scene-sparkle {
   position:absolute; display:block; aspect-ratio:1; width:clamp(13px,4.2vw,26px);
@@ -215,6 +215,13 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
   .date-nav { gap:4px; }
   .fortune-label { margin-top:24px; }
   .timeline { margin-top:28px; }
+}
+/* Keep enough breathing room around labels on very narrow phones. */
+@media (max-width: 360px) {
+  .zodiac-card, .sign-footer .zodiac-card { font-size:13px; }
+  .sign-footer .zodiac-list { gap:8px; }
+  .category-switch { gap:5px; }
+  .category-switch button { font-size:12px; padding-inline:4px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
 .planet-art:empty { display:none; }
