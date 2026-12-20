@@ -1,0 +1,143 @@
+name: Build and publish Pages
+
+# First launch (only after approval):
+# Settings > Pages > Build and deployment > Source: GitHub Actions.
+# Settings > Secrets and variables > Actions > Variables:
+# PAGES_RELEASE_ENABLED = true.
+# Then run this workflow on main with publish=true, or push the next main commit.
+# The custom domain is set separately in Settings > Pages.
+# Supported ephemeris years: 2026 and 2027. Extend and validate before coverage ends.
+
+on:
+  push:
+    branches:
+      - main
+      - validation/precomputed-skyfield
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish to GitHub Pages (main and release enabled only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Generate, package and test public site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check generated HTML and SEO files
+        run: node scripts/generate-sign-pages.mjs --check
+
+      - name: Install pinned astronomy dependencies
+        run: python -m pip install skyfield==1.53 numpy==2.2.6 scipy==1.15.3 jplephem==2.23 sgp4==2.24
+
+      - name: Download and verify JPL DE440s
+        run: |
+          curl --fail --location --retry 3 -o de440s.bsp https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp
+          echo 'c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2  de440s.bsp' | sha256sum --check
+
+      - name: Generate 2026 and 2027 ephemerides
+        shell: bash
+        run: |
+          set -euo pipefail
+          for year in 2026 2027; do
+            python scripts/generate_ephemeris.py --year "$year" --kernel de440s.bsp --output "data/ephemeris/$year"
+          done
+
+      - name: Assemble public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- _site
+          mkdir -p _site/{css,assets,engine,config,data/ephemeris/{2026,2027}}
+          cp index.html privacy.html {aries,taurus,gemini,cancer,leo,virgo,libra,scorpio,sagittarius,capricorn,aquarius,pisces}.html _site/
+          cp favicon.ico robots.txt sitemap.xml _site/
+          cp css/*.css _site/css/
+          cp assets/*.{webp,png,jpg} _site/assets/
+          cp engine/*.js _site/engine/
+          cp config/*.json _site/config/
+          for year in 2026 2027; do
+            cp "data/ephemeris/$year/"{manifest,positions,events}.json "_site/data/ephemeris/$year/"
+          done
+          # Only static website files are staged. No BSP, Python, tests or repository metadata.
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          for year in (2026, 2027):
+              directory = Path('_site/data/ephemeris') / str(year)
+              manifest = json.loads((directory / 'manifest.json').read_text())
+              assert manifest['year'] == year
+              assert manifest['schema_version'] == 1
+              assert manifest['kernel_sha256'] == 'c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2'
+              for name in ('positions.json', 'events.json'):
+                  assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == manifest['files'][name], name
+              print(f'{year}: generated ephemeris hashes verified')
+          PY
+          du -sh _site
+
+      - name: Run all integration tests against the actual public package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test_dir="$(mktemp -d)"
+          trap 'rm -rf "$test_dir"' EXIT
+          cp -a _site/. "$test_dir/"
+          mkdir "$test_dir/scripts"
+          cp package.json "$test_dir/"
+          cp scripts/test-{ephemeris-store.cjs,fortune-interpretations.mjs,json-schedule.mjs,fortune-page.mjs,love-fortune.mjs,work-fortune.mjs,money-fortune.mjs,four-category-review.mjs} "$test_dir/scripts/"
+          cd "$test_dir"
+          node scripts/test-ephemeris-store.cjs
+          for test in fortune-interpretations json-schedule fortune-page love-fortune work-fortune money-fortune four-category-review; do
+            node "scripts/test-$test.mjs"
+          done
+
+      - name: Save downloadable release preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-preview
+          path: _site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site/
+          retention-days: 1
+
+  deploy:
+    name: Publish checked site
+    needs: build
+    # The validation branch can never deploy. Enable the repository variable
+    # PAGES_RELEASE_ENABLED explicitly after the launch checklist is complete.
+    if: ${{ github.ref == 'refs/heads/main' && vars.PAGES_RELEASE_ENABLED == 'true' && (github.event_name == 'push' || inputs.publish == true) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
