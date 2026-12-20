@@ -45,6 +45,8 @@ async function assertPagePaths(html,path){
     assert.ok((await readFile(target)).length>0,"Missing asset or link: "+target.href);
   }
   assert.ok(html.includes('href="./css/common.css"'));
+  assert.ok(head.includes('<link rel="icon" href="./favicon.ico">'),"Missing ICO favicon "+path);
+  assert.ok(head.includes('<link rel="icon" type="image/png" sizes="96x96" href="./assets/favicon.png">'),"Missing PNG favicon "+path);
 }
 function assertFooter(html){
   const footer=html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0]??"";

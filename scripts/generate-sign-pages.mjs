@@ -47,6 +47,8 @@ const head=(base,pageTitle,description)=>`<!DOCTYPE html>
   <meta name="theme-color" content="#faf0df">
   <title>${pageTitle}</title>
   <meta name="description" content="${description}">
+  <link rel="icon" href="${base}favicon.ico">
+  <link rel="icon" type="image/png" sizes="96x96" href="${base}assets/favicon.png">
   <link rel="stylesheet" href="${base}css/common.css">
 </head>`;
 const home=`${head("./",homeTitle,homeDescription)}
