@@ -26,6 +26,9 @@ const policyLinks=[
 const gtmUrl="https://www.googletagmanager.com/gtm.js?id=GTM-WZ4XG399";
 const allowedExternalLinks=new Set([contactUrl,"https://p-birthday.net/",gtmUrl,...policyLinks]);
 const home=await readFile(new URL("index.html",root),"utf8");
+const ogp=await readFile(new URL("assets/ogp.jpg",root));
+assert.equal(ogp.readUInt16BE(0),0xffd8,"OGP artwork must be JPEG");
+assert.ok(ogp.length<1024*1024,"OGP artwork should remain lightweight");
 const stylesheet=new URL("css/common.css",root);
 const css=await readFile(stylesheet,"utf8");
 for(const match of css.matchAll(/url\("([^"]+)"\)/g)){
@@ -47,6 +50,16 @@ async function assertPagePaths(html,path){
   assert.ok(html.includes('href="./css/common.css"'));
   assert.ok(head.includes('<link rel="icon" href="./favicon.ico">'),"Missing ICO favicon "+path);
   assert.ok(head.includes('<link rel="icon" type="image/png" sizes="96x96" href="./assets/favicon.png">'),"Missing PNG favicon "+path);
+  const pageTitle=head.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description=head.match(/<meta name="description" content="([^"]+)">/)?.[1];
+  assert.ok(pageTitle && description,"Missing metadata "+path);
+  for(const [property,value] of Object.entries({"og:type":"website","og:locale":"ja_JP","og:site_name":"今日の星暦","og:title":pageTitle,"og:description":description,"og:url":"https://ozox.net/"+(path==="index.html"?"":path),"og:image":"https://ozox.net/assets/ogp.jpg","og:image:type":"image/jpeg","og:image:width":"1200","og:image:height":"630"})){
+    assert.ok(head.includes('<meta property="'+property+'" content="'+value+'">'),"Missing OGP metadata "+property+" at "+path);
+  }
+  assert.ok(head.includes('<meta name="twitter:card" content="summary_large_image">'));
+  assert.ok(head.includes('<meta name="twitter:image" content="https://ozox.net/assets/ogp.jpg">'));
+  assert.ok(head.includes('<meta property="og:image:alt" content="今日の星暦。'));
+
 }
 function assertFooter(html){
   const footer=html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0]??"";

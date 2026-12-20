@@ -19,6 +19,9 @@ const signs=[
   ["capricorn","♑","やぎ座"],["aquarius","♒","みずがめ座"],["pisces","♓","うお座"]
 ];
 const homeName="今日の星暦";
+const siteOrigin="https://ozox.net";
+const ogpImage=siteOrigin+"/assets/ogp.jpg";
+const ogpAlt="今日の星暦。星の流れを味方に、より豊かな一日を。時間別の無料12星座占い。";
 const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const homeTitle=homeName+"｜星の動きから今日の運勢を時間別に読み解く無料12星座占い";
 const homeDescription="今日の星暦は、星の動きから今日の運勢を時間別に読み解く無料の12星座占いです。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方や、一日の予定を立てるヒントをお届けします。";
@@ -31,7 +34,7 @@ const footer=base=>`<footer class="site-footer">
       <p class="footer-related"><a href="https://p-birthday.net/">無料12星座占いまとめ Petit Birthday</a></p>
       <p class="footer-copyright">© ${homeName}</p>
       <img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
-const head=(base,pageTitle,description)=>`<!DOCTYPE html>
+const head=(base,pageTitle,description,pagePath="")=>`<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
@@ -47,6 +50,22 @@ const head=(base,pageTitle,description)=>`<!DOCTYPE html>
   <meta name="theme-color" content="#faf0df">
   <title>${pageTitle}</title>
   <meta name="description" content="${description}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="${homeName}">
+  <meta property="og:title" content="${pageTitle}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${siteOrigin}/${pagePath}">
+  <meta property="og:image" content="${ogpImage}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${ogpAlt}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${pageTitle}">
+  <meta name="twitter:description" content="${description}">
+  <meta name="twitter:image" content="${ogpImage}">
+  <meta name="twitter:image:alt" content="${ogpAlt}">
   <link rel="icon" href="${base}favicon.ico">
   <link rel="icon" type="image/png" sizes="96x96" href="${base}assets/favicon.png">
   <link rel="stylesheet" href="${base}css/common.css">
@@ -79,7 +98,7 @@ const home=`${head("./",homeTitle,homeDescription)}
 </html>\n`;
 await emit(new URL("../index.html",import.meta.url),home);
 for(const [i,[slug,symbol,name]] of signs.entries()){
-  const page=`${head("./",name+"の今日の運勢・時間別占い｜"+homeName,name+"の今日の運勢を星の動きから時間別に読み解く無料占い。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方やおすすめの行動をご紹介します。")}
+  const page=`${head("./",name+"の今日の運勢・時間別占い｜"+homeName,name+"の今日の運勢を星の動きから時間別に読み解く無料占い。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方やおすすめの行動をご紹介します。",slug+".html")}
 <body data-sign="${slug}">
   <a class="skip-link" href="#main">運勢へ移動</a>
   <main class="paper" id="main">
@@ -138,7 +157,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
 
 // Privacy policy content is provisional until the owner confirms it.
 for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
-  const infoHead=head("./",name+"｜"+homeName,name+"のご案内。").replace("</head>",'  <meta name="robots" content="noindex">\n</head>');
+  const infoHead=head("./",name+"｜"+homeName,name+"のご案内。",slug+".html").replace("</head>",'  <meta name="robots" content="noindex">\n</head>');
   const infoPage=`${infoHead}
 <body>
   <main class="paper">
