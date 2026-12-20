@@ -23,10 +23,10 @@ const homeName="今日の星暦";
 const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const homeTitle=homeName+"｜星の動きから今日の運勢を時間別に読み解く無料12星座占い";
 const homeDescription="今日の星暦は、星の動きから今日の運勢を時間別に読み解く無料の12星座占いです。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方や、一日の予定を立てるヒントをお届けします。";
-const art=i=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${Math.floor(i/4)*20}%"></span>`;
+const art=(i,y=Math.floor(i/4)*20)=>`<span class="art" aria-hidden="true" style="--x:${i%4*100/3}%;--y:${y}%"></span>`;
 const grid=(base,current=-1)=>`<nav class="zodiac-list" aria-label="12星座一覧">${signs.map(([slug,,name],i)=>`<a class="zodiac-card" data-sign-link href="${base}${slug}.html"${i===current?' aria-current="page"':''}>${art(i)}<span>${name}</span></a>`).join("\n")}</nav>`;
 const sparkles='<div class="scene-sparkles" aria-hidden="true">'+Array.from({length:10},()=>'<span class="scene-sparkle"></span>').join("")+'</div>';
-const ornament='<div class="ornament" aria-hidden="true">✧</div>';
+const ornament=`<div class="ornament" aria-hidden="true">${art(23)}</div>`;
 const footer=base=>`<footer class="site-footer">
       <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${contactUrl}">お問合せ</a><span aria-hidden="true">｜</span></nav>
       <p class="footer-related"><a href="https://p-birthday.net/">無料12星座占いまとめ Petit Birthday</a></p>
@@ -57,9 +57,11 @@ const home=`${head("./",homeTitle,homeDescription)}
       ${ornament}
       <h1>${homeName}</h1>
       <p class="hero-copy">星の流れを味方に、<br>より豊かな一日を。</p>
-      <div class="hero-illustration" aria-hidden="true">${sparkles}${art(22)}</div>
+      <div class="hero-illustration" aria-hidden="true">${sparkles}${art(22,99.6)}</div>
+      <div class="hero-message">
       <p>今日の星暦は、運の良し悪しを伝えるのではなく、星の動きから時間帯ごとの特徴や過ごし方を読み解く占いサイトです。</p>
-      <p style="margin-top: 0.9em;">星の流れをヒントに、あなた自身で一日の予定を考え、日々の暮らしに活かしてみましょう。</p>
+      <p>星の流れをヒントに、あなた自身で一日の予定を考え、日々の暮らしに活かしてみましょう。</p>
+      </div>
     </header>
     <section id="sign-list" aria-labelledby="signListTitle">
       <h2 id="signListTitle" class="section-rule">12星座から選ぶ</h2>
