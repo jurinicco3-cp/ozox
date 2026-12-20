@@ -18,7 +18,6 @@ const signs=[
   ["libra","♎","てんびん座"],["scorpio","♏","さそり座"],["sagittarius","♐","いて座"],
   ["capricorn","♑","やぎ座"],["aquarius","♒","みずがめ座"],["pisces","♓","うお座"]
 ];
-const title="今日の星占い"; // 個別ページの名称はトップページ確認後に統一する。
 const homeName="今日の星暦";
 const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const homeTitle=homeName+"｜星の動きから今日の運勢を時間別に読み解く無料12星座占い";
@@ -78,7 +77,7 @@ const home=`${head("./",homeTitle,homeDescription)}
 </html>\n`;
 await emit(new URL("../index.html",import.meta.url),home);
 for(const [i,[slug,symbol,name]] of signs.entries()){
-  const page=`${head("./",name+"の運勢｜"+title,name+"の今の運勢と時間別の運勢。星の動き、過ごし方のヒント、おすすめの行動から一日の予定を考えましょう。")}
+  const page=`${head("./",name+"の今日の運勢・時間別占い｜"+homeName,name+"の今日の運勢を星の動きから時間別に読み解く無料占い。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方やおすすめの行動をご紹介します。")}
 <body data-sign="${slug}">
   <a class="skip-link" href="#main">運勢へ移動</a>
   <main class="paper" id="main">

@@ -62,6 +62,10 @@ for(const slug of slugs){
   assert.ok(home.includes('href="./'+slug+'.html"'));
   const html=await readFile(new URL(slug+".html",root),"utf8");
   assert.ok(html.includes('data-sign="'+slug+'"'));
+  const signName=html.match(/<h1>([^<]+)<\/h1>/)?.[1];
+  assert.ok(signName,"Missing sign heading "+slug);
+  assert.ok(html.includes("<title>"+signName+"の今日の運勢・時間別占い｜今日の星暦</title>"),"Incorrect title "+slug);
+  assert.ok(html.includes('name="description" content="'+signName+'の今日の運勢を星の動きから時間別に読み解く無料占い。総合運・恋愛対人運・金運・仕事運から、星の流れを味方につける過ごし方やおすすめの行動をご紹介します。"'),"Incorrect description "+slug);
   assert.ok(html.includes('href="./index.html"'));
   assert.ok(html.includes('src="./engine/fortune-page.js"'));
   assert.ok(html.includes('id="moneyCategory" aria-pressed="false">金運'));
