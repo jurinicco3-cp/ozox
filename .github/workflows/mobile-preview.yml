@@ -1,5 +1,5 @@
 name: Mobile layout preview
-# Read-only UI test of the approved static release package. No deployment job.
+# Read-only UI test of a validated static release package with the current branch CSS. No deployment job.
 on:
   push:
     branches: [validation/precomputed-skyfield]
@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: current-source
+          persist-credentials: false
       - name: Download validated Pages preview
         uses: actions/download-artifact@v4
         with:
@@ -25,6 +29,8 @@ jobs:
           path: public-site
           run-id: ${{ inputs.release_run_id || '50565374797' }}
           github-token: ${{ github.token }}
+      - name: Copy current stylesheet into validated preview
+        run: cp current-source/css/common.css public-site/css/common.css
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
