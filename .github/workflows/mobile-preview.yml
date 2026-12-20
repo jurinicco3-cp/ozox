@@ -1,0 +1,162 @@
+name: Mobile layout preview
+# Read-only UI test of the approved static release package. No deployment job.
+on:
+  push:
+    branches: [validation/precomputed-skyfield]
+    paths: ['.github/workflows/mobile-preview.yml']
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: 'Successful Build and publish Pages run ID'
+        required: true
+        default: '50565374797'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download validated Pages preview
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-preview
+          path: public-site
+          run-id: ${{ inputs.release_run_id || '50565374797' }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/mobile-tools" --no-package-lock --no-save playwright@1.51.1
+          if ! command -v google-chrome >/dev/null && ! command -v google-chrome-stable >/dev/null; then
+            "$RUNNER_TEMP/mobile-tools/node_modules/.bin/playwright" install --with-deps chromium
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+      - name: Render and test mobile pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p mobile-results
+          python -m http.server 4173 --bind 127.0.0.1 --directory public-site >"$RUNNER_TEMP/mobile-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          cat > "$RUNNER_TEMP/mobile-tools/test.cjs" <<'JS'
+          const {chromium} = require('playwright');
+          const {execFileSync} = require('node:child_process');
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const path = require('node:path');
+          const signs = ['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
+          const categories = ['overall','love','money','work'];
+          const widths = [320,375,390,430];
+          const results = [];
+          const issues = [];
+          const resultDir = path.resolve('mobile-results');
+          const base = 'http://127.0.0.1:4173/';
+          const selectors = '.category-switch button,.date-nav button,#viewDate,.planet-art,.planet-art .art,.planet-art .star-separator,.star-title,.star-meaning,.fortune-group p,.action-tag,.period summary,.summary-time,.summary-stars,.zodiac-card,.footer-links a,.footer-related';
+          async function inspect(page, label, width) {
+            const dimensions = await page.evaluate((sel) => {
+              const items = [...document.querySelectorAll(sel)].filter(el=>el.getClientRects().length && el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility !== 'hidden' && (!el.closest('details:not([open])') || el.closest('summary')));
+              const clipped = items.flatMap(el=>{
+                const r=el.getBoundingClientRect();
+                return r.left < -1 || r.right > document.documentElement.clientWidth+1 || el.scrollWidth > el.clientWidth+2
+                  ? [{selector:el.className || el.id || el.tagName,text:el.innerText?.trim().slice(0,60),left:r.left,right:r.right,scroll:el.scrollWidth,client:el.clientWidth}] : [];
+              });
+              return {viewport:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,media:matchMedia('(max-width:480px)').matches,clipped};
+            }, selectors);
+            const failures = [];
+            if (dimensions.viewport !== width || !dimensions.media) failures.push('incorrect mobile viewport');
+            if (dimensions.scroll > width+1) failures.push('page overflows horizontally');
+            if (dimensions.clipped.length) failures.push('text or control exceeds its bounds');
+            results.push({label,width,...dimensions,failures});
+            if(failures.length) issues.push({label,width,failures,clipped:dimensions.clipped});
+          }
+          async function screenshot(page, name) {
+            await page.evaluate(()=>document.fonts.ready);
+            await page.screenshot({path: path.join(resultDir,name+'.png'),fullPage:true,animations:'disabled'});
+          }
+          (async()=>{
+            let executablePath;
+            for (const command of ['google-chrome','google-chrome-stable']) {
+              try { executablePath=execFileSync('which',[command],{encoding:'utf8'}).trim(); break; } catch {}
+            }
+            const browser = await chromium.launch({headless:true,...(executablePath?{executablePath}:{})});
+            try {
+              for (const width of widths) {
+                const context=await browser.newContext({viewport:{width,height:844},screen:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,locale:'ja-JP',timezoneId:'Asia/Tokyo'});
+                // Disable external requests such as analytics during the test.
+                await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+                const page=await context.newPage();
+                await page.clock.setFixedTime(new Date('2026-12-20T10:00:00+09:00'));
+                page.on('pageerror',error=>issues.push({width,page:page.url(),error:error.message}));
+                await page.goto(base+'index.html');
+                await page.locator('.zodiac-card').last().waitFor();
+                assert.equal(await page.locator('.zodiac-card').count(),12);
+                await inspect(page,'HOME',width);
+                if(width===390||width===320) await screenshot(page,'home-'+width);
+                await page.goto(base+'privacy.html');
+                await inspect(page,'Privacy',width);
+                if(width===390) await screenshot(page,'privacy-390');
+                // Complete matrix at a common phone width; check small and wide widths
+                // on representative pages, including longer zodiac names.
+                for(const sign of width===390?signs:['aries','capricorn','sagittarius']){
+                  await page.goto(base+sign+'.html');
+                  await page.locator('#currentTimeFortune .star-title').waitFor({timeout:15000});
+                  await page.locator('#timeSchedule .period').first().waitFor();
+                  for(const category of categories){
+                    await page.locator('#'+category+'Category').tap();
+                    await page.waitForFunction(c=>document.querySelector('#'+c+'Category').getAttribute('aria-pressed')==='true',category);
+                    assert.equal(await page.locator('#currentTimeFortune .star-title').count(),1);
+                    await inspect(page,sign+'/'+category+'/collapsed',width);
+                    if(sign==='aries'&&(width===390||width===320&&category==='overall')){
+                      await screenshot(page,'aries-'+category+'-'+width);
+                    }
+                    await page.locator('#openAll').tap();
+                    assert.equal(await page.locator('#timeSchedule .period[open]').count(),await page.locator('#timeSchedule .period').count());
+                    await inspect(page,sign+'/'+category+'/expanded',width);
+                    await page.locator('#closeAll').tap();
+                    assert.equal(await page.locator('#timeSchedule .period[open]').count(),0);
+                  }
+                  await page.locator('#nextDay').tap();
+                  await page.locator('#returnToday').waitFor({state:'visible'});
+                  await page.locator('#timeSchedule .period').first().waitFor();
+                  assert.equal(await page.locator('#currentSection').isVisible(),false);
+                  await inspect(page,sign+'/tomorrow',width);
+                  await page.locator('#returnToday').tap();
+                  await page.locator('#currentTimeFortune .star-title').waitFor();
+                  assert.equal(await page.locator('#currentSection').isVisible(),true);
+                  if(sign==='aries'&&width===390){
+                    await page.locator('#overallCategory').tap();
+                    await page.locator('#timeSchedule .period summary').first().tap();
+                    await page.locator('#timeSchedule .period[open]').first().screenshot({path:path.join(resultDir,'aries-expanded-period-390.png'),animations:'disabled'});
+                  }
+                }
+                await context.close();
+              }
+            } finally {
+              await browser.close();
+              fs.writeFileSync(path.join(resultDir,'mobile-test-results.json'),JSON.stringify({count:results.length,issues,results},null,2));
+              console.log(JSON.stringify({count:results.length,issues},null,2));
+            }
+            assert.equal(issues.length,0,'Mobile layout issues detected');
+          })().catch(error=>{console.error(error);process.exitCode=1;});
+          JS
+          node "$RUNNER_TEMP/mobile-tools/test.cjs"
+      - name: Save mobile screenshots and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-layout-review
+          path: mobile-results/
+          if-no-files-found: error
+          retention-days: 7
