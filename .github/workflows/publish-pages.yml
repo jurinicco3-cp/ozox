@@ -101,7 +101,8 @@ jobs:
           trap 'rm -rf "$test_dir"' EXIT
           cp -a _site/. "$test_dir/"
           mkdir "$test_dir/scripts"
-          cp package.json "$test_dir/"
+          # The repository is dependency-free; set ESM mode only for the test harness.
+          printf '%s\n' '{"type":"module"}' > "$test_dir/package.json"
           cp scripts/test-{ephemeris-store.cjs,fortune-interpretations.mjs,json-schedule.mjs,fortune-page.mjs,love-fortune.mjs,work-fortune.mjs,money-fortune.mjs,four-category-review.mjs} "$test_dir/scripts/"
           cd "$test_dir"
           node scripts/test-ephemeris-store.cjs
