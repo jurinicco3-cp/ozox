@@ -14,6 +14,15 @@ globalThis.Date=class extends realDate{
 };
 const slugs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 const root=new URL("../",import.meta.url);
+const siteOrigin="https://ozox.net";
+const expectedUrls=[siteOrigin+"/",...slugs.map(slug=>siteOrigin+"/"+slug+".html")];
+const sitemap=await readFile(new URL("sitemap.xml",root),"utf8");
+assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+assert.ok(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
+assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),expectedUrls,"Sitemap must include only the 13 canonical indexable pages");
+const robots=await readFile(new URL("robots.txt",root),"utf8");
+assert.equal(robots,"User-agent: *\nAllow: /\n\nSitemap: https://ozox.net/sitemap.xml\n");
+
 const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const policyLinks=[
   "https://policies.google.com/privacy?hl=ja",
@@ -37,13 +46,21 @@ for(const match of css.matchAll(/url\("([^"]+)"\)/g)){
 async function assertPagePaths(html,path){
   const page=new URL(path,root);
   const head=html.match(/<head>[\s\S]*?<\/head>/)?.[0]??"";
+  const canonical=siteOrigin+"/"+(path==="index.html"?"":path);
+  const canonicals=[...head.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m=>m[1]);
+  assert.deepEqual(canonicals,[canonical],"Expected one canonical URL per page: "+path);
+  if(path!=="privacy.html"){
+    assert.ok(expectedUrls.includes(canonical),"Indexable page missing from sitemap: "+path);
+    assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(head),"Public page must not be noindexed: "+path);
+  }
+
   assert.equal(html.split(gtmUrl).length-1,1,"Exactly one GTM snippet: "+path);
   assert.ok(head.includes('<script async src="'+gtmUrl+'"></script>'),"GTM must load from head: "+path);
   assert.ok(head.includes("window.dataLayer = window.dataLayer || [];"));
   assert.ok(head.includes("function gtag(){dataLayer.push(arguments);}"));
   assert.ok(head.includes("gtag('js', new Date());"));
   for(const match of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-    if(match[1].startsWith("#")||allowedExternalLinks.has(match[1]))continue;
+    if(match[1].startsWith("#")||allowedExternalLinks.has(match[1])||match[1]===canonical)continue;
     const target=new URL(match[1],page);
     assert.ok((await readFile(target)).length>0,"Missing asset or link: "+target.href);
   }

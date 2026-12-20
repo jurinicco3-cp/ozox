@@ -50,6 +50,7 @@ const head=(base,pageTitle,description,pagePath="")=>`<!DOCTYPE html>
   <meta name="theme-color" content="#faf0df">
   <title>${pageTitle}</title>
   <meta name="description" content="${description}">
+  <link rel="canonical" href="${siteOrigin}/${pagePath}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="${homeName}">
@@ -233,5 +234,21 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
   await emit(new URL("../"+slug+".html",import.meta.url),infoPage);
 }
 
-if(mismatches.length){console.error("Generated HTML differs:\n"+mismatches.join("\n"));process.exitCode=1;}
-else if(check)console.log("PASS: all 14 generated HTML pages match the template.");
+// Only the public, indexable pages belong in the sitemap. Date/category query
+// parameters are UI state, and the privacy policy is still awaiting review.
+const sitemapPaths=["",...signs.map(([slug])=>slug+".html")];
+const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapPaths.map(path=>`  <url><loc>${siteOrigin}/${path}</loc></url>`).join("\n")}
+</urlset>
+`;
+await emit(new URL("../sitemap.xml",import.meta.url),sitemap);
+const robots=`User-agent: *
+Allow: /
+
+Sitemap: ${siteOrigin}/sitemap.xml
+`;
+await emit(new URL("../robots.txt",import.meta.url),robots);
+
+if(mismatches.length){console.error("Generated site files differ:\n"+mismatches.join("\n"));process.exitCode=1;}
+else if(check)console.log("PASS: all 14 generated HTML pages, sitemap.xml and robots.txt match the template.");
