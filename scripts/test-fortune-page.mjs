@@ -35,7 +35,7 @@ const policyLinks=[
 const gtmUrl="https://www.googletagmanager.com/gtm.js?id=GTM-WZ4XG399";
 const allowedExternalLinks=new Set([contactUrl,"https://p-birthday.net/",gtmUrl,...policyLinks]);
 const home=await readFile(new URL("index.html",root),"utf8");
-const ogp=await readFile(new URL("assets/ogp.jpg",root));
+const ogp=await readFile(new URL("images/ogp.jpg",root));
 assert.equal(ogp.readUInt16BE(0),0xffd8,"OGP artwork must be JPEG");
 assert.ok(ogp.length<1024*1024,"OGP artwork should remain lightweight");
 const stylesheet=new URL("css/common.css",root);
@@ -66,15 +66,15 @@ async function assertPagePaths(html,path){
   }
   assert.ok(html.includes('href="./css/common.css"'));
   assert.ok(head.includes('<link rel="icon" href="./favicon.ico">'),"Missing ICO favicon "+path);
-  assert.ok(head.includes('<link rel="icon" type="image/png" sizes="96x96" href="./assets/favicon.png">'),"Missing PNG favicon "+path);
+  assert.ok(head.includes('<link rel="icon" type="image/png" sizes="96x96" href="./images/favicon.png">'),"Missing PNG favicon "+path);
   const pageTitle=head.match(/<title>([^<]+)<\/title>/)?.[1];
   const description=head.match(/<meta name="description" content="([^"]+)">/)?.[1];
   assert.ok(pageTitle && description,"Missing metadata "+path);
-  for(const [property,value] of Object.entries({"og:type":"website","og:locale":"ja_JP","og:site_name":"今日の星暦","og:title":pageTitle,"og:description":description,"og:url":"https://ozox.net/"+(path==="index.html"?"":path),"og:image":"https://ozox.net/assets/ogp.jpg","og:image:type":"image/jpeg","og:image:width":"1200","og:image:height":"630"})){
+  for(const [property,value] of Object.entries({"og:type":"website","og:locale":"ja_JP","og:site_name":"今日の星暦","og:title":pageTitle,"og:description":description,"og:url":"https://ozox.net/"+(path==="index.html"?"":path),"og:image":"https://ozox.net/images/ogp.jpg","og:image:type":"image/jpeg","og:image:width":"1200","og:image:height":"630"})){
     assert.ok(head.includes('<meta property="'+property+'" content="'+value+'">'),"Missing OGP metadata "+property+" at "+path);
   }
   assert.ok(head.includes('<meta name="twitter:card" content="summary_large_image">'));
-  assert.ok(head.includes('<meta name="twitter:image" content="https://ozox.net/assets/ogp.jpg">'));
+  assert.ok(head.includes('<meta name="twitter:image" content="https://ozox.net/images/ogp.jpg">'));
   assert.ok(head.includes('<meta property="og:image:alt" content="今日の星暦。'));
 
 }
@@ -86,7 +86,7 @@ function assertFooter(html){
   assert.ok(footer.includes('<a href="'+contactUrl+'">お問合せ</a><span aria-hidden="true">｜</span></nav>\n      <p class="footer-related"><a href="https://p-birthday.net/">無料12星座占いまとめ Petit Birthday</a></p>'),"Related site link must be on a separate line");
   assert.ok(!footer.includes("contact.html"),"Old contact page still linked");
   assert.ok(footer.includes('class="footer-copyright">© 今日の星暦</p>'));
-  assert.ok(footer.includes('src="./assets/footer-clouds.webp"'));
+  assert.ok(footer.includes('src="./images/footer-clouds.webp"'));
 }
 await assertPagePaths(home,"index.html");
 assertFooter(home);
@@ -112,7 +112,7 @@ for(const slug of slugs){
 for(const filename of ["privacy.html"]){
   const html=await readFile(new URL(filename,root),"utf8");
   assertFooter(html);
-  assert.ok(html.includes('name="robots" content="noindex"'),"Draft info page must not be indexed");
+  assert.ok(html.includes('name="robots" content="noindex"'),"Privacy policy must not be indexed");
   for(const term of ["個人情報の取得と利用目的","Cookie（クッキー）について","個人情報の管理","個人情報の第三者への提供","個人情報の開示・訂正・削除など","アクセス解析ツールについて","Googleの広告配信について","ホスティングサービスについて","お問い合わせ","プライバシーポリシーの変更","Googleフォーム","Google Analytics","Googleタグマネージャー","Google AdSense","現在は未導入です。","GitHub Pages"]){
     assert.ok(html.includes(term),"Missing policy content: "+term);
   }
@@ -120,6 +120,9 @@ for(const filename of ["privacy.html"]){
   for(const link of policyLinks)assert.ok(html.includes('href="'+link+'"'));
   assert.ok(!html.includes("Amazon"),"Unneeded Amazon policy");
   assert.ok(!html.includes("公開準備中です。"),"Placeholder policy still present");
+  assert.ok(html.includes("当サイト運営者の氏名、住所等については、ご本人からの求めに応じ、法令に従い遅滞なく回答いたします。"));
+  assert.ok(html.includes("ウェブビーコン"));
+  assert.ok(/最終更新日：\d{4}年\d{1,2}月\d{1,2}日<\/p>/.test(html),"Policy date must not be a draft");
   await assertPagePaths(html,filename);
 }
 assert.equal(parseDate("2026-02-30"),null);

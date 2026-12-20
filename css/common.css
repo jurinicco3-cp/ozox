@@ -17,7 +17,7 @@ body {
   margin: 0;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: linear-gradient(#fff8eb30,#fff8eb30), url("../assets/paper-texture.webp");
+  background-image: linear-gradient(#fff8eb30,#fff8eb30), url("../images/paper-texture.webp");
   background-repeat: repeat;
   background-size: 100% 100%, 620px 620px;
   font-family: var(--serif);
@@ -82,7 +82,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .scene-sparkles { position:absolute; inset:0; pointer-events:none; }
 .scene-sparkle {
   position:absolute; display:block; aspect-ratio:1; width:clamp(13px,4.2vw,26px);
-  background:url("../assets/celestial-atlas.webp") 100% 100% / 400% 600% no-repeat;
+  background:url("../images/celestial-atlas.webp") 100% 100% / 400% 600% no-repeat;
 }
 .scene-sparkle:nth-child(1) { top:13%; left:13%; width:17px; }
 .scene-sparkle:nth-child(2) { top:36%; left:2%; width:clamp(26px,6vw,37px); }
@@ -111,7 +111,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .zodiac-card:hover { border-color:var(--gold); background:rgba(255, 247, 232, .4); }
 .zodiac-card[aria-current="page"] { border-color:var(--ink); }
 .zodiac-card .art { width: min(100%, 144px); margin-bottom:-7px; }
-.art { display:block; aspect-ratio:1; flex-shrink:0; width: 72px; background-image: url("../assets/celestial-atlas.webp"); background-size: 400% 600%; background-position: var(--x,0%) var(--y,0%); background-repeat:no-repeat; }
+.art { display:block; aspect-ratio:1; flex-shrink:0; width: 72px; background-image: url("../images/celestial-atlas.webp"); background-size: 400% 600%; background-position: var(--x,0%) var(--y,0%); background-repeat:no-repeat; }
 .sign-heading { text-align:center; margin: 0 auto 15px; }
 .sign-heading .sign-symbol { display:block; font-family: Georgia, "DejaVu Sans", serif; font-size: 43px; line-height: 1.1; color:var(--ink-strong); }
 .sign-heading h1 { font-size:clamp(29px,6.5vw,38px); margin:2px 0; letter-spacing:.06em; }
@@ -126,7 +126,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .planet-scene { position:relative; max-width:540px; margin:0 auto; }
 .planet-art { display:flex; position:relative; align-items:center; justify-content:center; gap:clamp(3px,1.7vw,13px); margin:0 auto 6px; padding-inline:clamp(22px,5vw,42px); }
 .planet-art .art { width: clamp(78px,29vw,148px); flex-shrink:1; margin-block:-9px; }
-.planet-art .star-separator { color:var(--gold); font-size:0; width:28px; aspect-ratio:1; flex-shrink:0; background:url("../assets/celestial-atlas.webp") 100% 100% / 400% 600% no-repeat; }
+.planet-art .star-separator { color:var(--gold); font-size:0; width:28px; aspect-ratio:1; flex-shrink:0; background:url("../images/celestial-atlas.webp") 100% 100% / 400% 600% no-repeat; }
 .planet-scene .scene-sparkle:nth-child(1) { left:6%; top:4%; width:13px; }
 .planet-scene .scene-sparkle:nth-child(2) { left:0; top:32%; width:clamp(18px,4.7vw,27px); }
 .planet-scene .scene-sparkle:nth-child(3) { left:5%; top:68%; width:16px; }

@@ -67,11 +67,11 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf -- _site
-          mkdir -p _site/{css,assets,engine,config,data/ephemeris/{2026,2027}}
+          mkdir -p _site/{css,images,engine,config,data/ephemeris/{2026,2027}}
           cp index.html privacy.html {aries,taurus,gemini,cancer,leo,virgo,libra,scorpio,sagittarius,capricorn,aquarius,pisces}.html _site/
           cp favicon.ico robots.txt sitemap.xml _site/
           cp css/*.css _site/css/
-          cp assets/*.{webp,png,jpg} _site/assets/
+          cp images/*.{webp,png,jpg} _site/images/
           cp engine/*.js _site/engine/
           cp config/*.json _site/config/
           for year in 2026 2027; do

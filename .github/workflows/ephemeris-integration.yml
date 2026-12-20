@@ -2,7 +2,7 @@ name: Ephemeris integration
 on:
   push:
     branches: [validation/precomputed-skyfield]
-    paths: ['.github/workflows/ephemeris-integration.yml','engine/**','scripts/test-ephemeris-store.cjs','*.html','css/**','assets/**','scripts/generate-sign-pages.mjs','scripts/test-fortune-page.mjs','scripts/test-json-schedule.mjs','scripts/test-fortune-interpretations.mjs','scripts/test-love-fortune.mjs','scripts/test-work-fortune.mjs','scripts/test-money-fortune.mjs','scripts/test-four-category-review.mjs','config/**']
+    paths: ['.github/workflows/ephemeris-integration.yml','engine/**','scripts/test-ephemeris-store.cjs','*.html','css/**','images/**','scripts/generate-sign-pages.mjs','scripts/test-fortune-page.mjs','scripts/test-json-schedule.mjs','scripts/test-fortune-interpretations.mjs','scripts/test-love-fortune.mjs','scripts/test-work-fortune.mjs','scripts/test-money-fortune.mjs','scripts/test-four-category-review.mjs','config/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,7 +38,7 @@ jobs:
           path: |
             *.html
             css/
-            assets/
+            images/
             engine/*.js
             config/
             data/ephemeris/

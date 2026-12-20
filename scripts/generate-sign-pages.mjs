@@ -1,6 +1,6 @@
 // Generate static, crawlable sign links and one page per sign from a single template.
 import {mkdir,readFile,writeFile} from "node:fs/promises";
-// CSS is maintained independently; never write assets from this generator.
+// CSS is maintained independently; never write image files from this generator.
 const check=process.argv.includes("--check");
 const mismatches=[];
 async function emit(url,content){
@@ -20,7 +20,7 @@ const signs=[
 ];
 const homeName="今日の星暦";
 const siteOrigin="https://ozox.net";
-const ogpImage=siteOrigin+"/assets/ogp.jpg";
+const ogpImage=siteOrigin+"/images/ogp.jpg";
 const ogpAlt="今日の星暦。星の流れを味方に、より豊かな一日を。時間別の無料12星座占い。";
 const contactUrl="https://docs.google.com/forms/d/e/1FAIpQLSf4oqso0CBTu6oHB3b-g7Dwg9-cSUGjDglanIxSbTuHGSmj1A/viewform?usp=publish-editor";
 const homeTitle=homeName+"｜星の動きから今日の運勢を時間別に読み解く無料12星座占い";
@@ -33,7 +33,7 @@ const footer=base=>`<footer class="site-footer">
       <nav class="footer-links" aria-label="フッターナビゲーション"><a href="${base}index.html">HOME</a><span aria-hidden="true">｜</span><a href="${base}privacy.html">プライバシーポリシー</a><span aria-hidden="true">｜</span><a href="${contactUrl}">お問合せ</a><span aria-hidden="true">｜</span></nav>
       <p class="footer-related"><a href="https://p-birthday.net/">無料12星座占いまとめ Petit Birthday</a></p>
       <p class="footer-copyright">© ${homeName}</p>
-      <img class="footer-clouds" src="${base}assets/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
+      <img class="footer-clouds" src="${base}images/footer-clouds.webp" alt="" aria-hidden="true" width="1200" height="240"></footer>`;
 const head=(base,pageTitle,description,pagePath="")=>`<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -68,7 +68,7 @@ const head=(base,pageTitle,description,pagePath="")=>`<!DOCTYPE html>
   <meta name="twitter:image" content="${ogpImage}">
   <meta name="twitter:image:alt" content="${ogpAlt}">
   <link rel="icon" href="${base}favicon.ico">
-  <link rel="icon" type="image/png" sizes="96x96" href="${base}assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="${base}images/favicon.png">
   <link rel="stylesheet" href="${base}css/common.css">
 </head>`;
 const home=`${head("./",homeTitle,homeDescription)}
@@ -156,7 +156,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
   await emit(new URL("../"+slug+".html",import.meta.url),page);
 }
 
-// Privacy policy content is provisional until the owner confirms it.
+// Privacy policy approved by the owner; keep generated content in sync with the policy.
 for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
   const infoHead=head("./",name+"｜"+homeName,name+"のご案内。",slug+".html").replace("</head>",'  <meta name="robots" content="noindex">\n</head>');
   const infoPage=`${infoHead}
@@ -208,6 +208,7 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
         <h2>Googleの広告配信について</h2>
         <p>当サイトでは、第三者配信の広告サービス「Google AdSense（グーグル アドセンス）」の導入を予定しています。現在は未導入です。</p>
         <p>導入後は、Googleや第三者配信事業者が、当サイトや他のウェブサイトへの過去のアクセス情報などをもとに広告を配信するためにCookieを使用する場合があります。Googleの広告用Cookieにより、Googleとその広告配信パートナーは利用者の関心に合わせた広告を表示することがあります。</p>
+        <p>広告の配信や効果測定、不正防止のため、Googleや第三者の広告配信事業者・広告ネットワークが、Cookie、ウェブビーコン（閲覧情報などを取得する仕組み）、IPアドレス、端末やブラウザに関する情報などを利用し、広告の表示やクリックに関する情報を収集・利用する場合があります。これらの情報は、広告配信や効果測定のためにGoogleや広告配信パートナーの間で共有される場合があります。詳しくは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleのサービスを使用するサイトやアプリから収集した情報の利用について</a>をご覧ください。</p>
         <p>利用者は、<a href="https://myadcenter.google.com/">Google マイ アド センター</a>からパーソナライズド広告を無効にできます。また、第三者配信事業者によるパーソナライズド広告については、<a href="https://www.aboutads.info/">aboutads.info</a>で一部の事業者の広告用Cookieの使用を無効にできます。</p>
       </section>
 
@@ -218,6 +219,7 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
 
       <section>
         <h2>お問い合わせ</h2>
+        <p>当サイト運営者の氏名、住所等については、ご本人からの求めに応じ、法令に従い遅滞なく回答いたします。</p>
         <p>個人情報の取り扱いや本プライバシーポリシーに関するお問い合わせは、<a href="${contactUrl}">お問合せフォーム</a>よりご連絡ください。</p>
       </section>
 
@@ -225,7 +227,7 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
         <h2>プライバシーポリシーの変更</h2>
         <p>当サイトは、法令の改正やサービスの変更などに応じて、本プライバシーポリシーを見直し、必要に応じて変更します。変更後の内容はこのページに掲載します。</p>
       </section>
-      <p class="policy-updated">最終更新日：2026年12月19日（案）</p>
+      <p class="policy-updated">最終更新日：2026年12月20日</p>
     </section>
     ${footer("./")}
   </main>
@@ -235,7 +237,7 @@ for(const [slug,name] of [["privacy","プライバシーポリシー"]]){
 }
 
 // Only the public, indexable pages belong in the sitemap. Date/category query
-// parameters are UI state, and the privacy policy is still awaiting review.
+// parameters are UI state; the privacy policy is deliberately excluded from indexing.
 const sitemapPaths=["",...signs.map(([slug])=>slug+".html")];
 const sitemap=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
