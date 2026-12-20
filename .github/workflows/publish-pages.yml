@@ -4,7 +4,8 @@ name: Build and publish Pages
 # Settings > Pages > Build and deployment > Source: GitHub Actions.
 # Settings > Secrets and variables > Actions > Variables:
 # PAGES_RELEASE_ENABLED = true.
-# Then run this workflow on main with publish=true, or push the next main commit.
+# First publication requires an explicit workflow_dispatch on main with publish=true.
+# Main pushes build and test only until automatic deployment is enabled after launch.
 # The custom domain is set separately in Settings > Pages.
 # Supported ephemeris years: 2026 and 2027. Extend and validate before coverage ends.
 
@@ -12,7 +13,6 @@ on:
   push:
     branches:
       - main
-      - validation/precomputed-skyfield
   workflow_dispatch:
     inputs:
       publish:
@@ -127,9 +127,9 @@ jobs:
   deploy:
     name: Publish checked site
     needs: build
-    # The validation branch can never deploy. Enable the repository variable
-    # PAGES_RELEASE_ENABLED explicitly after the launch checklist is complete.
-    if: ${{ github.ref == 'refs/heads/main' && vars.PAGES_RELEASE_ENABLED == 'true' && (github.event_name == 'push' || inputs.publish == true) }}
+    # First publication is manual only. Main pushes build and test without deploying.
+    # Enable PAGES_RELEASE_ENABLED after the domain and launch checklist are complete.
+    if: ${{ github.ref == 'refs/heads/main' && vars.PAGES_RELEASE_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.publish == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
