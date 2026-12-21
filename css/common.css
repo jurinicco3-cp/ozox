@@ -170,7 +170,6 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .period summary::-webkit-details-marker { display:none; }
 .period summary::after { content:""; width:9px; height:9px; border-right:1.7px solid currentColor; border-bottom:1.7px solid currentColor; transform:rotate(45deg); justify-self:center; margin-bottom:4px; }
 .period[open] summary::after { transform:rotate(225deg); margin-top:4px; margin-bottom:0; }
-.period summary:hover { background:#fff9e9a0; }
 .period .summary-time { font-family:Georgia,var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; font-size:16px; font-weight:600; }
 .period .summary-stars { line-height:1.6; font-size:14px; overflow-wrap:anywhere; }
 .period .fortune-card { border-top:1px solid #dec9a0; margin:0 14px; padding:22px 0 25px; }
