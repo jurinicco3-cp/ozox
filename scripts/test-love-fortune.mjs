@@ -43,7 +43,7 @@ assert.ok(planned.action_ids.includes("planning")&&!planned.action_ids.includes(
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 let rawCount=0,shown=0,combined=0,voidCount=0,night=0,enjoyment=0,distinct=new Set();
 for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
-  const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs);
+  const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs,{semanticProse:false});
   // Regressions from the editorial review of the actual Aries timetable.
   if(day==="2026-12-19"){
     const dawn=selectPresentedFortune(schedule,0,new Date(day+"T05:00:00+09:00"),"love").periodAdvice;

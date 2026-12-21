@@ -270,6 +270,11 @@ function supportsNeighbour(short,neighbour,edge){
     // Only use the same lifestyle's already-validated application. Any
     // actual important change, even an unselected one, is left untouched.
     if(f.quiet!==edge.quiet||f.allInfluences.some(requiredBoundary))return false;
+    // Do not replace a reviewed semantic interpretation with another merely
+    // to hide a brief period: keep changed meanings and conditions intact.
+    if(f.periodAdvice.semanticTrace||advice.semanticTrace){
+      if(signature(f)!==signature(neighbour))return false;
+    }
     if(f.allInfluences.some(c=>requiredContext(c)&&f.periodAdvice.influenceIds.includes(c.id)&&!advice.influenceIds.includes(c.id)))return false;
     const active=new Map(f.allInfluences.map(c=>[c.id,c]));
     // All selected stars (and their action evidence) remain genuinely

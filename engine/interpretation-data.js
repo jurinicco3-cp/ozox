@@ -1,3 +1,4 @@
+import {compileSemanticProse} from "./semantic-prose.js";
 import {compileSemanticIntegration} from "./semantic-integration-data.js";
 import {compileSemanticProfiles} from "./semantic-data.js";
 // Version 1 dictionary contract: never substitute an unrelated interpretation.
@@ -118,9 +119,10 @@ export function createInterpretationIndex(configs) {
   }
   const semantic=compileSemanticProfiles(configs,{actions:actionMap,states:stateMap,aspects:aspectMap,planets,signs,aspectRules:aspects},blockedActionIds);
   const semanticIntegration=compileSemanticIntegration(configs.semanticIntegration,semantic.profiles,semantic.concepts,configs.fortuneCategories.categories);
+  const semanticProse=compileSemanticProse(configs.semanticProse,semantic.profiles,semanticIntegration,actionMap,blockedActionIds,quietActionIds);
   return {
     actions: actionMap, states: stateMap, aspects: aspectMap, planets, signs, aspectRules: aspects,
-    semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts, semanticIntegration,
+    semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts, semanticIntegration, semanticProse,
     integration: integration.rules,
     aspectId(bodies, aspectType) {
       const pair = pairMap.get([...bodies].sort().join("_"));

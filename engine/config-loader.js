@@ -20,7 +20,8 @@ const CONFIG_PATHS = {
   workInterpretations: "work-interpretations.json",
   moneyInterpretations: "money-interpretations.json",
   semanticAnnotations: "semantic-annotations.json",
-  semanticIntegration: "semantic-integration.json"
+  semanticIntegration: "semantic-integration.json",
+  semanticProse: "semantic-prose.json"
 };
 
 /**
@@ -73,7 +74,7 @@ export function validateConfigs(configs) {
     "scoringRules",
     "interpretationRules",
     "planetCombinations",
-    "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations", "semanticAnnotations", "semanticIntegration"
+    "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations", "semanticAnnotations", "semanticIntegration", "semanticProse"
   ];
 
   for (const key of requiredKeys) {

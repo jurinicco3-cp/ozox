@@ -1,3 +1,10 @@
+import {blockedActionIds,quietActionIds} from "../engine/interpretation-data.js";
+import {buildSemanticPlan} from "../engine/semantic-integration.js";
+import {renderSemanticAdvice,semanticHintSupportsAction,semanticQuietAllowed} from "../engine/semantic-prose.js";
+import {buildTimetableBlock} from "../engine/timetable-fortune.js";
+import {compileLoveEntries,buildLoveFortune} from "../engine/love-fortune.js";
+import {compileWorkEntries,buildWorkFortune} from "../engine/work-fortune.js";
+import {compileMoneyEntries,buildMoneyFortune} from "../engine/money-fortune.js";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import "../engine/ephemeris-store.js";
@@ -26,7 +33,7 @@ const stats=Object.fromEntries(Object.keys(fields).map(c=>[c,{raw:0,shown:0,brid
 let checks=0;
 for(const day of days){
   const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000);
-  const schedule=await buildJsonSchedule(store,a,b,configs);
+  const schedule=await buildJsonSchedule(store,a,b,configs,{semanticProse:false});
   for(const block of schedule.blocks)for(let sign=0;sign<12;sign++){
     const base=block.timetable[sign];
     for(const [category,key] of Object.entries(fields)){
@@ -146,3 +153,180 @@ console.log(JSON.stringify(stats));
 assert.ok(growthChecks>0,"known growth/curiosity case occurs in real schedules");
 assert.ok(semanticStats.common&&semanticStats.complement&&semanticStats.adjust);
 console.log("PASS semantic plans:",JSON.stringify({semanticChecks,semanticStats,usedRules:usedRules.size,growthChecks}));
+
+// Default semantic renderer: exhaustive source/combination tests and actual
+// 41-day display validation. The existing CI already runs this script.
+{
+process.env.TZ="Asia/Tokyo";
+globalThis.location={href:"https://test.invalid/oz/index.html"};
+globalThis.fetch=async p=>new Response(await fs.readFile(p));
+const configs=await loadConfigs("./config/"),index=createInterpretationIndex(configs);
+const categories=["overall","love","work","money"],fields={overall:"timetable",love:"loveTimetable",work:"workTimetable",money:"moneyTimetable"};
+const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
+const words=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
+const fixed=a=>[a.stars,a.meaning,a.guidance,a.ruleId,a.hint_label];
+const seenActions=new Set();
+const semanticStats=Object.fromEntries(categories.map(c=>[c,{raw:0,shown:0,empty:0,short:0,shortImportant:0,context:0,sourceOnly:0,quietFallback:0,integrated:0,maxHint:0}]));
+function verify(f,plan,advice,category){
+  const actual=new Map(f.allInfluences.map(c=>[c.id,c]));
+  assert.ok(advice.semanticTrace&&advice.meaning&&advice.guidance&&advice.hint);
+  assert.notEqual(advice.guidance,advice.hint);
+  assert.ok(!words.test(advice.meaning+advice.guidance+advice.hint));
+  assert.equal(advice.anchorId,plan.primary_id);
+  assert.deepEqual([...advice.influenceIds].sort(),plan.sources.map(s=>s.id).sort());
+  assert.deepEqual(advice.stars,advice.influenceIds.map(id=>actual.get(id).title));
+  assert.ok(f.allInfluences.filter(requiredContext).every(c=>advice.influenceIds.includes(c.id)));
+  assert.deepEqual(advice.semanticTrace.required_conditions,plan.required_conditions);
+  for(const s of plan.sources){
+    const p=index.semanticProfiles.get(s.interpretationId);
+    assert.ok(advice.meaning.includes(p.facets.explanation.text),s.interpretationId+" explanation preserved");
+    assert.ok(advice.semanticTrace.tendency.some(v=>v.source_id===s.id&&v.facet_ids.includes(p.facets.tendency.id)));
+    assert.ok(advice.semanticTrace.hint.some(v=>v.source_id===s.id&&v.facet_ids.includes(p.facets.application.id)));
+    const application=advice.semanticTrace.hint.find(v=>v.source_id===s.id).application;
+    if(application.kind==="literal_application"){
+      const recipe=configs.semanticProse.single_recipes.find(r=>r.id===application.recipe_id);
+      assert.ok(recipe&&recipe.cues.includes(application.quote)&&p.facets.application.text.includes(application.quote));
+      assert.ok(recipe.source_actions.some(id=>p.action_candidates.some(a=>a.id===id)));
+    }
+    if(s.role==="context"||!plan.rule_id)assert.ok(advice.guidance.includes(p.facets.tendency.text));
+  }
+  if(plan.rule_id)assert.ok(advice.guidance.includes(configs.semanticProse.integrations[plan.rule_id].guidance));
+  if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
+  assert.ok(advice.actions.length<=4);
+  for(const a of advice.actions){
+    seenActions.add(a.id);
+    assert.ok(a.categories.includes(category)&&!blockedActionIds.has(a.id)&&a.evidenceIds.length);
+    assert.ok(a.evidenceIds.every(id=>advice.influenceIds.includes(id)));
+    assert.deepEqual(a.sourceEvidence.map(e=>e.source_id),a.evidenceIds);
+    for(const e of a.sourceEvidence){
+      const p=index.semanticProfiles.get(actual.get(e.source_id).interpretationId);
+      assert.ok(e.facet_ids.includes(p.facets.application.id));
+      assert.ok(e.facet_ids.every(id=>p.facets.application.id===id||p.anchors.some(a=>a.id===id)));
+    }
+    assert.ok(semanticHintSupportsAction(advice.hint,a.id),a.id+" "+advice.hint);
+    if(f.quiet)assert.ok(semanticQuietAllowed(a.id,category,quietActionIds),a.id+" night");
+  }
+}
+const cand=id=>{
+  const p=index.semanticProfiles.get(id);
+  return {id:id+"@test",interpretationId:id,type:p.placement.kind,title:id,
+    evidence:{bodies:p.placement.bodies??[p.placement.body??"moon"],interval:{startTime:"2026-12-20T00:00:00Z",endTime:"2026-12-20T04:00:00Z"}},
+    strength:0.9,continuityStrength:0.9,linkedTo:null,theme_ids:p.legacy_tags.themes,direction_ids:p.legacy_tags.directions};
+};
+const fortune=(ids,quiet)=>({allInfluences:ids.map(cand),quiet,periodAdvice:{anchorId:ids[0]+"@test",influenceIds:ids.map(id=>id+"@test")}});
+function synthesized(ids,category,quiet){
+  const f=fortune(ids,quiet),p=buildSemanticPlan(f,category,index),a=renderSemanticAdvice(f,p,index);
+  verify(f,p,a,category);return a;
+}
+// All 480 source interpretations in all four categories and both lifestyles.
+let singles=0,syntheticEmpty=0;
+for(const id of index.semanticProfiles.keys())for(const category of categories){
+  const day=synthesized([id],category,false),night=synthesized([id],category,true);
+  assert.deepEqual(fixed(day),fixed(night),id+" "+category+" same sky");
+  singles+=2;syntheticEmpty+=Number(!day.actions.length)+Number(!night.actions.length);
+}
+// Every reviewed combination, not just the combinations that occur in a
+// limited sample of dates. Unrelated reviewed pairs must remain separate.
+let combinations=0;
+for(const r of index.semanticIntegration.rules.values())for(const category of r.categories){
+  const day=synthesized(r.member_ids,category,false),night=synthesized(r.member_ids,category,true);
+  assert.deepEqual(fixed(day),fixed(night),r.id+" "+category);
+  assert.equal(day.ruleId,r.mode==="separate"?"semantic:single":"semantic:"+r.id);
+  combinations+=2;
+}
+const growth=synthesized(["sun_jupiter:trine","residence:mercury:sagittarius"],"overall",false);
+assert.match(growth.guidance,/身につけてきたことに手応え/);assert.match(growth.guidance,/新しい知識や経験/);
+assert.doesNotMatch(growth.guidance,/集中|見直し/);
+const expression=synthesized(["mercury_jupiter:trine","sun_mercury:conjunction"],"work",false);
+assert.match(expression.guidance,/情報をつなげ/);assert.match(expression.guidance,/意見を言葉に/);
+assert.ok(expression.actions.some(a=>a.id==="interview_preparation"));
+const change=synthesized(["sun_uranus:square","residence:mars:aquarius"],"work",false);
+assert.match(change.guidance,/窮屈/);assert.match(change.guidance,/新しい方法/);assert.match(change.hint,/安全/);
+const separate=synthesized(["moon_mercury:square","uranus_neptune:sextile"],"overall",false);
+assert.equal(separate.influenceIds.length,1);assert.match(separate.hint,/読み返/);
+const inter=synthesized(["sun_mercury:conjunction"],"work",false);
+assert.ok(inter.actions.some(a=>a.id==="interview")&&inter.actions.some(a=>a.id==="interview_preparation"));
+const interNight=synthesized(["sun_mercury:conjunction"],"work",true);
+assert.deepEqual(interNight.actions.map(a=>a.id),["interview_preparation"]);
+const first=synthesized(["mercury_venus:sextile"],"love",false),firstNight=synthesized(["mercury_venus:sextile"],"love",true);
+assert.ok(first.actions.some(a=>a.id==="first_meeting"));assert.ok(!firstNight.actions.some(a=>a.id==="first_meeting"));
+for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
+// Conjunction, sextile, trine and the two tension aspects no longer reuse
+// a pair-wide category tendency: all use the source placement wording.
+const pairIds=new Set([...index.aspects.keys()].map(id=>id.split(":")[0]));
+for(const pair of pairIds)for(const category of categories){
+  const ids=[...index.aspects.keys()].filter(id=>id.startsWith(pair+":"));
+  const original=ids.map(id=>index.semanticProfiles.get(id).facets.tendency.text);
+  const visible=ids.map(id=>synthesized([id],category,false).guidance);
+  assert.deepEqual(visible,original);
+}
+function invalid(change){
+  const c=structuredClone(configs);change(c.semanticProse);
+  assert.throws(()=>createInterpretationIndex(c),/意味文章設定/);
+}
+invalid(d=>delete d.integrations["growth-curiosity"]);
+invalid(d=>d.single_overrides["sun_mercury:conjunction"].basis.hint+="改変");
+invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["contract"]);
+invalid(d=>d.single_overrides["sun_mercury:conjunction"].applications.work.quiet.actions=["interview"]);
+invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["reading","social_media_posting"]);
+const dates=[...new Set([...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
+let currentChecks=0,lifestyleChecks=0;
+const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
+const reviewExamples={};
+for(const day of dates){
+  const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs);
+  // Compare old and new astronomical/raw boundaries, not editorial cards.
+  if(["2026-12-19","2027-01-01","2027-12-15"].includes(day)){
+    const old=await buildJsonSchedule(store,a,b,configs,{semanticProse:false});
+    assert.deepEqual(schedule.events,old.events);assert.deepEqual(schedule.windows,old.windows);
+    assert.deepEqual(schedule.blocks.map(x=>[x.startTime,x.endTime]),old.blocks.map(x=>[x.startTime,x.endTime]));
+  }
+  for(const block of schedule.blocks){
+    // Alternate the lifestyle without moving the astronomical instant,
+    // then exercise the same primary-selection path that production uses.
+    const alt=buildTimetableBlock(block,configs,index,!block.timetable[0].quiet);
+    for(let sign=0;sign<12;sign++)for(const c of categories){
+      const f=block[fields[c]][sign],plan=block.semanticPlans[c][sign],ad=f.periodAdvice,st=semanticStats[c];
+      verify(f,plan,ad,c);st.raw++;
+      if(plan.rule_id)st.integrated++;
+      if(plan.sources.some(s=>s.role==="context"))st.context++;
+      const kind=ad.semanticTrace.hint[0].application.kind;
+      if(kind==="source_only")st.sourceOnly++;
+      if(kind==="quiet_planning_fallback")st.quietFallback++;
+      if(!ad.actions.length)st.empty++;
+      st.maxHint=Math.max(st.maxHint,ad.hint.length);
+      const alternate=c==="overall"?alt[sign]:c==="love"?buildLoveFortune(alt[sign],block,index,love):c==="work"?buildWorkFortune(alt[sign],block,index,work):buildMoneyFortune(alt[sign],block,index,money);
+      const alternatePlan=buildSemanticPlan(alternate,c,index);
+      const alternateAdvice=renderSemanticAdvice(alternate,alternatePlan,index);
+      assert.deepEqual(fixed(ad),fixed(alternateAdvice),day+" "+c+" "+sign+" same sky");
+      lifestyleChecks++;
+      if(plan.rule_id&&!reviewExamples[plan.rule_id+":"+c])reviewExamples[plan.rule_id+":"+c]={day,sign,stars:ad.stars,guidance:ad.guidance,hint:ad.hint,actions:ad.actions.map(a=>a.label)};
+    }
+  }
+  for(let sign=0;sign<12;sign++)for(const c of categories){
+    const periods=presentationFortunes(schedule,sign,c),st=semanticStats[c];
+    assert.equal(periods[0].startTime,schedule.startTime);assert.equal(periods.at(-1).endTime,schedule.endTime);
+    assert.deepEqual(periods.flatMap(p=>p.sourceFortunes),schedule.blocks.map(b=>b[fields[c]][sign]));
+    for(const [i,p] of periods.entries()){
+      st.shown++;
+      if(i)assert.equal(periods[i-1].endTime,p.startTime);
+      if(Date.parse(p.endTime)-Date.parse(p.startTime)<minimumAdviceMinutes*60000){
+        st.short++;if(p.sourceFortunes.some(f=>f.allInfluences.some(requiredBoundary)))st.shortImportant++;
+      }
+      for(const t of [Date.parse(p.startTime),Date.parse(p.endTime)-1]){
+        assert.deepEqual(selectPresentedFortune(schedule,sign,t,c).periodAdvice,p.periodAdvice);currentChecks++;
+      }
+      for(const f of p.sourceFortunes){
+        assert.deepEqual(fixed(p.periodAdvice),fixed(f.periodAdvice),"no displayed semantic changes hidden");
+        assert.equal(p.periodAdvice.hint,f.periodAdvice.hint);
+      }
+    }
+  }
+}
+assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");
+console.log("PASS: semantic single variants",singles,"reviewed combination variants",combinations,"synthetic single variants with no supported action",syntheticEmpty);
+console.log("PASS:",dates.length,"days; same-sky checks",lifestyleChecks,"current/timetable checks",currentChecks);
+console.log("Semantic display stats:",JSON.stringify(semanticStats));
+if(process.argv.includes("--sample"))console.log(JSON.stringify(reviewExamples,null,2));
+
+}

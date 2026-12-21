@@ -386,7 +386,7 @@ const store={
  calculatePositions(t){return {planets:Object.fromEntries(B.map((body,i)=>{const longitude=(((body==="mercury"?30:body==="venus"?45:15+i*29)+(body==="moon"?(t-day)/hour*0.5:0))%360+360)%360;return [body,{longitude,sign_index:Math.floor(longitude/30)}];}))};},
  retrograde(body,t){return body==="saturn"&&t>=transition;}
 };
-const schedule=await buildJsonSchedule(store,start,end,configs);
+const schedule=await buildJsonSchedule(store,start,end,configs,{semanticProse:false});
 const expected=buildTimeBlocks([...schedule.events,...schedule.adviceBoundaries,...[6,22].map(h=>({exactTime:iso(day+h*hour)})),...aspectWindows(store,start,end,configs).flatMap(w=>[{exactTime:w.startTime},{exactTime:w.endTime}])],{startTime:start,endTime:end,minimumBlockMinutes:0,mergeSimultaneousEvents:true});
 assert.deepEqual(schedule.blocks.map(b=>[b.startTime,b.endTime]),expected.map(b=>[b.startTime,b.endTime]));
 assert.ok(!("dailyPoints" in schedule));

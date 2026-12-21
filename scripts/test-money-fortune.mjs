@@ -49,7 +49,7 @@ const signature=f=>JSON.stringify([f.periodAdvice.stars,f.periodAdvice.meaning,f
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 let raw=0,shown=0,combined=0,night=0,voc=0,mixed=0,enjoyment=0;const distinct=new Set();
 for(const day of ["2026-12-11","2026-12-18","2026-12-19","2026-12-20","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
-  const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs);
+  const a=new Date(day+"T00:00:00+09:00"),b=new Date(+a+86400000),schedule=await buildJsonSchedule(store,a,b,configs,{semanticProse:false});
   for(const block of schedule.blocks){
     assert.equal(block.moneyTimetable.length,12);
     const alternate=buildTimetableBlock(block,configs,index,!block.timetable[0].quiet);

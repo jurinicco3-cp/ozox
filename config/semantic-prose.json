@@ -1,0 +1,6041 @@
+{
+  "schema_version": 1,
+  "integrations": {
+    "growth-curiosity": {
+      "guidance": "これまで身につけてきたことに手応えを感じながら、新しい知識や経験にも関心が広がりそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きな分野を深めたり、普段は読まない分野の本を読んだりしてみましょう。",
+            "actions": [
+              "reading",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "好きな分野を深めたり、普段は読まない分野の本を読んだりしてみましょう。",
+            "actions": [
+              "reading",
+              "hobby"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "今までの経験を土台に、興味のある仕事の分野や新しい方法を調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "今までの経験を土台に、興味のある仕事の分野や新しい方法を調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "information-expression": {
+      "guidance": "幅広い情報をつなげて考えやすく、自分の意見を言葉にしてまとめやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "調べたことや読んだ内容を、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "調べたことや読んだ内容を、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "集めた情報をもとに、自分の意見を伝える資料にまとめましょう。面接の準備では、経験と考えを言葉にしてみましょう。",
+            "actions": [
+              "materials",
+              "interview_preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "集めた情報を資料にまとめたり、面接で伝えたい経験や考えをメモにしたりしてみましょう。",
+            "actions": [
+              "materials",
+              "interview_preparation"
+            ]
+          }
+        }
+      }
+    },
+    "initiative-responsibility-pressure": {
+      "guidance": "身の回りのことに取りかかりやすい一方、責任を意識して気持ちに余裕がなくなるかもしれません。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "片づけなど短時間で終わることから始めましょう。無理のない量を選び、必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "tidying",
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "片づけなど短時間で終わることから始めましょう。無理のない量を選び、必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "tidying",
+              "break"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "短時間で終わる作業から始めましょう。抱えすぎず、必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "task",
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "短時間で終わる作業から始めましょう。抱えすぎず、必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "task",
+              "break"
+            ]
+          }
+        }
+      }
+    },
+    "constraints-new-method": {
+      "guidance": "決まったやり方が窮屈に感じられ、新しい方法を試したくなりそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "すべてを変えず、自分で変えられる部分を一つ選び、安全に試して使い心地を確かめましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "すべてを変えず、自分で変えられる部分を一つ選び、安全に試して使い心地を確かめましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "今の手順で自分で変えられる部分を探し、安全に試して作業を改善できるか確認しましょう。",
+            "actions": [
+              "process_improvement",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "今の手順で自分で変えられる部分を探し、安全に試して作業を改善できるか確認しましょう。",
+            "actions": [
+              "process_improvement",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "root-improvement": {
+      "guidance": "身近な仕組みを根本から整える手がかりが見つかり、改善に取りかかりやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "繰り返し困ることの原因を調べ、記録や手順を見直して一つずつ変えてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "繰り返し困ることの原因を調べ、記録や手順を見直して一つずつ変えてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "手間がかかる作業の記録や手順を確認し、原因を調べて改善できるところから試しましょう。",
+            "actions": [
+              "process_improvement",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "手間がかかる作業の記録や手順を確認し、原因を調べて改善できるところから試しましょう。",
+            "actions": [
+              "process_improvement",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "learning-in-daily-practice": {
+      "guidance": "これまでの積み重ねに手応えを感じ、新しい知識にも関心が向きそうです。いつもの暮らしや作業に学びを活かせる時間です。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になったことを調べ、普段続けていることに取り入れられる工夫を一つ試しましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "気になったことを調べ、普段続けていることに取り入れられる工夫を一つ試しましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "新しい方法を調べて、慣れた仕事に取り入れられる工夫を考えてみましょう。",
+            "actions": [
+              "research",
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "新しい方法を調べて、慣れた仕事に取り入れられる工夫を考えてみましょう。",
+            "actions": [
+              "research",
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "growth-open-mindedness": {
+      "guidance": "気持ちに余裕が生まれ、物事を広く受け止めながら、これまでの積み重ねにも手応えを感じられそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きなことや勉強に、ゆったり時間を使ってみましょう。",
+            "actions": [
+              "hobby",
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある本をゆっくり読んで、学んできたことを深めましょう。",
+            "actions": [
+              "reading"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手が大切にしていることにも耳を傾けながら、一緒に好きなことを楽しんでみましょう。",
+            "actions": [
+              "conversation",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "これまでの楽しかった時間を振り返り、相手の好きなことにも目を向けてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "これまでできるようになった仕事を振り返り、興味のある分野の知識を深めましょう。",
+            "actions": [
+              "reflection",
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "これまでできるようになった仕事を振り返り、興味のある分野の知識を深めましょう。",
+            "actions": [
+              "reflection",
+              "study"
+            ]
+          }
+        }
+      }
+    },
+    "responsibility-retrograde": {
+      "guidance": "引き受けてきた役割や続けてきたことが気になる一方、責任を意識して心に余裕がなくなるかもしれません。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "手間がかかる習慣を見直し、無理なくできることを選びましょう。必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "手間がかかる習慣を見直し、無理なくできることを選びましょう。必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "break"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "負担の大きい業務の進め方を見直し、改善できるところを探しましょう。抱えすぎず、必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "process_improvement",
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "負担の大きい業務の進め方を見直し、改善できるところを探しましょう。抱えすぎず、必要なら周りに頼ったり休憩を取ったりしましょう。",
+            "actions": [
+              "process_improvement",
+              "break"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計の管理に手間がかかっていれば、続けやすい方法を考えましょう。一人で抱え込まず、必要なら相談したり休んだりしましょう。",
+            "actions": [
+              "household_finance"
+            ]
+          },
+          "quiet": {
+            "hint": "家計の管理に手間がかかっていれば、続けやすい方法を考えましょう。一人で抱え込まず、必要なら相談したり休んだりしましょう。",
+            "actions": [
+              "household_finance"
+            ]
+          }
+        }
+      }
+    },
+    "try-and-organize": {
+      "guidance": "考えたことをすぐ試したくなり、身の回りを整えることでも気持ちが落ち着きそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "使いにくい場所を一か所選び、調べた収納方法を試しながら片づけてみましょう。",
+            "actions": [
+              "tidying"
+            ]
+          },
+          "quiet": {
+            "hint": "使いにくい場所を一か所選び、調べた収納方法を試しながら片づけてみましょう。",
+            "actions": [
+              "tidying"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "作業の仕方を調べ、手順を工夫しながら実際に試してみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "作業の仕方を調べ、手順を工夫しながら実際に試してみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "steady-expression": {
+      "guidance": "落ち着いて普段のことを進めながら、自分の考えを言葉にしやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "続けていることについて、気づいたことや自分の考えを言葉にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "続けていることについて、気づいたことや自分の考えを言葉にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "普段進めている業務について、気づいた点を文章にして資料にまとめましょう。",
+            "actions": [
+              "materials"
+            ]
+          },
+          "quiet": {
+            "hint": "普段進めている業務について、気づいた点を文章にして資料にまとめましょう。",
+            "actions": [
+              "materials"
+            ]
+          }
+        }
+      }
+    },
+    "enjoy-and-discover": {
+      "guidance": "身近な楽しみが気持ちを明るくし、新しい趣味や気の合う人との出会いにも関心が広がりそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きな料理を楽しんだり、新しい趣味を調べたりしてみましょう。",
+            "actions": [
+              "cooking",
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "好きな作品を楽しんだり、興味のある趣味を調べたりしてみましょう。",
+            "actions": [
+              "hobby",
+              "research"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "気の合う人と食事や趣味を楽しんだり、興味のある交流の機会を探したりしてみましょう。",
+            "actions": [
+              "meal",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に楽しんでみたい趣味や交流の機会を調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "無理のない予算で好きなものを味わったり、気になるレジャーを楽しんだりしてみましょう。",
+            "actions": [
+              "dining_out",
+              "leisure"
+            ]
+          },
+          "quiet": {
+            "hint": "楽しみに使える予算を考え、行ってみたい場所や費用を調べてみましょう。",
+            "actions": [
+              "budget",
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "step-by-step-action": {
+      "guidance": "気持ちが行動につながりやすく、考えを順序立てて作業を進めやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になっていた家事や作業の順番を決め、一つずつ取りかかりましょう。",
+            "actions": [
+              "housework",
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "短時間で終わる作業の順番を決め、一つずつ取りかかりましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "必要な書類や手順を整理し、やりかけの業務から順番に進めてみましょう。",
+            "actions": [
+              "documents",
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "必要な書類や手順を整理し、やりかけの業務から順番に進めてみましょう。",
+            "actions": [
+              "documents",
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "後回しにしていた家計簿や支払い予定を順番に確認してみましょう。",
+            "actions": [
+              "household_ledger",
+              "payment_review"
+            ]
+          },
+          "quiet": {
+            "hint": "後回しにしていた家計簿や支払い予定を順番に確認してみましょう。",
+            "actions": [
+              "household_ledger",
+              "payment_review"
+            ]
+          }
+        }
+      }
+    },
+    "fresh-information-method": {
+      "guidance": "ちょっとした発見が新鮮な気分を運び、新しい情報を慣れた作業の工夫にも活かしやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "使ったことのない道具や機能を調べ、日常の作業に取り入れてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "使ったことのない道具や機能を調べ、日常の作業に取り入れてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "気になっていた機能や方法を調べ、いつもの作業を改善する小さな工夫を試しましょう。",
+            "actions": [
+              "research",
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "気になっていた機能や方法を調べ、いつもの作業を改善する小さな工夫を試しましょう。",
+            "actions": [
+              "research",
+              "process_improvement"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計管理に使える新しい機能や方法を調べ、使い勝手を確かめてみましょう。",
+            "actions": [
+              "research",
+              "household_finance"
+            ]
+          },
+          "quiet": {
+            "hint": "家計管理に使える新しい機能や方法を調べ、使い勝手を確かめてみましょう。",
+            "actions": [
+              "research",
+              "household_finance"
+            ]
+          }
+        }
+      }
+    },
+    "enjoy-and-start": {
+      "guidance": "やりたいことに自然と踏み出しやすく、好きなものや自分の気持ちを素直に表現できそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "興味がありながら始められなかった趣味や創作を、少しだけ試してみましょう。",
+            "actions": [
+              "hobby",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "興味がありながら始められなかった趣味や創作を、少しだけ試してみましょう。",
+            "actions": [
+              "hobby",
+              "creation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "会いたい人を誘って一緒に好きなことを楽しんだり、素直な気持ちを伝えたりしてみましょう。",
+            "actions": [
+              "approach",
+              "affection"
+            ]
+          },
+          "quiet": {
+            "hint": "大切な人に伝えたい気持ちを、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "imagination-skill": {
+      "guidance": "想像することや人の気持ちを受け止めることを楽しみながら、得意なことや創造力を広げられそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "心に残る作品から得た印象を、自分なりの創作や練習に活かしましょう。",
+            "actions": [
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "心に残る作品から得た印象を、自分なりの創作や練習に活かしましょう。",
+            "actions": [
+              "creation"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "感じたことや浮かんだ発想を、得意な分野の企画や作品づくりに活かしましょう。",
+            "actions": [
+              "planning_concept",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "感じたことや浮かんだ発想を、得意な分野の企画や作品づくりに活かしましょう。",
+            "actions": [
+              "planning_concept",
+              "creation"
+            ]
+          }
+        }
+      }
+    },
+    "steady-practice-skill": {
+      "guidance": "落ち着いて普段のことを進めながら、得意なことや創造力を広げる練習にも取り組めそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "慣れている趣味や好きな活動で、一つ工夫を加えて練習してみましょう。",
+            "actions": [
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "慣れている趣味や好きな活動で、一つ工夫を加えて練習してみましょう。",
+            "actions": [
+              "skill"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "慣れた業務や得意な技術にじっくり取り組み、新しい工夫を練習しましょう。",
+            "actions": [
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "慣れた業務や得意な技術にじっくり取り組み、新しい工夫を練習しましょう。",
+            "actions": [
+              "skill"
+            ]
+          }
+        }
+      }
+    },
+    "joy-creative-expression": {
+      "guidance": "楽しいことや人とのつながりに関心が広がり、得意なことや好きな気持ちを表現したくなりそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きなものを自分なりの作品にしたり、得意なことを練習したりしてみましょう。",
+            "actions": [
+              "creation",
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなものを自分なりの作品にしたり、得意なことを練習したりしてみましょう。",
+            "actions": [
+              "creation",
+              "skill"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "好きなことや得意なことを話題にして、気の合う人との会話を楽しみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなものや得意なことをどう伝えたいか、文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "reflection-and-depth": {
+      "guidance": "落ち着いて自分の気持ちを見つめ、長く大切にしてきたことや必要な変化を深く考えられそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になり続けている習慣やテーマを振り返り、今の自分に合う形に整えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "気になり続けている習慣やテーマを振り返り、今の自分に合う形に整えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "feeling-to-expression": {
+      "guidance": "心に残ったことが新しい見方につながり、優しい言葉や創作として表現しやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "感じたことを書き留め、心に残ったテーマを自分なりの作品にしてみましょう。",
+            "actions": [
+              "self_expression",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "感じたことを書き留め、心に残ったテーマを自分なりの作品にしてみましょう。",
+            "actions": [
+              "self_expression",
+              "creation"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "印象に残ったことをメモし、今までと違う視点から企画や作品の案を考えてみましょう。",
+            "actions": [
+              "ideation",
+              "planning_concept"
+            ]
+          },
+          "quiet": {
+            "hint": "印象に残ったことをメモし、今までと違う視点から企画や作品の案を考えてみましょう。",
+            "actions": [
+              "ideation",
+              "planning_concept"
+            ]
+          }
+        }
+      }
+    },
+    "conversation-expression-discovery": {
+      "guidance": "会話や新しい知識を通して自分の気持ちが見えてきそうです。好きなものや考えを素直に表現しやすい時間でもあります。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "興味を持った話題を調べ、自分がどう感じたかを短い文章にしてみましょう。",
+            "actions": [
+              "research",
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "興味を持った話題を調べ、自分がどう感じたかを短い文章にしてみましょう。",
+            "actions": [
+              "research",
+              "self_expression"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "お互いの興味のある話題をきっかけに、相手の感じ方を聞き、自分の好きなものも伝えてみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の好きなものについて調べたり、伝えたい気持ちを文章にしたりしてみましょう。",
+            "actions": [
+              "research",
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "focused-change": {
+      "guidance": "落ち着いて自分の気持ちを見つめながら、変えたい習慣や作業を粘り強く改善できそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "前から気になっていた習慣を振り返り、無理なく続けられる形に整えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "前から気になっていた習慣を振り返り、無理なく続けられる形に整えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "前から気になっていた業務を一つ選び、じっくり時間を使って改善できる点を探しましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "前から気になっていた業務を一つ選び、じっくり時間を使って改善できる点を探しましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "creative-feeling-action": {
+      "guidance": "感じ取ったことが優しい言葉や創作のきっかけになり、好きなことを行動や表現に移しやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "浮かんだ気持ちをメモにして、好きな表現や作品にしてみましょう。",
+            "actions": [
+              "self_expression",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "浮かんだ気持ちをメモにして、好きな表現や作品にしてみましょう。",
+            "actions": [
+              "self_expression",
+              "creation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "大切な人に感じていることを、優しい言葉や気持ちのこもった行動で伝えてみましょう。",
+            "actions": [
+              "affection"
+            ]
+          },
+          "quiet": {
+            "hint": "大切な人に伝えたい気持ちを、優しい言葉で書き留めてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "感じたことから浮かんだ発想を、創作や企画にして形にしてみましょう。",
+            "actions": [
+              "creation",
+              "planning_concept"
+            ]
+          },
+          "quiet": {
+            "hint": "感じたことから浮かんだ発想を、創作や企画にして形にしてみましょう。",
+            "actions": [
+              "creation",
+              "planning_concept"
+            ]
+          }
+        }
+      }
+    },
+    "careful-new-method": {
+      "guidance": "新しいことを気負わず楽しめそうです。いつものことを工夫しながら、丁寧に仕上げる力も活かせる時間です。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "使いにくいところを工夫し、仕上がりを確かめながら進めてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "使いにくいところを工夫し、仕上がりを確かめながら進めてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "書類や普段の作業に小さな工夫を取り入れ、内容や仕上がりを丁寧に確認しましょう。",
+            "actions": [
+              "documents",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "書類や普段の作業に小さな工夫を取り入れ、内容や仕上がりを丁寧に確認しましょう。",
+            "actions": [
+              "documents",
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計簿を自分が使いやすい形に整え、記録した金額が合っているか確認しましょう。",
+            "actions": [
+              "household_ledger",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "家計簿を自分が使いやすい形に整え、記録した金額が合っているか確認しましょう。",
+            "actions": [
+              "household_ledger",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "open-enjoyment": {
+      "guidance": "気持ちに余裕が生まれ、人や物事を広く受け止めながら、新しい楽しみや交流にも関心が向きそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "興味のある趣味や交流の場を、自分のペースで調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある趣味や交流の場を、自分のペースで調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "普段話さない人の話にも耳を傾け、気の合う人との会話や趣味を楽しみましょう。",
+            "actions": [
+              "conversation",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "気になる趣味や交流の機会について調べ、次の予定を考えましょう。",
+            "actions": [
+              "research",
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "使える予算の中で、新しい趣味やレジャーなど、楽しんでみたいことに時間を使いましょう。",
+            "actions": [
+              "leisure"
+            ]
+          },
+          "quiet": {
+            "hint": "楽しみに使う予算を考え、興味のある趣味や場所の費用を調べましょう。",
+            "actions": [
+              "budget",
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "patient-routine": {
+      "guidance": "落ち着いていつものことを進めやすく、集中力や粘り強さも活かせそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "慣れた作業や勉強など、時間をかけて仕上げたいことを一つ選んで進めましょう。",
+            "actions": [
+              "task",
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "慣れた作業や勉強など、時間をかけて仕上げたいことを一つ選んで進めましょう。",
+            "actions": [
+              "task",
+              "study"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "細かな作業や練習にまとまった時間を取り、一つずつ丁寧に仕上げましょう。",
+            "actions": [
+              "task",
+              "training"
+            ]
+          },
+          "quiet": {
+            "hint": "勤務中は細かな作業を一つずつ進め、必要に応じて練習や勉強に時間を使いましょう。",
+            "actions": [
+              "task",
+              "study"
+            ]
+          }
+        }
+      }
+    },
+    "creative-knowledge-practice": {
+      "guidance": "新しい知識と自分の発想を結びつけやすく、続けている身近なことにも気持ちが向きそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "普段の家事や作業に使えそうな工夫をメモし、一つずつ試して確かめてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "普段の家事や作業に使えそうな工夫をメモし、一つずつ試して確かめてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "新しく知った方法に自分の工夫を加え、いつもの業務を進めやすくしてみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "新しく知った方法に自分の工夫を加え、いつもの業務を進めやすくしてみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "begin-and-continue": {
+      "guidance": "身の回りのことに取りかかりやすく、続けてきたことをさらに進めるきっかけも見つかりそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "普段の作業で気になっていた小さな部分を片づけ、終わったことを確認しましょう。",
+            "actions": [
+              "tidying",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "普段の作業で気になっていた小さな部分を片づけ、終わったことを確認しましょう。",
+            "actions": [
+              "tidying",
+              "checking"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "短く終わる作業から始め、続けてきた業務で気になるところを整えましょう。",
+            "actions": [
+              "task",
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "短く終わる作業から始め、続けてきた業務で気になるところを整えましょう。",
+            "actions": [
+              "task",
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "daily-skill-practice": {
+      "guidance": "続けている身近なことに気持ちが向き、得意なことや創造力を広げる工夫にも取り組めそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "いつもの作業や好きな分野の練習に、自分なりの小さな工夫を取り入れましょう。",
+            "actions": [
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "いつもの作業や好きな分野の練習に、自分なりの小さな工夫を取り入れましょう。",
+            "actions": [
+              "skill"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "毎日の作業や練習を一つずつ進め、得意な技術に自分なりの工夫を加えてみましょう。",
+            "actions": [
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "毎日の作業や練習を一つずつ進め、得意な技術に自分なりの工夫を加えてみましょう。",
+            "actions": [
+              "skill"
+            ]
+          }
+        }
+      }
+    },
+    "self-and-beauty": {
+      "guidance": "自分の気持ちとやりたいことが一致しやすく、優しさや美しさを感じる時間も自然に楽しめそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自分が心から好きだと思える作品に触れたり、創作に時間を使ったりしましょう。",
+            "actions": [
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "自分が心から好きだと思える作品に触れたり、創作に時間を使ったりしましょう。",
+            "actions": [
+              "creation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "好きな作品や趣味を共有したり、お互いが心地よい時間を楽しんだりしてみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で好きな作品に触れ、自分が心地よいと感じる時間を過ごしましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        }
+      }
+    },
+    "responsibility-balance-review": {
+      "guidance": "これまで続けてきたことや役割を見直すことに気持ちが向きそうです。自分の希望と果たしたい責任の間で迷うかもしれません。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "手間がかかることを見直し、必要なことと後でもできることを分け、自分の時間も残せる予定を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "手間がかかることを見直し、必要なことと後でもできることを分け、自分の時間も残せる予定を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "負担の大きい業務を見直し、必要な業務と後でもできる作業を分け、自分の時間も確保できる予定を考えましょう。",
+            "actions": [
+              "planning",
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "負担の大きい業務を見直し、必要な業務と後でもできる作業を分け、自分の時間も確保できる予定を考えましょう。",
+            "actions": [
+              "planning",
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "words-and-new-information": {
+      "guidance": "新しい知識や意見が考えを広げる一方、気持ちと考えが食い違って言葉がまとまりにくいかもしれません。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になった情報を調べ、伝えたいことをメモしましょう。文章や連絡は読み返してから使いましょう。",
+            "actions": [
+              "research",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "気になった情報を調べ、伝えたいことをメモしましょう。文章や連絡は読み返してから使いましょう。",
+            "actions": [
+              "research",
+              "checking"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "新しい情報や意見を調べてメモに整理し、資料や連絡は読み返してから使いましょう。",
+            "actions": [
+              "research",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "新しい情報や意見を調べてメモに整理し、資料や連絡は読み返してから使いましょう。",
+            "actions": [
+              "research",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "life-method-change": {
+      "guidance": "新しいことを気負わず楽しめ、暮らしや持ち物を自分に合う形に見直しやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "普段不便に感じる場所を、手持ちのものを使って片づけてみましょう。",
+            "actions": [
+              "tidying"
+            ]
+          },
+          "quiet": {
+            "hint": "普段不便に感じる場所を、手持ちのものを使って片づけてみましょう。",
+            "actions": [
+              "tidying"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "身の回りの作業環境を、今ある道具を使って自分が作業しやすい形に工夫しましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "身の回りの作業環境を、今ある道具を使って自分が作業しやすい形に工夫しましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "手持ちのものの使い方を振り返り、新しく買い足さずにできる工夫を考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "手持ちのものの使い方を振り返り、新しく買い足さずにできる工夫を考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "self-enjoyment": {
+      "guidance": "心に余裕が生まれ、自分の気持ちと行動がかみ合って、好きなことを自分らしく楽しめそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きな趣味や創作にじっくり時間を使いましょう。",
+            "actions": [
+              "hobby",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "好きな趣味や創作にじっくり時間を使いましょう。",
+            "actions": [
+              "hobby",
+              "creation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "大切な人とデートや好きな趣味を楽しんだり、穏やかに過ごしたりしてみましょう。",
+            "actions": [
+              "hobby",
+              "date"
+            ]
+          },
+          "quiet": {
+            "hint": "自分らしく過ごせる一人の時間を大切にしてみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "無理のない予算で、好きな趣味や外食をゆったり楽しみましょう。",
+            "actions": [
+              "hobby",
+              "dining_out"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなことをじっくり楽しむために、無理のない予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "emotional-room": {
+      "guidance": "気持ちに余裕が生まれ、自分らしく落ち着いて過ごしたり、人や物事を広く受け止めたりしやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "興味のあることや好きなことに、自分のペースでじっくり時間を使いましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある本などを、自分のペースでじっくり楽しみましょう。",
+            "actions": [
+              "reading"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "大切な人の話にゆっくり耳を傾け、自分も気を使いすぎずに穏やかな時間を過ごしましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "相手との関わり方を振り返り、自分も相手も心地よく過ごせる距離を考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "information-and-feeling": {
+      "guidance": "幅広い情報をつなげて考えやすそうですが、頭で納得していても気持ちが違う方向に向くことがあるかもしれません。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "読んだ内容を確認し、自分の感じ方を振り返りましょう。実際に起きていることとは分けて考えてみましょう。",
+            "actions": [
+              "checking",
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "読んだ内容を確認し、自分の感じ方を振り返りましょう。実際に起きていることとは分けて考えてみましょう。",
+            "actions": [
+              "checking",
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "集めた情報を整理し、確認できた事実と自分の感じ方を分けて資料にまとめましょう。",
+            "actions": [
+              "materials",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "集めた情報を整理し、確認できた事実と自分の感じ方を分けて資料にまとめましょう。",
+            "actions": [
+              "materials",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "gentle-and-active-words": {
+      "guidance": "考えたことをすぐ試したくなりそうです。感じ取ったことを優しい言葉や創作にすることにも向いています。",
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "感じたことをそのまま急いで伝えるより、相手に伝わる優しい言葉を選んで会話を楽しみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい気持ちをメモし、優しい言葉に整えてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "思いついたことを試しながら、感じ取ったことや伝えたい考えを文章や作品にしてみましょう。",
+            "actions": [
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "思いついたことを試しながら、感じ取ったことや伝えたい考えを文章や作品にしてみましょう。",
+            "actions": [
+              "creation"
+            ]
+          }
+        }
+      }
+    },
+    "empathy-and-expression": {
+      "guidance": "相手の感じ方や想像を楽しみながら、自分の考えも言葉にしてまとめやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "心に残った作品や話をきっかけに、自分が感じたことを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "心に残った作品や話をきっかけに、自分が感じたことを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手の気持ちに耳を傾けながら、自分が感じていることも言葉にして伝え合いましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の気持ちを想像しながら、自分が伝えたいことを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "人の意見や気づいたことをもとに、自分の考えを伝わりやすい資料にまとめましょう。",
+            "actions": [
+              "materials"
+            ]
+          },
+          "quiet": {
+            "hint": "人の意見や気づいたことをもとに、自分の考えを伝わりやすい資料にまとめましょう。",
+            "actions": [
+              "materials"
+            ]
+          }
+        }
+      }
+    },
+    "open-perspective": {
+      "guidance": "気持ちに余裕が生まれ、人や物事を広く受け止めやすそうです。普段とは違う経験からも可能性が広がりそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "普段は選ばない本や趣味に触れて、新しい楽しみを見つけてみましょう。",
+            "actions": [
+              "reading"
+            ]
+          },
+          "quiet": {
+            "hint": "普段は選ばない本や趣味に触れて、新しい楽しみを見つけてみましょう。",
+            "actions": [
+              "reading"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手が好きなことや普段とは違う話題に関心を向けて、会話を楽しんでみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "人から教えてもらったことや興味のある話題について調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "focused-persistence": {
+      "guidance": "気持ちと体の動きがかみ合い、集中力や粘り強さを活かして取り組みやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "練習や細かな作業など、時間をかけて進めたいことを自分のペースで続けましょう。",
+            "actions": [
+              "task",
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "練習や細かな作業など、時間をかけて進めたいことを自分のペースで続けましょう。",
+            "actions": [
+              "task",
+              "skill"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "時間をかけて仕上げたい作業や練習を選び、自分のペースで進めましょう。",
+            "actions": [
+              "task",
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "時間をかけて仕上げたい作業や練習を選び、自分のペースで進めましょう。",
+            "actions": [
+              "task",
+              "skill"
+            ]
+          }
+        }
+      }
+    },
+    "communication-review": {
+      "guidance": "気持ちと考えが食い違って言葉がまとまりにくいかもしれません。伝えた内容や受け取った情報を確認することに意識が向きそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "伝えたいことをメモにまとめ、書いた文章や連絡を読み返してから使いましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことをメモにまとめ、書いた文章や連絡を読み返してから使いましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "伝えたい気持ちをメモし、相手からの連絡や自分の返信を読み返してから言葉を選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい気持ちをメモし、相手からの連絡や自分の返信を読み返してから言葉を選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "伝えたい内容を整理し、資料やメールの内容を読み返してから使いましょう。",
+            "actions": [
+              "materials",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい内容を整理し、資料やメールの内容を読み返してから使いましょう。",
+            "actions": [
+              "materials",
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "支払いなどのやり取りで伝えたいことをメモし、受け取った書類や連絡の条件を読み返しましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "支払いなどのやり取りで伝えたいことをメモし、受け取った書類や連絡の条件を読み返しましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "energy-and-self-owned-change": {
+      "guidance": "自分が大切にしたい気持ちと周囲の変化との間で迷うかもしれません。一方、自分の意志に沿ったことに力を注ぎやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自分では変えられないことまで抱え込まず、今進められる作業に時間を使いましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "自分では変えられないことまで抱え込まず、今進められる作業に時間を使いましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "周囲の事情まで抱え込まず、自分で進められる作業を選び、まとまった時間を使いましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "周囲の事情まで抱え込まず、自分で進められる作業を選び、まとまった時間を使いましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        }
+      }
+    },
+    "discovery-and-action": {
+      "guidance": "小さな発見が気分を新鮮にしてくれそうです。自分の意志に沿って、目の前のことにも力を注ぎやすい時間です。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になっていた活動に、いつもと違う方法を取り入れて試してみましょう。",
+            "actions": [
+              "challenge"
+            ]
+          },
+          "quiet": {
+            "hint": "いつもと違う方法を調べ、自分のペースでできる小さな作業を試しましょう。",
+            "actions": [
+              "research",
+              "task"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "進めたい業務にまとまった時間を取り、新しい方法を小さく試してみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "進めたい業務にまとまった時間を取り、新しい方法を小さく試してみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "challenge-and-change-pressure": {
+      "guidance": "少し難しいことを試すきっかけがありそうです。一方で、予定や周囲の変化が気になり落ち着かないこともあるかもしれません。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "変更できる予定には余裕を持たせ、慣れた作業と興味のある小さな課題を組み合わせてみましょう。",
+            "actions": [
+              "planning",
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "変更できる予定には余裕を持たせ、慣れた作業と興味のある小さな課題を組み合わせてみましょう。",
+            "actions": [
+              "planning",
+              "task"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "予定に余裕を持たせ、慣れた作業を進めながら新しい方法を小さな課題で試しましょう。",
+            "actions": [
+              "planning",
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "予定に余裕を持たせ、慣れた作業を進めながら新しい方法を小さな課題で試しましょう。",
+            "actions": [
+              "planning",
+              "task"
+            ]
+          }
+        }
+      }
+    },
+    "change-and-system": {
+      "guidance": "いつもと違う刺激や小さな変化に関心が向き、新しい視点から身近な仕組みを深く見直せそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "生活の中で繰り返し困ることを調べ、小さな変化を取り入れてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "生活の中で繰り返し困ることを調べ、小さな変化を取り入れてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "何度も困っている作業の原因を調べ、いつもと違う視点で使いやすい方法を考えましょう。",
+            "actions": [
+              "research",
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "何度も困っている作業の原因を調べ、いつもと違う視点で使いやすい方法を考えましょう。",
+            "actions": [
+              "research",
+              "process_improvement"
+            ]
+          }
+        }
+      }
+    },
+    "growth-and-creation": {
+      "guidance": "これまでの経験に手応えを感じながら、得意なことや創造力をさらに広げられそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "できるようになったことを土台に、好きな分野の練習や作品づくりを楽しみましょう。",
+            "actions": [
+              "skill",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "できるようになったことを土台に、好きな分野の練習や作品づくりを楽しみましょう。",
+            "actions": [
+              "skill",
+              "creation"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "得意な技術を土台に、自分なりの工夫を加えた練習や作品づくりに取り組みましょう。",
+            "actions": [
+              "skill",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "得意な技術を土台に、自分なりの工夫を加えた練習や作品づくりに取り組みましょう。",
+            "actions": [
+              "skill",
+              "creation"
+            ]
+          }
+        }
+      }
+    },
+    "care-and-routine": {
+      "guidance": "身の回りを整えることで気持ちが落ち着き、普段の思いやりや積み重ねを形にしやすそうです。",
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "身の回りを片づけたり、大切に使いたいものを手入れしたりしましょう。",
+            "actions": [
+              "tidying"
+            ]
+          },
+          "quiet": {
+            "hint": "身の回りを片づけたり、大切に使いたいものを手入れしたりしましょう。",
+            "actions": [
+              "tidying"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手との約束や予定を改めて確認し、お互いに無理なく続けられる過ごし方を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "相手との約束や予定を改めて確認し、お互いに無理なく続けられる過ごし方を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "普段の業務や手続きを確認し、道具や資料を使いやすい形に整えましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "普段の業務や手続きを確認し、道具や資料を使いやすい形に整えましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "single_recipes": [
+    {
+      "id": "cooperate",
+      "cues": [
+        "協力が必要",
+        "協力できる",
+        "一緒に進めたい",
+        "分担",
+        "相手と進め方を合わせ",
+        "お互いの好み"
+      ],
+      "source_actions": [
+        "coordination",
+        "discussion",
+        "consultation",
+        "planning",
+        "socializing",
+        "task",
+        "date",
+        "affection"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "協力が必要なことは目的や進め方を整理し、無理なくできることを話し合ってみましょう。",
+            "actions": [
+              "discussion"
+            ]
+          },
+          "quiet": {
+            "hint": "協力が必要なことの目的や進め方を整理し、次に話し合う内容を準備しましょう。",
+            "actions": [
+              "preparation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手の希望も聞きながら、二人が無理なく過ごせる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の希望も聞きながら、二人が無理なく過ごせる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "一緒に進める仕事について、打ち合わせでは目的や役割を確認しましょう。",
+            "actions": [
+              "coordination"
+            ]
+          },
+          "quiet": {
+            "hint": "次の打ち合わせに向けて、目的や役割の確認をしておきましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "一緒に使うお金があるなら、目的や分担する予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に使うお金があるなら、目的や分担する予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "expression",
+      "cues": [
+        "文章に",
+        "文章やメモ",
+        "自分の言葉",
+        "言葉にし",
+        "言葉や作品",
+        "気持ちを表現",
+        "言葉で表現",
+        "自分なりの形",
+        "表現したり",
+        "言葉にして",
+        "気持ちを書き留め",
+        "気持ちを文章",
+        "気持ちを言葉",
+        "伝えたいことを短く",
+        "表現したい内容"
+      ],
+      "source_actions": [
+        "self_expression",
+        "materials",
+        "creation",
+        "reflection"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "心に浮かんだことを、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "心に浮かんだことを、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手に伝えたい気持ちがあれば、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "相手に伝えたい気持ちがあれば、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "伝えたい考えや経験を整理し、資料やメモにまとめてみましょう。",
+            "actions": [
+              "materials"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい考えや経験を整理し、資料やメモにまとめてみましょう。",
+            "actions": [
+              "materials"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "欲しいものやお金を使いたい理由を言葉にして、使える予算の優先順位を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "欲しいものやお金を使いたい理由を言葉にして、使える予算の優先順位を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "enjoy",
+      "cues": [
+        "好きなこと",
+        "好きなもの",
+        "好きな活動",
+        "好きな分野",
+        "好きな料理",
+        "身近な楽しみ",
+        "楽しめるもの",
+        "趣味",
+        "心地よいもの",
+        "楽しむ時間",
+        "楽しいと感じ",
+        "気を使わずに楽しめ",
+        "楽しめる時間",
+        "楽しめること",
+        "楽しみ方",
+        "楽しみたいこと",
+        "家で過ごす時間",
+        "家で楽しめる",
+        "心地よい時間",
+        "自分の好きな組み合わせ"
+      ],
+      "source_actions": [
+        "hobby",
+        "meal",
+        "cooking",
+        "date",
+        "creation",
+        "relaxation",
+        "reading"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きなことに、ゆっくり時間を使ってみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなことに、ゆっくり時間を使ってみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "気の合う人と好きな趣味や食事を楽しんでみましょう。",
+            "actions": [
+              "hobby",
+              "meal"
+            ]
+          },
+          "quiet": {
+            "hint": "次に一緒に楽しみたい趣味や予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "使える予算の中で、好きな趣味や外食をじっくり楽しんでみましょう。",
+            "actions": [
+              "hobby",
+              "dining_out"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなことに使える予算を考え、楽しみたいものを選んでみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "listen",
+      "cues": [
+        "相手の話",
+        "相手の感じ方",
+        "相手の気持ち",
+        "相手の希望",
+        "人の意見",
+        "お互いの考え",
+        "話を聞",
+        "話をする",
+        "話をした",
+        "違う意見にも耳を傾け",
+        "話し合い",
+        "人の発想",
+        "耳を傾け"
+      ],
+      "source_actions": [
+        "discussion",
+        "consultation",
+        "socializing",
+        "line",
+        "coordination",
+        "reflection",
+        "conversation"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "相手の話に耳を傾け、自分の考えも整理してみましょう。",
+            "actions": [
+              "discussion"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の言葉を思い返し、自分がどう感じたか整理してみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "身近な人との会話では、相手の考えや感じ方をゆっくり聞いてみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の話を思い返し、自分の気持ちも整理してみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "打ち合わせでは、相手の考えを聞いてから自分の意見を伝えてみましょう。",
+            "actions": [
+              "coordination"
+            ]
+          },
+          "quiet": {
+            "hint": "次の打ち合わせに備えて、聞いた意見や自分の考えをメモしましょう。",
+            "actions": [
+              "preparation"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "clarify",
+      "cues": [
+        "伝えたいこと",
+        "伝えたい内容",
+        "連絡の文章",
+        "書いた内容",
+        "書類や連絡",
+        "伝達方法",
+        "伝えたこと",
+        "連絡の内容",
+        "伝えたいことを短く",
+        "伝えたいことをまとめ",
+        "伝える内容"
+      ],
+      "source_actions": [
+        "checking",
+        "materials",
+        "documents",
+        "line",
+        "reflection",
+        "self_expression",
+        "planning"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "伝えたい内容をメモに整理し、文章を読み返してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい内容をメモに整理し、文章を読み返してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "伝えたいことや相手からの連絡を読み返し、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことや相手からの連絡を読み返し、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "メールや資料を読み返し、伝える内容をわかりやすく整えてみましょう。",
+            "actions": [
+              "checking",
+              "materials"
+            ]
+          },
+          "quiet": {
+            "hint": "メールや資料を読み返し、伝える内容をわかりやすく整えてみましょう。",
+            "actions": [
+              "checking",
+              "materials"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "支払いなどに関する連絡や書類を読み返し、気になる点を確認しましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "支払いなどに関する連絡や書類を読み返し、気になる点を確認しましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "buy",
+      "cues": [
+        "買い物",
+        "買ったり",
+        "使える時間や予算",
+        "使う時間や予算",
+        "予算",
+        "お金",
+        "家計"
+      ],
+      "source_actions": [
+        "shopping",
+        "household_ledger",
+        "budget",
+        "planning",
+        "checking",
+        "reflection",
+        "price_comparison",
+        "research"
+      ],
+      "applications": {
+        "money": {
+          "day": {
+            "hint": "買い物の候補や手持ちのお金を整理し、使える予算や条件を確認しましょう。",
+            "actions": [
+              "budget",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "買い物の候補や手持ちのお金を整理し、使える予算や条件を確認しましょう。",
+            "actions": [
+              "budget",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "organize_money",
+      "cues": [
+        "持ち物",
+        "必要のなくなったもの",
+        "手持ちのもの",
+        "今も必要なもの",
+        "必要なもの",
+        "使っていないもの",
+        "役立つもの",
+        "役立っている部分",
+        "必要のなくなった",
+        "思い出の品"
+      ],
+      "source_actions": [
+        "decluttering",
+        "tidying",
+        "reflection",
+        "checking",
+        "self_analysis",
+        "planning"
+      ],
+      "applications": {
+        "money": {
+          "day": {
+            "hint": "持ち物を見直して、今必要なものとそうでないものを分けてみましょう。",
+            "actions": [
+              "decluttering"
+            ]
+          },
+          "quiet": {
+            "hint": "持ち物を振り返り、今必要なものとそうでないものを考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "care",
+      "cues": [
+        "休憩",
+        "気分を切り替",
+        "心地よく",
+        "自分のペース",
+        "体を休",
+        "一人で落ち着",
+        "自分の時間",
+        "ほっと",
+        "落ち着ける場所",
+        "自分が落ち着ける",
+        "疲れたら区切り",
+        "気持ちにゆとり"
+      ],
+      "source_actions": [
+        "break",
+        "self_care",
+        "relaxation",
+        "stretch",
+        "reflection",
+        "self_analysis",
+        "planning",
+        "personal_time"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "ゆっくり休憩を取ったり、心地よい時間を過ごしたりしてみましょう。",
+            "actions": [
+              "break",
+              "relaxation"
+            ]
+          },
+          "quiet": {
+            "hint": "ゆっくり休憩を取ったり、心地よい時間を過ごしたりしてみましょう。",
+            "actions": [
+              "break",
+              "relaxation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "一人で落ち着ける時間も取り、自分の気持ちを大切にしましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で落ち着ける時間も取り、自分の気持ちを大切にしましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "無理のない作業量に整え、休憩できるときは体を休めましょう。",
+            "actions": [
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "無理のない作業量に整え、休憩できるときは体を休めましょう。",
+            "actions": [
+              "break"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "最近のお金の使い方を振り返り、どんなことに満足したか考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "最近のお金の使い方を振り返り、どんなことに満足したか考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "improve",
+      "cues": [
+        "使いにくい",
+        "不便",
+        "工夫",
+        "手順を見直",
+        "方法を考え",
+        "やり方を変",
+        "改善",
+        "使いやす",
+        "変えて",
+        "やり方を取り入れ",
+        "変えられるところ",
+        "変えたいところ",
+        "不便が",
+        "今ある仕組み",
+        "手順を整理",
+        "手順を整え",
+        "作業に違う方法",
+        "根本から整え"
+      ],
+      "source_actions": [
+        "process_improvement",
+        "ideation",
+        "checking",
+        "planning",
+        "skill",
+        "tidying",
+        "research"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "普段不便に感じるところを一つ確認し、今あるものを使って工夫してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "普段不便に感じるところを一つ確認し、今あるものを使って工夫してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "いつもの業務の手順を見直し、手間を減らせる工夫を一つ試してみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "いつもの業務の手順を見直し、手間を減らせる工夫を一つ試してみましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計管理で使いにくい方法を見直し、続けやすい仕組みに整えてみましょう。",
+            "actions": [
+              "household_finance"
+            ]
+          },
+          "quiet": {
+            "hint": "家計管理で使いにくい方法を見直し、続けやすい仕組みに整えてみましょう。",
+            "actions": [
+              "household_finance"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "普段の連絡の仕方や一緒に過ごす予定で、不便なことがあれば工夫を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "普段の連絡の仕方や一緒に過ごす予定で、不便なことがあれば工夫を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "creative",
+      "cues": [
+        "作品",
+        "創作",
+        "企画",
+        "イメージ",
+        "浮かんだ発想",
+        "アイデア",
+        "自分なりの表現",
+        "浮かんだ案",
+        "試してみたい色",
+        "思い浮かんだこと",
+        "作ってみたいもの",
+        "表現したい内容",
+        "自由な発想"
+      ],
+      "source_actions": [
+        "creation",
+        "ideation",
+        "planning_concept",
+        "self_expression",
+        "hobby"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "浮かんだ発想をメモしたり、作品の形にしたりしてみましょう。",
+            "actions": [
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "浮かんだ発想をメモしたり、作品の形にしたりしてみましょう。",
+            "actions": [
+              "creation"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "浮かんだ発想をメモし、企画や作品の案に活かしてみましょう。",
+            "actions": [
+              "ideation",
+              "planning_concept"
+            ]
+          },
+          "quiet": {
+            "hint": "浮かんだ発想をメモし、企画や作品の案に活かしてみましょう。",
+            "actions": [
+              "ideation",
+              "planning_concept"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "一人で好きな作品や表現に触れ、心地よい時間を過ごしましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で好きな作品や表現に触れ、心地よい時間を過ごしましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "好きな創作を楽しむために、今ある材料や使える予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "好きな創作を楽しむために、今ある材料や使える予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explore",
+      "cues": [
+        "調べ",
+        "情報に触れ",
+        "分野の本",
+        "新しい知識",
+        "普段は触れない",
+        "情報を選び",
+        "情報源を探",
+        "必要な情報を探",
+        "必要な情報や学習",
+        "短い読み物",
+        "学びの機会を探",
+        "どんなことを知りたい",
+        "理由や背景を比べ",
+        "納得できる理由を探",
+        "興味を持った分野の学び",
+        "気になるテーマを選び"
+      ],
+      "source_actions": [
+        "research",
+        "reading",
+        "study",
+        "review",
+        "skill",
+        "planning"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になっていた分野の本を読んだり、情報を調べたりしてみましょう。",
+            "actions": [
+              "reading",
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "気になっていた分野の本を読んだり、情報を調べたりしてみましょう。",
+            "actions": [
+              "reading",
+              "research"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "興味のある趣味や話題を調べて、次の会話のきっかけを探してみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある趣味や話題を調べて、次の会話のきっかけを探してみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "興味のある仕事の分野や新しい方法について、情報を集めてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある仕事の分野や新しい方法について、情報を集めてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "関心のある商品やサービスについて、条件や価格を調べてみましょう。",
+            "actions": [
+              "price_comparison",
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "関心のある商品やサービスについて、条件や価格を調べてみましょう。",
+            "actions": [
+              "price_comparison",
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "practice",
+      "cues": [
+        "復習",
+        "練習",
+        "学んだこと",
+        "学んだ内容",
+        "勉強",
+        "身につけ",
+        "できるようになった",
+        "学んだり",
+        "学びや準備",
+        "気になる技術",
+        "学習方法",
+        "時間をかけて仕上げ"
+      ],
+      "source_actions": [
+        "review",
+        "study",
+        "skill",
+        "training",
+        "task",
+        "research"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "学んだことの中から、気になっていた部分をじっくり復習してみましょう。",
+            "actions": [
+              "review"
+            ]
+          },
+          "quiet": {
+            "hint": "学んだことの中から、気になっていた部分をじっくり復習してみましょう。",
+            "actions": [
+              "review"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "身につけたい技術の練習や、必要な知識の勉強に時間を使いましょう。",
+            "actions": [
+              "skill",
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "身につけたい技術の練習や、必要な知識の勉強に時間を使いましょう。",
+            "actions": [
+              "skill",
+              "study"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計やお金の管理について気になっていた内容を勉強してみましょう。",
+            "actions": [
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "家計やお金の管理について気になっていた内容を勉強してみましょう。",
+            "actions": [
+              "study"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "direct_action",
+      "cues": [
+        "取りかか",
+        "手をつけ",
+        "作業を進",
+        "一つずつ進",
+        "仕上げ",
+        "短い作業",
+        "短い時間で終わ",
+        "終わること",
+        "準備できた",
+        "始めるきっかけ",
+        "今のペースでできる作業",
+        "短い時間でできる",
+        "目の前の作業",
+        "途中で止まっていた作業",
+        "少し難しい課題",
+        "最初に取り組みたい"
+      ],
+      "source_actions": [
+        "task",
+        "preparation",
+        "housework",
+        "cleaning",
+        "tidying",
+        "checking",
+        "challenge"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "身の回りの小さな作業から、一つずつ進めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "身の回りの小さな作業から、一つずつ進めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "今手をつけられる作業を選び、一つずつ進めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "今手をつけられる作業を選び、一つずつ進めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "後回しにしていた家計簿の記録など、短時間でできる作業を進めましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "後回しにしていた家計簿の記録など、短時間でできる作業を進めましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "check",
+      "cues": [
+        "確認",
+        "確かめ",
+        "読み返",
+        "記録",
+        "見直し",
+        "条件をまとめ",
+        "比べたいことをまとめ",
+        "原因や",
+        "必要なことを分け",
+        "役立つものと",
+        "目的や条件"
+      ],
+      "source_actions": [
+        "checking",
+        "documents",
+        "review",
+        "reflection",
+        "planning",
+        "materials",
+        "household_ledger"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になっていたことの内容や手順を確認してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "気になっていたことの内容や手順を確認してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手と交わした約束や、これからの予定を改めて確認してみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "相手と交わした約束や、これからの予定を改めて確認してみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "書類や作業手順の中で、確認したい部分を一つずつ確かめましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "書類や作業手順の中で、確認したい部分を一つずつ確かめましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計簿や支払い予定を読み返し、金額や日付を確認してみましょう。",
+            "actions": [
+              "household_ledger",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "家計簿や支払い予定を読み返し、金額や日付を確認してみましょう。",
+            "actions": [
+              "household_ledger",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "plan",
+      "cues": [
+        "予定",
+        "順番",
+        "順序",
+        "目標",
+        "やりたいこと",
+        "取り組みたいこと",
+        "準備",
+        "これから",
+        "優先したい",
+        "何を優先",
+        "優先する課題",
+        "手順に分け",
+        "試す手順",
+        "実際にできる手順",
+        "取り組むかを決め",
+        "最初に取り組みたい",
+        "できることと協力",
+        "変えたいことと残したい",
+        "残したい手順",
+        "必要なことと、頼れる"
+      ],
+      "source_actions": [
+        "planning",
+        "goal_setting",
+        "preparation",
+        "self_analysis",
+        "reflection"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "やることの順番や、今の自分に合う予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "やることの順番や、今の自分に合う予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "一人の時間や誰かと過ごす予定を、自分の気持ちに合うように考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "一人の時間や誰かと過ごす予定を、自分の気持ちに合うように考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "取り組みたい仕事と必要な準備を整理し、順番を決めてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "取り組みたい仕事と必要な準備を整理し、順番を決めてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "今の暮らしに合う予算や、必要な支出の予定を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "今の暮らしに合う予算や、必要な支出の予定を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "reflect",
+      "cues": [
+        "振り返",
+        "思い返",
+        "気持ちを見つめ",
+        "自分の気持ち",
+        "自分が大切",
+        "自分に合",
+        "自分の希望",
+        "自分が好き",
+        "何に価値を感じ",
+        "気持ちを書き留め",
+        "希望を書き留め",
+        "役立つものと",
+        "変えたいことと残したい",
+        "役立っている部分",
+        "理由や背景を比べ",
+        "思い出の品",
+        "大切にしたいことと、変えたい",
+        "相手に合わせすぎず"
+      ],
+      "source_actions": [
+        "reflection",
+        "self_analysis",
+        "planning",
+        "self_care",
+        "self_expression"
+      ],
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自分の気持ちやこれまでのことを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "自分の気持ちやこれまでのことを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "これまでの人との関わりを振り返り、自分が大切にしたいことを考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "これまでの人との関わりを振り返り、自分が大切にしたいことを考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "これまでの仕事や働き方を振り返り、自分に合う取り組み方を考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "これまでの仕事や働き方を振り返り、自分に合う取り組み方を考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "最近のお金の使い方を振り返り、自分が満足できたことを考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "最近のお金の使い方を振り返り、自分が満足できたことを考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "single_overrides": {
+    "sun_mercury:conjunction": {
+      "basis": {
+        "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+        "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自分が考えていることを文章やメモにしてみましょう。SNSで発信したいことがあれば、自分の言葉で伝えてみましょう。",
+            "actions": [
+              "self_expression",
+              "social_media_posting"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことを文章やメモにして、発信する内容を整えてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "会議や面接では、自分の意見や経験を具体的な言葉で伝えてみましょう。事前に伝えたい内容をメモにまとめておくとよさそうです。",
+            "actions": [
+              "meeting",
+              "interview",
+              "interview_preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "面接を控えているなら、自分の経験や伝えたい考えをメモにまとめてみましょう。",
+            "actions": [
+              "interview_preparation"
+            ]
+          }
+        }
+      }
+    },
+    "mercury_saturn:trine": {
+      "basis": {
+        "guidance": "一つのことに落ち着いて集中し、丁寧に仕上げやすくなりそうです。",
+        "hint": "書類作成や復習など、正確さが必要な作業にじっくり取り組んでみましょう。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "経験や資格を正確に履歴書にまとめたり、面接で確認したいことを準備したりしてみましょう。",
+            "actions": [
+              "resume_writing",
+              "interview_preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "経験や資格を正確に履歴書にまとめたり、面接で確認したいことを準備したりしてみましょう。",
+            "actions": [
+              "resume_writing",
+              "interview_preparation"
+            ]
+          }
+        }
+      }
+    },
+    "residence:mercury:sagittarius": {
+      "basis": {
+        "guidance": "広い視点から考え、新しい分野の知識に関心が向きそうです。",
+        "hint": "気になっていたことを調べたり、普段は触れない分野の本を読んだりしてみましょう。新しいアイデアを考えてみるのもよさそうです。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "興味のある仕事や普段は考えない職種の求人を検索し、仕事内容や条件を調べてみましょう。",
+            "actions": [
+              "job_listing_search"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある仕事や普段は考えない職種の求人を検索し、仕事内容や条件を調べてみましょう。",
+            "actions": [
+              "job_listing_search"
+            ]
+          }
+        }
+      }
+    },
+    "sun_jupiter:sextile": {
+      "basis": {
+        "guidance": "普段とは違う考え方や経験から、自分の可能性を広げられそうです。",
+        "hint": "少し気になっていた分野の本や情報に触れてみましょう。新しい楽しみや学びのきっかけになりそうです。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "普段は検討しない職種の求人を検索し、自分の希望に合う働き方を探してみましょう。",
+            "actions": [
+              "job_listing_search"
+            ]
+          },
+          "quiet": {
+            "hint": "普段は検討しない職種の求人を検索し、自分の希望に合う働き方を探してみましょう。",
+            "actions": [
+              "job_listing_search"
+            ]
+          }
+        }
+      }
+    },
+    "sun_jupiter:conjunction": {
+      "basis": {
+        "guidance": "新しいことへの関心が広がり、これから何をしたいか考えるのが楽しくなりそうです。",
+        "hint": "興味を持ったことを調べたり、やってみたいことの準備をしたりしてみましょう。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "興味を持った分野を調べ、就職や転職活動に向けてどんな仕事がしたいか考えてみましょう。",
+            "actions": [
+              "job_search",
+              "job_change"
+            ]
+          },
+          "quiet": {
+            "hint": "興味を持った仕事の分野や希望する働き方を調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "mercury_venus:sextile": {
+      "basis": {
+        "guidance": "言葉を交わすことが、新しい楽しみや人とのつながりにつながりそうです。",
+        "hint": "相手が興味を持っていることを知ったり、自分の好きなものを紹介したりする機会にしてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きなものを紹介する文章を作ったり、SNSで発信したりしてみましょう。",
+            "actions": [
+              "social_media_posting"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなものを紹介する文章を考えてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "自分の活動や作品を紹介する内容を考え、SNSで発信してみましょう。",
+            "actions": [
+              "social_media_posting"
+            ]
+          },
+          "quiet": {
+            "hint": "自分の活動や作品を紹介する文章や資料を準備してみましょう。",
+            "actions": [
+              "materials"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "初めて会う人との会話では、お互いの興味や考えを聞いて楽しみましょう。相手の都合や安全も大切にしましょう。",
+            "actions": [
+              "first_meeting",
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "次の会話で聞いてみたいことや、伝えたい気持ちを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "moon_jupiter:trine": {
+      "basis": {
+        "guidance": "気持ちに余裕が生まれ、人や物事を広い視点で受け止めやすくなりそうです。",
+        "hint": "好きなことを楽しむ時間や、興味のあることを学ぶ時間をゆったり取ってみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "初めて会う人ともゆったりと会話を楽しみ、相手の好きなことや考えに耳を傾けてみましょう。相手の都合や安全も大切にしましょう。",
+            "actions": [
+              "first_meeting",
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に過ごした楽しい時間を振り返ったり、次に聞いてみたいことを考えたりしてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "興味のある仕事の分野について、自分のペースで知識を深める勉強をしてみましょう。",
+            "actions": [
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある仕事の分野について、自分のペースで知識を深める勉強をしてみましょう。",
+            "actions": [
+              "study"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気持ちに余裕を持って、使える予算の中で好きな趣味や外食を楽しんでみましょう。",
+            "actions": [
+              "hobby",
+              "dining_out"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のあることや楽しみに使いたい予算をゆっくり考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mercury:trine": {
+      "basis": {
+        "guidance": "気持ちを落ち着いて整理し、人の話にも耳を傾けやすくなりそうです。",
+        "hint": "考えていたことを言葉にしたり、相手の話をじっくり聞いたりしてみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "普段なかなか言葉にできない気持ちがあれば、相手の話にも耳を傾けながら言葉にしてみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "普段なかなか言葉にできない気持ちがあれば、文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "打ち合わせでは相手の話をよく聞き、伝えたい考えを自分の言葉でまとめてみましょう。",
+            "actions": [
+              "coordination"
+            ]
+          },
+          "quiet": {
+            "hint": "人から聞いた意見や自分の考えを整理し、伝える資料やメモにまとめてみましょう。",
+            "actions": [
+              "materials"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計について聞いた話があれば、自分がどう考えたか振り返り、気になることを整理してみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "家計について気になっていたことを書き留め、自分の考えを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "venus_mars:sextile": {
+      "basis": {
+        "guidance": "好きなことへの意欲が高まり、自分の気持ちを素直に表現しやすくなりそうです。",
+        "hint": "好きなことに積極的に取り組んだり、自分の気持ちを表現したりするのに向いている時間帯です。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "好きなことに思いきって取り組んだり、創作で気持ちを表現したりしてみましょう。",
+            "actions": [
+              "hobby",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなことに思いきって取り組んだり、創作で気持ちを表現したりしてみましょう。",
+            "actions": [
+              "hobby",
+              "creation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "好きな人を誘ってデートや趣味を楽しんだり、素直に気持ちを伝えたりしてみましょう。相手の都合も大切にしましょう。",
+            "actions": [
+              "approach",
+              "date",
+              "affection"
+            ]
+          },
+          "quiet": {
+            "hint": "大切な人に伝えたい気持ちを、自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "venus_mars:trine": {
+      "basis": {
+        "guidance": "気持ちと行動が自然とかみ合い、好きなことを思いきり楽しめそうです。",
+        "hint": "創作や趣味など、夢中になれることに時間を使ってみましょう。人との時間にも自分らしさを活かせそうです。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "大切な人とデートを楽しんだり、お互いが心地よいと感じるスキンシップを楽しんだりしてみましょう。",
+            "actions": [
+              "date",
+              "physical_affection"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなことを楽しみながら、大切な人と過ごす予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "venus_jupiter:sextile": {
+      "basis": {
+        "guidance": "新しい楽しみや気の合う人に出会うきっかけがありそうです。",
+        "hint": "興味のある趣味や交流の機会を調べ、気軽に楽しめるものを選んでみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "興味のある趣味を楽しんだり、恋活で気の合う人との交流を楽しんだりしてみましょう。",
+            "actions": [
+              "hobby",
+              "dating_search"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある趣味や交流の機会について調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "venus_jupiter:trine": {
+      "basis": {
+        "guidance": "日常の楽しみをゆったり味わい、人と心地よく関われそうです。",
+        "hint": "好きな料理や趣味を楽しんだり、親しい人と喜びを分かち合ったりしてみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "気の合う人と食事を楽しんだり、恋活や婚活で自分の好きなことを話してみたりしましょう。",
+            "actions": [
+              "meal",
+              "dating_search",
+              "marriage_search"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある交流の機会を調べて、自分に合う過ごし方を考えてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "moon_venus:trine": {
+      "basis": {
+        "guidance": "親しみのあるものや人に安心感を得やすく、穏やかな時間を楽しめそうです。",
+        "hint": "好きなものを味わうことや、気を使わずに過ごせる時間を大切にしましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "大切な人とデートや食事を楽しんだり、気を使わず心地よく過ごしたりしましょう。",
+            "actions": [
+              "date",
+              "meal"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で心地よく過ごせる時間も、大切にしてみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "overall": {
+          "day": {
+            "hint": "好きな食事を味わったり、くつろげる時間を楽しんだりしてみましょう。",
+            "actions": [
+              "meal",
+              "relaxation"
+            ]
+          },
+          "quiet": {
+            "hint": "自分がほっとできるものに触れ、ゆっくりリラックスしましょう。",
+            "actions": [
+              "relaxation"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "気を張らずに進められる慣れた作業を選び、合間には心地よく休憩できる時間を取りましょう。",
+            "actions": [
+              "task",
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "気を張らずに進められる慣れた作業を選び、合間には心地よく休憩できる時間を取りましょう。",
+            "actions": [
+              "task",
+              "break"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "無理のない予算でお気に入りの外食や趣味を楽しんでみましょう。",
+            "actions": [
+              "hobby",
+              "dining_out"
+            ]
+          },
+          "quiet": {
+            "hint": "お気に入りの楽しみに使う予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "moon_venus:conjunction": {
+      "basis": {
+        "guidance": "心地よい時間や人とのつながりを求める気持ちが強まりそうです。",
+        "hint": "自分がほっとできるものを選んでみましょう。大切な人への感謝を言葉にするのも素敵です。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "大切な人に感謝の気持ちを伝えたり、一緒に食事を楽しんだりしてみましょう。",
+            "actions": [
+              "affection",
+              "meal"
+            ]
+          },
+          "quiet": {
+            "hint": "大切な人に伝えたい感謝の気持ちを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mercury:conjunction": {
+      "basis": {
+        "guidance": "自分の感じていることを言葉にしやすくなりそうです。",
+        "hint": "うまく説明できなかった気持ちを文章にしたり、話せる相手に伝えたりしてみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "伝えたかった気持ちを自分の言葉でLINEに書いたり、信頼できる人に話したりしてみましょう。",
+            "actions": [
+              "line",
+              "consultation"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたかった気持ちを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "sun_moon:trine": {
+      "basis": {
+        "guidance": "心に余裕が生まれ、自分らしく過ごせそうです。やりたいことにも落ち着いて取り組める時間帯です。",
+        "hint": "自分の得意なことや興味のあることに、じっくり取り組んでみましょう。勉強や仕事に集中するのにも、大切な人と穏やかな時間を過ごすのにも向いています。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "大切な人と穏やかに食事や趣味を楽しんでみましょう。",
+            "actions": [
+              "meal",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で穏やかに過ごせる時間を大切にしましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        }
+      }
+    },
+    "sun_moon:sextile": {
+      "basis": {
+        "guidance": "気持ちが前向きになり、自分のやりたいことに自然と取り組めそうです。気になっていたことにも、気軽に一歩踏み出せる時間帯です。",
+        "hint": "興味がありながらも、なかなか始められなかったことに取り組んでみましょう。自分が楽しいと感じることを選ぶと、充実した時間を過ごせそうです。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "気になっていた人を誘い、好きなことを一緒に楽しんでみましょう。",
+            "actions": [
+              "approach",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に楽しんでみたいことを考え、自分が楽しいと思える予定を立ててみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "興味がありながら始められなかった仕事の課題を選び、小さな作業から取りかかってみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "興味がありながら始められなかった仕事の課題を選び、小さな作業から取りかかってみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気になっていた楽しみや趣味について、無理のない予算で始められることを調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "気になっていた楽しみや趣味について、無理のない予算で始められることを調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "voc": {
+      "basis": {
+        "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+        "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースでできることを選びましょう。必要な手続きは普段通り対応しましょう。",
+            "actions": [
+              "task",
+              "self_care"
+            ]
+          },
+          "quiet": {
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースでできることを選びましょう。必要な手続きは普段通り対応しましょう。",
+            "actions": [
+              "task",
+              "self_care"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手との約束や伝えたいことがあれば内容をよく確認し、無理なく自分のペースで過ごしましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "相手との約束や伝えたいことがあれば内容をよく確認し、無理なく自分のペースで過ごしましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "進めてきた作業や書類の内容を確認しましょう。必要な業務や締め切りは普段通り対応しましょう。",
+            "actions": [
+              "task",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "進めてきた作業や書類の内容を確認しましょう。必要な業務や締め切りは普段通り対応しましょう。",
+            "actions": [
+              "task",
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "買い物や契約の条件を確認し、家計簿など普段の管理を進めましょう。必要な支払いや手続きは普段通り対応しましょう。",
+            "actions": [
+              "checking",
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "買い物や契約の条件を確認し、家計簿など普段の管理を進めましょう。必要な支払いや手続きは普段通り対応しましょう。",
+            "actions": [
+              "checking",
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "voc_end": {
+      "basis": {
+        "guidance": "気持ちや予定を切り替えるきっかけにしてみましょう。",
+        "hint": "これから取り組むことや、予定の変更が必要かを確認してみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "これからの予定を確認し、必要な準備をしてみましょう。",
+            "actions": [
+              "planning",
+              "preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "これからの予定を確認し、必要な準備をしてみましょう。",
+            "actions": [
+              "planning",
+              "preparation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手との約束や自分の予定を確認し、無理なく過ごせる時間を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "相手との約束や自分の予定を確認し、無理なく過ごせる時間を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "次の作業の予定を整理し、必要な準備をしてみましょう。",
+            "actions": [
+              "planning",
+              "preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "次の作業の予定を整理し、必要な準備をしてみましょう。",
+            "actions": [
+              "planning",
+              "preparation"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "これから必要な支払いや家計の予定を確認してみましょう。",
+            "actions": [
+              "payment_review"
+            ]
+          },
+          "quiet": {
+            "hint": "これから必要な支払いや家計の予定を確認してみましょう。",
+            "actions": [
+              "payment_review"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mars:sextile": {
+      "basis": {
+        "guidance": "やりたいと思ったことを始めやすく、身の回りの作業も進められそうです。",
+        "hint": "短い時間で終わることから取りかかってみましょう。気分も切り替わりそうです。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "短時間で終わる片づけや準備から取りかかってみましょう。",
+            "actions": [
+              "tidying",
+              "preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "短時間で終わる片づけや準備から取りかかってみましょう。",
+            "actions": [
+              "tidying",
+              "preparation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "会いたい人との予定や、伝えたいことの小さな準備から始めてみましょう。",
+            "actions": [
+              "preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "会いたい人との予定や、伝えたいことの小さな準備から始めてみましょう。",
+            "actions": [
+              "preparation"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "短時間で終わる作業を一つ選び、まず手をつけてみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "短時間で終わる作業を一つ選び、まず手をつけてみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "後回しにしていた家計簿の記録など、短時間で終わることから始めてみましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "後回しにしていた家計簿の記録など、短時間で終わることから始めてみましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "moon_neptune:sextile": {
+      "basis": {
+        "guidance": "感じ取ったことが、優しい言葉や創作のきっかけになりそうです。",
+        "hint": "浮かんだ気持ちをメモしたり、好きな表現にしてみたりしましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "心に浮かんだ気持ちをメモにしたり、好きな表現や創作にしたりしましょう。",
+            "actions": [
+              "self_expression",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "心に浮かんだ気持ちをメモにしたり、好きな表現や創作にしたりしましょう。",
+            "actions": [
+              "self_expression",
+              "creation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "嬉しかったことや大切な人への気持ちを、優しい言葉で伝えてみましょう。",
+            "actions": [
+              "affection"
+            ]
+          },
+          "quiet": {
+            "hint": "大切な人に伝えたいことを、優しい言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "感じ取ったことをメモにして、企画や作品のアイデアに活かしてみましょう。",
+            "actions": [
+              "ideation",
+              "planning_concept"
+            ]
+          },
+          "quiet": {
+            "hint": "感じ取ったことをメモにして、企画や作品のアイデアに活かしてみましょう。",
+            "actions": [
+              "ideation",
+              "planning_concept"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "心に残った作品や体験を振り返り、自分が楽しみに使いたいお金を考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "心に残った作品や体験を振り返り、自分が楽しみに使いたいお金を考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mars:square": {
+      "basis": {
+        "guidance": "ちょっとしたことが気になり、反応が急になるかもしれません。",
+        "hint": "言葉や行動を急がず、慣れた作業や軽い運動に気持ちを向けてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "言葉や行動を急がず、慣れた作業や軽いストレッチに気持ちを向けてみましょう。",
+            "actions": [
+              "task",
+              "stretch"
+            ]
+          },
+          "quiet": {
+            "hint": "言葉や行動を急がず、慣れた作業や軽いストレッチに気持ちを向けてみましょう。",
+            "actions": [
+              "task",
+              "stretch"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "気になることがあってもすぐに反応せず、一人で落ち着く時間を取り、伝えたいことを考えてみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          },
+          "quiet": {
+            "hint": "気になることがあってもすぐに反応せず、一人で落ち着く時間を取り、伝えたいことを考えてみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "急いで返事をしたり仕事を進めたりせず、慣れた作業や短い休憩で気持ちを切り替えましょう。",
+            "actions": [
+              "task",
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "急いで返事をしたり仕事を進めたりせず、慣れた作業や短い休憩で気持ちを切り替えましょう。",
+            "actions": [
+              "task",
+              "break"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気になったものがあってもすぐに行動せず、普段の家計簿の記録など慣れた作業で気持ちを切り替えましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "気になったものがあってもすぐに行動せず、普段の家計簿の記録など慣れた作業で気持ちを切り替えましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "moon_pluto:square": {
+      "basis": {
+        "guidance": "一つの出来事が強く気になり、ほかのことに気持ちを向けにくいかもしれません。",
+        "hint": "答えを急がず、いったん目の前の作業に戻ってみましょう。気持ちを書き留めておくのもよさそうです。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "答えを急がず、いったん目の前の作業に戻ってみましょう。気持ちを書き留めてもよさそうです。",
+            "actions": [
+              "task",
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "答えを急がず、いったん目の前の作業に戻ってみましょう。気持ちを書き留めてもよさそうです。",
+            "actions": [
+              "task",
+              "self_expression"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "答えを急がず、一人で落ち着いて、気になっていることを文章にしてみましょう。",
+            "actions": [
+              "personal_time",
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "答えを急がず、一人で落ち着いて、気になっていることを文章にしてみましょう。",
+            "actions": [
+              "personal_time",
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "気になることはメモに残し、答えを急がず、いったん目の前の作業に戻ってみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "気になることはメモに残し、答えを急がず、いったん目の前の作業に戻ってみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気になっている支出や持ち物のことを書き留め、答えを急がず、いったん普段の家計簿の記録に戻ってみましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "気になっている支出や持ち物のことを書き留め、答えを急がず、いったん普段の家計簿の記録に戻ってみましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mars:opposition": {
+      "basis": {
+        "guidance": "気持ちのままに動きたい一方、周りの反応も気になるかもしれません。",
+        "hint": "何を伝えたいのか落ち着いて考え、気持ちを切り替えてから必要な行動を選びましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "何を伝えたいのか落ち着いて考え、軽く気分を切り替えてから予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "何を伝えたいのか落ち着いて考え、軽く気分を切り替えてから予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手の反応が気になるときは、伝えたいことを文章にして、気持ちを落ち着けてから言葉を選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の反応が気になるときは、伝えたいことを文章にして、気持ちを落ち着けてから言葉を選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "伝えたいことや進めたい作業を整理し、気持ちを切り替えてから取りかかる順番を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことや進めたい作業を整理し、気持ちを切り替えてから取りかかる順番を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気になることを振り返り、周りの意見だけで行動せず、気持ちを落ち着けてから出費の予定を考えましょう。",
+            "actions": [
+              "reflection",
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "気になることを振り返り、周りの意見だけで行動せず、気持ちを落ち着けてから出費の予定を考えましょう。",
+            "actions": [
+              "reflection",
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mars:conjunction": {
+      "basis": {
+        "guidance": "気持ちが行動につながりやすく、物事に勢いよく取り組めそうです。",
+        "hint": "気になっていた家事や作業に手をつけたり、体を動かしたりしてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になっていた家事や作業に取りかかったり、体を動かしたりしてみましょう。",
+            "actions": [
+              "housework",
+              "task",
+              "exercise"
+            ]
+          },
+          "quiet": {
+            "hint": "気になっていたことの中から、静かにできる作業を一つ選んで始めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "会いたい人に自分から声をかけたり、一緒にしたいことを提案したりしてみましょう。",
+            "actions": [
+              "approach"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことを文章にしたり、次に会う予定を考えたりしてみましょう。",
+            "actions": [
+              "self_expression",
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "やりかけの作業や後回しにしていた仕事に手をつけてみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "やりかけの作業や後回しにしていた仕事に手をつけてみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "後回しにしていた家計簿の記録や必要な支払い予定の確認を進めてみましょう。",
+            "actions": [
+              "household_ledger",
+              "payment_review"
+            ]
+          },
+          "quiet": {
+            "hint": "後回しにしていた家計簿の記録や必要な支払い予定の確認を進めてみましょう。",
+            "actions": [
+              "household_ledger",
+              "payment_review"
+            ]
+          }
+        }
+      }
+    },
+    "moon_jupiter:square": {
+      "basis": {
+        "guidance": "楽しい気分から予定や買い物の候補が増えすぎるかもしれません。",
+        "hint": "使える時間や予算を確認し、特に楽しみたいものに絞ってみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "使える時間や予算を確認し、特に楽しみたい予定を一つ選んでみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "使える時間や予算を確認し、特に楽しみたい予定を一つ選んでみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "会いたい人や楽しみたい予定が増えたら、時間や予算に余裕を残して、特に楽しみにしている予定を選びましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "会いたい人や楽しみたい予定が増えたら、時間や予算に余裕を残して、特に楽しみにしている予定を選びましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "気になる仕事の案や予定を増やしすぎず、使える時間や予算を確認して、特に取り組みたい作業に絞りましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "気になる仕事の案や予定を増やしすぎず、使える時間や予算を確認して、特に取り組みたい作業に絞りましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "買い物や楽しみの候補が増えたら、使える予算を確認して、本当に楽しみたいものに絞りましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "買い物や楽しみの候補が増えたら、使える予算を確認して、本当に楽しみたいものに絞りましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mercury:sextile": {
+      "basis": {
+        "guidance": "ちょっとした会話や情報から、自分の気持ちを理解する手がかりが見つかりそうです。",
+        "hint": "気になった言葉をメモしたり、相手の感じ方を聞いたりしてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気になった言葉をメモにして、自分がどう感じたか振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "気になった言葉をメモにして、自分がどう感じたか振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手の感じ方を聞きながら、自分がどう感じたかも大切にして会話を楽しみましょう。",
+            "actions": [
+              "conversation"
+            ]
+          },
+          "quiet": {
+            "hint": "印象に残った言葉から、自分がどう感じたかを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "人の意見や集めた情報の中で気になったことを振り返り、自分の考えと一緒にメモにしてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "人の意見や集めた情報の中で気になったことを振り返り、自分の考えと一緒にメモにしてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気になった商品やサービスの情報を調べ、自分がなぜ興味を持ったのか考えてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "気になった商品やサービスの情報を調べ、自分がなぜ興味を持ったのか考えてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "moon_pluto:opposition": {
+      "basis": {
+        "guidance": "自分が大切にしたい気持ちと、相手や状況の変化との間で迷うかもしれません。",
+        "hint": "自分では変えられないことまで抱え込まず、今できることを選んでみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自分では変えられないことまで抱え込まず、今できることを選ぶために予定を整理しましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "自分では変えられないことまで抱え込まず、今できることを選ぶために予定を整理しましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手や状況を無理に変えようとせず、自分が大切にしたい気持ちを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "相手や状況を無理に変えようとせず、自分が大切にしたい気持ちを文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "自分では変えられないことまで抱え込まず、自分で進められる作業を選んでみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "自分では変えられないことまで抱え込まず、自分で進められる作業を選んでみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "周りの状況を無理に変えようとせず、自分で見直せる家計の予定を整理しましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "周りの状況を無理に変えようとせず、自分で見直せる家計の予定を整理しましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "moon_saturn:trine": {
+      "basis": {
+        "guidance": "落ち着いていつものことに取り組みやすくなりそうです。",
+        "hint": "慣れた家事や勉強など、こつこつ進めることに時間を使ってみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "普段の約束や連絡を大切にして、これから無理なく過ごせる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "普段の約束や連絡を大切にして、これから無理なく過ごせる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計簿など、普段から続けているお金の管理を自分のペースで進めましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "家計簿など、普段から続けているお金の管理を自分のペースで進めましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "moon_jupiter:conjunction": {
+      "basis": {
+        "guidance": "気持ちが広がり、楽しいことや人とのつながりに関心が向きそうです。",
+        "hint": "身近な楽しみや興味のあることにゆっくり時間を使ってみましょう。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "人との話から関心のある分野を見つけたら、仕事に活かせる知識をゆっくり調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "人との話から関心のある分野を見つけたら、仕事に活かせる知識をゆっくり調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "身近な人と一緒に食事や趣味を楽しんだり、興味のある交流の機会を探したりしましょう。",
+            "actions": [
+              "meal",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に楽しみたい趣味や交流の機会を調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "無理のない予算で、身近な趣味やレジャーを楽しんでみましょう。",
+            "actions": [
+              "hobby",
+              "leisure"
+            ]
+          },
+          "quiet": {
+            "hint": "楽しみたいことに使える予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "moon_neptune:square": {
+      "basis": {
+        "guidance": "周りの気分に影響され、何を感じているのかわかりにくくなるかもしれません。",
+        "hint": "一人で落ち着ける時間を作り、自分の気持ちと相手の事情を分けてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "一人で落ち着ける時間を取り、自分の気持ちを振り返り、相手の事情とは分けて考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で落ち着ける時間を取り、自分の気持ちを振り返り、相手の事情とは分けて考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "一人で落ち着く時間を作り、自分の感じ方と相手の事情を分けて考えてみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で落ち着く時間を作り、自分の感じ方と相手の事情を分けて考えてみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "一度休憩を取り、自分が感じたことと周囲で実際に起きていることを分けてみましょう。",
+            "actions": [
+              "break"
+            ]
+          },
+          "quiet": {
+            "hint": "一度休憩を取り、自分が感じたことと周囲で実際に起きていることを分けてみましょう。",
+            "actions": [
+              "break"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "一人で落ち着く時間を取り、周囲の意見と自分が大切にしたいお金の使い方を分けて振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で落ち着く時間を取り、周囲の意見と自分が大切にしたいお金の使い方を分けて振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "sun_moon:square": {
+      "basis": {
+        "guidance": "やりたいことがあっても、気持ちがついてこないことがあるかもしれません。そんなときは、無理に頑張らなくても大丈夫。できることから少しずつ進めていきましょう。",
+        "hint": "いつも通りの家事や慣れている仕事など、取り組みやすいことを選んでみましょう。予定通りに進まなくても、焦らず自分のペースを大切にしましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "いつも通りの家事や作業など、取り組みやすいことを選びましょう。予定通りに進まなくても、焦らず自分のペースを大切にしましょう。",
+            "actions": [
+              "housework",
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "取り組みやすい静かな作業を選び、予定通りに進まなくても焦らず自分のペースを大切にしましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "いつも通りの過ごし方を選び、気持ちがついてこない予定は無理なく見直しましょう。焦らず自分のペースを大切にしましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "いつも通りの過ごし方を選び、気持ちがついてこない予定は無理なく見直しましょう。焦らず自分のペースを大切にしましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "慣れている作業から始めましょう。予定通りに進まなくても、焦らず自分のペースを大切にしましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "慣れている作業から始めましょう。予定通りに進まなくても、焦らず自分のペースを大切にしましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "いつも通りの家計簿など、取り組みやすい管理から始めましょう。予定通りに進まなくても焦らず、自分のペースを大切にしましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "いつも通りの家計簿など、取り組みやすい管理から始めましょう。予定通りに進まなくても焦らず、自分のペースを大切にしましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "moon_uranus:conjunction": {
+      "basis": {
+        "guidance": "いつもと違う刺激が欲しくなり、気分に合わせて過ごし方を変えたくなりそうです。",
+        "hint": "身近な環境や趣味に小さな変化を取り入れてみましょう。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "いつもの作業に小さな工夫を取り入れ、気分を変えながら使いやすい方法を試しましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          },
+          "quiet": {
+            "hint": "いつもの作業に小さな工夫を取り入れ、気分を変えながら使いやすい方法を試しましょう。",
+            "actions": [
+              "process_improvement"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "いつもとは少し違う趣味や過ごし方を、無理のない範囲で人と楽しんでみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "次の予定に取り入れたい小さな変化を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "手持ちのものを使って過ごし方を工夫したり、新しい趣味の費用を調べたりしてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "手持ちのものを使って過ごし方を工夫したり、新しい趣味の費用を調べたりしてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "venus_pluto:square": {
+      "basis": {
+        "guidance": "好きなものへのこだわりが強くなり、手放すことが難しく感じられるかもしれません。",
+        "hint": "本当に必要なものかを考え、決めにくいことはいったん保留してもよさそうです。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "本当に必要なものか振り返り、決めにくいことはいったん保留してもよさそうです。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "本当に必要なものか振り返り、決めにくいことはいったん保留してもよさそうです。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手や好きなものへのこだわりが強くなったと感じたら、自分が大切にしたい関わり方を振り返りましょう。決めにくいことは急がなくてもよさそうです。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "相手や好きなものへのこだわりが強くなったと感じたら、自分が大切にしたい関わり方を振り返りましょう。決めにくいことは急がなくてもよさそうです。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "こだわっていることが本当に必要か振り返り、決めにくいことは一度整理して考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "こだわっていることが本当に必要か振り返り、決めにくいことは一度整理して考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "気になる持ち物や買い物の候補が本当に必要か確認しましょう。迷うときは無理に決めず、条件や目的を確かめてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "気になる持ち物や買い物の候補が本当に必要か確認しましょう。迷うときは無理に決めず、条件や目的を確かめてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "venus_saturn:trine": {
+      "basis": {
+        "guidance": "じっくり時間をかけて、大切なものや信頼関係を育てやすくなりそうです。",
+        "hint": "手入れや家計の整理、相手への思いやりなど、日頃の積み重ねを大切にしてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "大切な持ち物を手入れしたり、日頃の積み重ねを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "大切な持ち物を手入れしたり、日頃の積み重ねを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "普段の思いやりや約束を大切にし、長く続けられる関わり方を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "普段の思いやりや約束を大切にし、長く続けられる関わり方を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "日頃の約束や資料を確認し、信頼を積み重ねるために必要な準備を進めてみましょう。",
+            "actions": [
+              "checking",
+              "preparation"
+            ]
+          },
+          "quiet": {
+            "hint": "日頃の約束や資料を確認し、信頼を積み重ねるために必要な準備を進めてみましょう。",
+            "actions": [
+              "checking",
+              "preparation"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "いつもの家計簿を整理し、大切なものを長く使えるように手入れしてみましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "いつもの家計簿を整理し、大切なものを長く使えるように手入れしてみましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "sun_mars:trine": {
+      "basis": {
+        "guidance": "自分の意志と行動がかみ合い、目の前のことに力を注ぎやすくなりそうです。",
+        "hint": "進めたい作業にまとまった時間を使ってみましょう。無理のない範囲で少し難しいことに取り組むのもよさそうです。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "仕上げたい作業にまとまった時間を取り、無理のない範囲で少し難しい課題も試してみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "仕上げたい作業にまとまった時間を取り、無理のない範囲で少し難しい課題も試してみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "overall": {
+          "day": {
+            "hint": "進めたい作業にまとまった時間を使い、無理のない範囲で少し難しいことも試してみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "進めたい作業にまとまった時間を使い、無理のない範囲で少し難しいことも試してみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:moon:aries": {
+      "basis": {
+        "guidance": "気持ちを行動に移すことに目を向ける切り替わりです。",
+        "hint": "今から取り組みやすいことを一つ選び、無理なく始めてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "身の回りのことから、今取り組みやすい小さな作業を一つ選んで始めましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "身の回りのことから、今取り組みやすい小さな作業を一つ選んで始めましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "伝えたい気持ちがあれば、まず文章にして無理なく一歩踏み出しましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい気持ちがあれば、まず文章にして無理なく一歩踏み出しましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "今取りかかりやすい作業を一つ選び、無理なく始めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "今取りかかりやすい作業を一つ選び、無理なく始めてみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計簿の記録など、今から無理なく始められる管理を一つ選びましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          },
+          "quiet": {
+            "hint": "家計簿の記録など、今から無理なく始められる管理を一つ選びましょう。",
+            "actions": [
+              "household_ledger"
+            ]
+          }
+        }
+      }
+    },
+    "moon_venus:opposition": {
+      "basis": {
+        "guidance": "誰かと過ごしたい気持ちと、一人でくつろぎたい気持ちの間で迷うかもしれません。",
+        "hint": "一人の時間と人と関わる時間を無理のないように組み合わせてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "一人で過ごす時間と人と過ごす予定を、無理のないように組み合わせてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で過ごす時間と人と過ごす予定を、無理のないように組み合わせてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "一人でくつろぐ時間と会いたい人との予定を、どちらも無理のないように組み合わせましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "一人でくつろぐ時間と会いたい人との予定を、どちらも無理のないように組み合わせましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "一人で集中したい作業と、人と協力して進めたい仕事を分け、無理のない予定にしましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で集中したい作業と、人と協力して進めたい仕事を分け、無理のない予定にしましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "人と楽しむことに使うお金と、自分一人の楽しみに使うお金を、無理のない予算に整えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "人と楽しむことに使うお金と、自分一人の楽しみに使うお金を、無理のない予算に整えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "moon_pluto:trine": {
+      "basis": {
+        "guidance": "自分の気持ちを落ち着いて見つめ、必要な変化を考えやすくなりそうです。",
+        "hint": "ずっと気になっていたものや習慣を、自分に合う形に整えてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "ずっと気になっていた習慣を振り返り、今の自分に合う形に整えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "ずっと気になっていた習慣を振り返り、今の自分に合う形に整えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "今までの人との関わりを振り返り、どんな関係や過ごし方なら自分の気持ちに合うか考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "今までの人との関わりを振り返り、どんな関係や過ごし方なら自分の気持ちに合うか考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "前から気になっていた働き方や仕事の習慣を振り返り、自分に合う形に整えられる点を考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "前から気になっていた働き方や仕事の習慣を振り返り、自分に合う形に整えられる点を考えましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "長く気になっていた出費やお金の使い方を振り返り、今の暮らしに合う方法を考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "長く気になっていた出費やお金の使い方を振り返り、今の暮らしに合う方法を考えてみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mercury:opposition": {
+      "basis": {
+        "guidance": "頭で納得していても気持ちが違う方向に向くかもしれません。",
+        "hint": "どう思うかと、実際に何が起きているかを分けて考えてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "実際に何が起きているか確認し、自分がどう思うかとは分けて考えてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "実際に何が起きているか確認し、自分がどう思うかとは分けて考えてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手の言葉や出来事と、自分が感じていることを分けて文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "相手の言葉や出来事と、自分が感じていることを分けて文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "確認できている事実と、自分がどう感じているかを分けてメモに整理してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "確認できている事実と、自分がどう感じているかを分けてメモに整理してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "実際に使った金額や条件を確認し、自分がどう感じているかとは分けて考えてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "実際に使った金額や条件を確認し、自分がどう感じているかとは分けて考えてみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:moon:leo": {
+      "basis": {
+        "guidance": "楽しみや自己表現に気持ちを向ける切り替わりです。",
+        "hint": "自分が楽しめることを一つ選んで、自由に取り組んでみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自分が楽しめる趣味や表現を一つ選び、自由に取り組んでみましょう。",
+            "actions": [
+              "hobby",
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "自分が楽しめる趣味や表現を一つ選び、自由に取り組んでみましょう。",
+            "actions": [
+              "hobby",
+              "self_expression"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "好きなことや気持ちを自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "好きなことや気持ちを自分の言葉で文章にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "得意な表現や浮かんだ発想を、企画や作品づくりに活かしてみましょう。",
+            "actions": [
+              "planning_concept",
+              "creation"
+            ]
+          },
+          "quiet": {
+            "hint": "得意な表現や浮かんだ発想を、企画や作品づくりに活かしてみましょう。",
+            "actions": [
+              "planning_concept",
+              "creation"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "今の予算で自分が楽しめることを考え、好きなことに時間を使ってみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "今の予算で自分が楽しめることを考え、好きなことに時間を使ってみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "moon_uranus:opposition": {
+      "basis": {
+        "guidance": "自由に過ごしたい気持ちと、慣れた環境で安心したい気持ちが交互に出てくるかもしれません。",
+        "hint": "変更することとそのままにしておくことを分け、気分に合わせて選べるようにしましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "変更したいこととそのままにしたいことを分け、気分に合わせて選べる予定を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "変更したいこととそのままにしたいことを分け、気分に合わせて選べる予定を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "いつも通り過ごしたいことと、変えてみたい予定を分け、無理なく選べるようにしましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "いつも通り過ごしたいことと、変えてみたい予定を分け、無理なく選べるようにしましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "変えてみたい手順と慣れたまま進めたい作業を分け、使いやすい順番を決めましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "変えてみたい手順と慣れたまま進めたい作業を分け、使いやすい順番を決めましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "いつもの家計管理で変えたいところと、続けたいところを分けて振り返りましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "いつもの家計管理で変えたいところと、続けたいところを分けて振り返りましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "mercury_mars:trine": {
+      "basis": {
+        "guidance": "考えと行動のまとまりがよく、作業をテンポよく進められそうです。",
+        "hint": "書類作成や練習など、考えたことを形にする作業に時間を使ってみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "伝えたいことを自分の言葉で文章にして、考えを形にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことを自分の言葉で文章にして、考えを形にしてみましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "mercury_jupiter:trine": {
+      "basis": {
+        "guidance": "幅広い情報をつなげて考えやすく、学びが深まりそうです。",
+        "hint": "読んだ内容をまとめたり、学んだことを身近な場面で試したりしてみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "相手から聞いた話や興味を持ったことをつなげながら、新しい話題について調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          },
+          "quiet": {
+            "hint": "相手から聞いた話や興味を持ったことをつなげながら、新しい話題について調べてみましょう。",
+            "actions": [
+              "research"
+            ]
+          }
+        }
+      }
+    },
+    "sun_mars:conjunction": {
+      "basis": {
+        "guidance": "やると決めたことに力を注ぎやすく、行動を起こす意欲が高まりそうです。",
+        "hint": "やりかけのことや、始めるきっかけを探していたことに力を使ってみましょう。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "やると決めた仕事や、やりかけの作業に時間を使ってみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "やると決めた仕事や、やりかけの作業に時間を使ってみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "overall": {
+          "day": {
+            "hint": "やりかけの作業や、始めるきっかけを探していたことを一つ選んで力を使ってみましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "やりかけの作業や、始めるきっかけを探していたことを一つ選んで力を使ってみましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        }
+      }
+    },
+    "station:jupiter:retrograde": {
+      "basis": {
+        "guidance": "これから広げたいことや、学びの方向を確認する節目と考えられます。",
+        "hint": "興味のあることが増えているなら、特に深めたいテーマを選んでみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "興味のあることが増えているなら、これから深めたいテーマや目標を選んでみましょう。",
+            "actions": [
+              "goal_setting"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のあることが増えているなら、これから深めたいテーマや目標を選んでみましょう。",
+            "actions": [
+              "goal_setting"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "興味のある仕事や学びの中から、特に身につけたい目標を考えてみましょう。",
+            "actions": [
+              "goal_setting"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある仕事や学びの中から、特に身につけたい目標を考えてみましょう。",
+            "actions": [
+              "goal_setting"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "お金について気になる知識が増えていたら、特に学びたいことを一つ選んで勉強しましょう。",
+            "actions": [
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "お金について気になる知識が増えていたら、特に学びたいことを一つ選んで勉強しましょう。",
+            "actions": [
+              "study"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:moon:pisces": {
+      "basis": {
+        "guidance": "感覚や心のゆとりを大切にする切り替わりです。",
+        "hint": "気分に合う作品や落ち着く過ごし方を選んでみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "気分に合う本や作品に触れ、心地よくリラックスできる時間を過ごしましょう。",
+            "actions": [
+              "reading",
+              "relaxation"
+            ]
+          },
+          "quiet": {
+            "hint": "気分に合う本や作品に触れ、心地よくリラックスできる時間を過ごしましょう。",
+            "actions": [
+              "reading",
+              "relaxation"
+            ]
+          }
+        }
+      }
+    },
+    "moon_pluto:sextile": {
+      "basis": {
+        "guidance": "引っかかっていた気持ちを整理するきっかけが見つかりそうです。",
+        "hint": "思い出の品や記録を見直したり、気持ちを書き留めたりしてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "思い出の品や記録を振り返ったり、気持ちを文章にしてみたりしましょう。",
+            "actions": [
+              "reflection",
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "思い出の品や記録を振り返ったり、気持ちを文章にしてみたりしましょう。",
+            "actions": [
+              "reflection",
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:moon:scorpio": {
+      "basis": {
+        "guidance": "気持ちを落ち着いて見つめる切り替わりです。",
+        "hint": "何が気になっているのかを書き留め、取り組みたいことを選びましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "何が気になっているのか気持ちを書き留め、取り組みたいことを選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "何が気になっているのか気持ちを書き留め、取り組みたいことを選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:mercury:aries": {
+      "basis": {
+        "guidance": "考えを行動につなげることに目を向ける節目です。",
+        "hint": "最初に調べることや伝えたいことを短くまとめてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "最初に調べることや伝えたいことを短い文章にまとめてみましょう。",
+            "actions": [
+              "research",
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "最初に調べることや伝えたいことを短い文章にまとめてみましょう。",
+            "actions": [
+              "research",
+              "self_expression"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:venus:taurus": {
+      "basis": {
+        "guidance": "心地よさや大切にしたいものに目を向ける節目です。",
+        "hint": "今あるものの中から、ゆっくり楽しみたいことを選びましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "今あるものから、好きな趣味や落ち着く過ごし方を選んでみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "今あるものから、好きな趣味や落ち着く過ごし方を選んでみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "大切な人と好きな食事を味わったり、落ち着いて過ごせる時間を選んだりしましょう。",
+            "actions": [
+              "meal"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で心地よく過ごす時間を取ってみましょう。",
+            "actions": [
+              "personal_time"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "普段使っている道具や環境を見直し、心地よく作業できるように整えましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "普段使っている道具や環境を見直し、心地よく作業できるように整えましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "手持ちのものを振り返り、今ある楽しみをゆっくり味わってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "手持ちのものを振り返り、今ある楽しみをゆっくり味わってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:mars:libra": {
+      "basis": {
+        "guidance": "協力することや役割を合わせることに目を向ける節目です。",
+        "hint": "一緒に進めたい作業の目的や分担を整理しましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "一緒に進めたい作業の目的や分担を整理し、話し合ってみましょう。",
+            "actions": [
+              "discussion"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に進めたい作業の目的や分担を考え、次に話し合う内容を準備しましょう。",
+            "actions": [
+              "preparation"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "一緒に過ごす予定や分担を話し合い、お互いが無理なくできることを考えましょう。",
+            "actions": [
+              "discussion"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に過ごす予定や分担について、話し合いたいことを考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "共同作業の目的や役割を確認し、お互いの進め方を整理しましょう。",
+            "actions": [
+              "collaboration",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "共同作業の目的や役割を確認し、引き継ぎの内容を準備しましょう。",
+            "actions": [
+              "checking",
+              "handover"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "一緒に使うお金があれば、目的や分担する予算を整理してみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "一緒に使うお金があれば、目的や分担する予算を整理してみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "venus_neptune:opposition": {
+      "basis": {
+        "guidance": "思い描いている関係や楽しみ方と、実際の状況の違いが気になるかもしれません。",
+        "hint": "こうあってほしいという思いと、今わかっていることを分けて考えてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "こうあってほしいという思いと、今わかっていることを分けて確認しましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "こうあってほしいという思いと、今わかっていることを分けて確認しましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "こうなってほしいと思う関係と、実際の相手の言葉や状況を分けて、自分の気持ちを振り返りましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "こうなってほしいと思う関係と、実際の相手の言葉や状況を分けて、自分の気持ちを振り返りましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "理想の働き方と今の状況を分けて、何ができるか確認してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "理想の働き方と今の状況を分けて、何ができるか確認してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "こうしたいというお金の使い方と、今わかっている予算や条件を分けて確認しましょう。",
+            "actions": [
+              "budget",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "こうしたいというお金の使い方と、今わかっている予算や条件を分けて確認しましょう。",
+            "actions": [
+              "budget",
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "moon_neptune:opposition": {
+      "basis": {
+        "guidance": "相手への共感が大きくなり、自分の希望が後回しになるかもしれません。",
+        "hint": "力になりたい気持ちも大切にしながら、自分ができる範囲を考えてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "人の力になりたい気持ちも大切にしながら、自分ができる範囲や予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "人の力になりたい気持ちも大切にしながら、自分ができる範囲や予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手を思う気持ちも大切にしながら、自分の希望と無理なくできることを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "相手を思う気持ちも大切にしながら、自分の希望と無理なくできることを振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "人を助けたい気持ちも大切にしながら、無理なく引き受けられる量と自分の仕事の予定を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "人を助けたい気持ちも大切にしながら、無理なく引き受けられる量と自分の仕事の予定を考えましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "人の力になりたい気持ちと自分の暮らしの両方を大切にし、無理なく使える予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          },
+          "quiet": {
+            "hint": "人の力になりたい気持ちと自分の暮らしの両方を大切にし、無理なく使える予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "mars_jupiter:sextile": {
+      "basis": {
+        "guidance": "少し難しいことにも取り組むきっかけが見つかりそうです。",
+        "hint": "興味のある学びや活動を、小さな課題から実際に試してみましょう。"
+      },
+      "applications": {
+        "work": {
+          "day": {
+            "hint": "興味のある分野の少し難しい仕事や技術を、小さな練習から試してみましょう。",
+            "actions": [
+              "skill"
+            ]
+          },
+          "quiet": {
+            "hint": "興味のある分野の少し難しい仕事や技術を、小さな練習から試してみましょう。",
+            "actions": [
+              "skill"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "お金の管理について興味があることを、一つずつ勉強してみましょう。",
+            "actions": [
+              "study"
+            ]
+          },
+          "quiet": {
+            "hint": "お金の管理について興味があることを、一つずつ勉強してみましょう。",
+            "actions": [
+              "study"
+            ]
+          }
+        }
+      }
+    },
+    "venus_saturn:square": {
+      "basis": {
+        "guidance": "楽しみたい気持ちがあっても、責任や費用が気になるかもしれません。",
+        "hint": "無理に楽しみを我慢するのではなく、時間や予算の中で自分が満足できることを選んでみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "楽しみを我慢するだけでなく、自分も相手も無理なく楽しめる時間や予算で予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "楽しみを我慢するだけでなく、自分も相手も無理なく楽しめる時間や予算で予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "venus_pluto:opposition": {
+      "basis": {
+        "guidance": "自分の大切にしているものと、相手の価値観の違いが気になるかもしれません。",
+        "hint": "同じものを好きになる必要はありません。違いを認めながら、自分が心地よい関わり方を考えてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "同じものを好きになる必要はありません。違いを認め、自分が大切にしたいことを振り返りましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "同じものを好きになる必要はありません。違いを認め、自分が大切にしたいことを振り返りましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "人と同じものにお金を使う必要はありません。自分が大切にしたい使い方を振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          },
+          "quiet": {
+            "hint": "人と同じものにお金を使う必要はありません。自分が大切にしたい使い方を振り返ってみましょう。",
+            "actions": [
+              "reflection"
+            ]
+          }
+        }
+      }
+    },
+    "ingress:mercury:capricorn": {
+      "basis": {
+        "guidance": "考えを具体的な手順にすることに目を向ける節目です。",
+        "hint": "進めたいことの目的や条件をまとめてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "進めたいことの目的や条件をまとめ、取りかかる順番を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "進めたいことの目的や条件をまとめ、取りかかる順番を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "mars_saturn:trine": {
+      "basis": {
+        "guidance": "集中力と粘り強さを活かして、こつこつ進められそうです。",
+        "hint": "練習や勉強、細かな作業など、時間をかけて仕上げたいことに取り組んでみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "普段続けてきた関わり方や約束を大切にし、無理なく続けられる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "普段続けてきた関わり方や約束を大切にし、無理なく続けられる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "sun_saturn:square": {
+      "basis": {
+        "guidance": "やらなければいけないことが気になり、心に余裕がなくなるかもしれません。",
+        "hint": "すべてを一度にこなそうとせず、できることから一つずつ取り組んでみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "すべてを一度にこなそうとせず、できる作業から一つずつ進めましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "すべてを一度にこなそうとせず、できる作業から一つずつ進めましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "すべてを一度に終えようとせず、できる作業から一つずつ進めましょう。",
+            "actions": [
+              "task"
+            ]
+          },
+          "quiet": {
+            "hint": "すべてを一度に終えようとせず、できる作業から一つずつ進めましょう。",
+            "actions": [
+              "task"
+            ]
+          }
+        }
+      }
+    },
+    "venus_jupiter:conjunction": {
+      "basis": {
+        "guidance": "好きなものや人とのつながりが広がり、楽しみに気持ちが向きそうです。",
+        "hint": "今ある楽しみをゆっくり味わい、自分が本当に喜べることに時間を使ってみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "今ある楽しみをゆっくり味わい、好きな趣味に時間を使ってみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "今ある楽しみをゆっくり味わい、好きな趣味に時間を使ってみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "好きな人や気の合う人と会話や趣味を楽しみ、自分が本当に心地よいと感じる時間を過ごしましょう。",
+            "actions": [
+              "conversation",
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "一人で心地よく過ごせる時間や、次に人と楽しみたい予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "使える予算の中で、今ある楽しみやお気に入りの外食をゆっくり味わいましょう。",
+            "actions": [
+              "dining_out"
+            ]
+          },
+          "quiet": {
+            "hint": "今ある楽しみに使える予算を考えてみましょう。",
+            "actions": [
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "sun_venus:conjunction": {
+      "basis": {
+        "guidance": "自分の好きなものや心地よいと感じることが、はっきりしてきそうです。",
+        "hint": "人からどう見られるかよりも、自分が好きだと思えるものを選んでみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "人からどう見られるかよりも、本当に好きな趣味や、自分が心地よく感じるものを選んでみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          },
+          "quiet": {
+            "hint": "人からどう見られるかよりも、本当に好きな趣味や、自分が心地よく感じるものを選んでみましょう。",
+            "actions": [
+              "hobby"
+            ]
+          }
+        }
+      }
+    },
+    "sun_uranus:square": {
+      "basis": {
+        "guidance": "決まった予定ややり方が窮屈に感じられるかもしれません。",
+        "hint": "すべてを変えるのではなく、自分で変えられる部分を探してみましょう。"
+      },
+      "applications": {
+        "love": {
+          "day": {
+            "hint": "今までの関わり方をすべて変えようとせず、自分で変えられる予定や過ごし方を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "今までの関わり方をすべて変えようとせず、自分で変えられる予定や過ごし方を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "家計のやり方をすべて変えようとせず、自分で工夫できるところを確認してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "家計のやり方をすべて変えようとせず、自分で工夫できるところを確認してみましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    },
+    "venus_jupiter:opposition": {
+      "basis": {
+        "guidance": "楽しみに使いたいものと、今大切にしておきたい時間やお金の間で迷うかもしれません。",
+        "hint": "自由に使える範囲を確認して、残しておきたい余裕も考えてみましょう。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "自由に使える時間や予算を確認し、余裕も残せる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          },
+          "quiet": {
+            "hint": "自由に使える時間や予算を確認し、余裕も残せる予定を考えてみましょう。",
+            "actions": [
+              "planning"
+            ]
+          }
+        }
+      }
+    },
+    "moon_mercury:square": {
+      "basis": {
+        "guidance": "気持ちと考えが食い違い、言葉がうまくまとまらないかもしれません。",
+        "hint": "伝えたいことを一度メモにまとめてみましょう。書いた内容や連絡の文章を読み返してから使うと落ち着いて進められそうです。"
+      },
+      "applications": {
+        "overall": {
+          "day": {
+            "hint": "伝えたいことを一度メモにまとめ、文章や連絡を読み返してから使いましょう。",
+            "actions": [
+              "self_expression",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことを一度メモにまとめ、文章や連絡を読み返してから使いましょう。",
+            "actions": [
+              "self_expression",
+              "checking"
+            ]
+          }
+        },
+        "love": {
+          "day": {
+            "hint": "相手に伝えたい気持ちを文章にし、書いた返信を読み返してから言葉を選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          },
+          "quiet": {
+            "hint": "相手に伝えたい気持ちを文章にし、書いた返信を読み返してから言葉を選びましょう。",
+            "actions": [
+              "self_expression"
+            ]
+          }
+        },
+        "work": {
+          "day": {
+            "hint": "伝えたい内容をメモに整理し、資料やメールを読み返してから使いましょう。",
+            "actions": [
+              "materials",
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたい内容をメモに整理し、資料やメールを読み返してから使いましょう。",
+            "actions": [
+              "materials",
+              "checking"
+            ]
+          }
+        },
+        "money": {
+          "day": {
+            "hint": "伝えたいことをメモにし、支払いなどに関する書類や連絡を読み返してから使いましょう。",
+            "actions": [
+              "checking"
+            ]
+          },
+          "quiet": {
+            "hint": "伝えたいことをメモにし、支払いなどに関する書類や連絡を読み返してから使いましょう。",
+            "actions": [
+              "checking"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

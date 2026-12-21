@@ -1,3 +1,4 @@
+import {renderSemanticAdvice} from "./semantic-prose.js";
 import {buildSemanticPlan} from "./semantic-integration.js";
 import {compileMoneyEntries,buildMoneyFortune} from "./money-fortune.js";
 import {compileWorkEntries,buildWorkFortune} from "./work-fortune.js";
@@ -55,7 +56,7 @@ function lunarAdviceTimeline(store,start,end,windows,configs){
  return out;
 }
 export function lunarAdviceBoundaries(store,start,end,windows,configs){return lunarAdviceTimeline(store,start,end,windows,configs).slice(1);}
-export async function buildJsonSchedule(store,start,end,configs){
+export async function buildJsonSchedule(store,start,end,configs,{semanticProse=true}={}){
  const dictionary=createInterpretationIndex(configs);
  const loveEntries=compileLoveEntries(configs,dictionary);
  const work=compileWorkEntries(configs,dictionary);
@@ -99,7 +100,10 @@ export async function buildJsonSchedule(store,start,end,configs){
   const moneyTimetable=timetable.map(f=>buildMoneyFortune(f,block,dictionary,money));
   const semanticPlans=Object.fromEntries(Object.entries({overall:timetable,love:loveTimetable,work:workTimetable,money:moneyTimetable})
     .map(([category,fortunes])=>[category,fortunes.map(f=>buildSemanticPlan(f,category,dictionary))]));
-  return {...block,timetable,loveTimetable,workTimetable,moneyTimetable,semanticPlans};
+  if(!semanticProse)return {...block,timetable,loveTimetable,workTimetable,moneyTimetable,semanticPlans};
+  const render=(fortunes,category)=>fortunes.map((f,sign)=>({...f,periodAdvice:renderSemanticAdvice(f,semanticPlans[category][sign],dictionary)}));
+  return {...block,timetable:render(timetable,"overall"),loveTimetable:render(loveTimetable,"love"),
+    workTimetable:render(workTimetable,"work"),moneyTimetable:render(moneyTimetable,"money"),semanticPlans};
  })};
 }
 

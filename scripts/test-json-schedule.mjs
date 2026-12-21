@@ -27,7 +27,7 @@ assert.ok(Math.abs(Date.parse(synthetic[0].endTime)-2700000)<=1);
 let total=0;
 for(const day of ["2026-12-11","2026-12-18","2026-12-31","2027-01-01","2027-07-09","2027-07-10","2027-12-15"]){
  const a=Date.parse(day+"T00:00:00+09:00"),b=a+86400000;
- const s=await buildJsonSchedule(store,a,b,configs);
+ const s=await buildJsonSchedule(store,a,b,configs,{semanticProse:false});
  assert.ok(!("dailyPoints" in s));
  if(day==="2027-07-10")assert.ok(s.events.some(e=>e.type==="station"&&e.body==="neptune"));
  assert.equal(Date.parse(s.blocks[0].startTime),a);assert.equal(Date.parse(s.blocks.at(-1).endTime),b);

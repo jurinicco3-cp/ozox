@@ -1,0 +1,206 @@
+// Source-backed prose. Never replace a placement's meaning with a direction
+// label. The single-source tendency is verbatim; every synthesis is reviewed
+// against the exact source texts in semantic-integration.json.
+const positive="星の力を活かすヒント",caution="星と上手に付き合うヒント";
+const text=x=>typeof x==="string"&&x.trim().length>0;
+const fail=m=>{throw Error("意味文章設定: "+m);};
+const uniq=xs=>[...new Set(xs)];
+const split=s=>s.split(" ");
+const quietExtra={
+  overall:split("task"),
+  love:split("personal_time"),
+  work:split("task administration handover interview_preparation job_listing_search resume_writing"),
+  money:split("payment_review repayment_review investment_learning")
+};
+export const semanticQuietAllowed=(id,category,quietIds)=>
+  (quietIds.has(id)||quietExtra[category].includes(id))&&
+  !(category==="love"&&["hobby","consultation","discussion"].includes(id))&&
+  !(category==="money"&&["hobby","dining_out","leisure"].includes(id));
+// Literal cues are only used to establish that the original hint actually
+// contains the proposed action, never to invent a planetary interpretation.
+const actionCues={
+  hobby:/趣味|好きなこと|好きな活動|好きなもの|好きな分野|楽しみ|楽しめること|楽しめる時間/,
+  creation:/創作|作品|形にして|作品づくり/,
+  reading:/本を|本に|本や|本の|本など|本、|読書|読んだ内容|読む|読んで/,
+  outing:/出かけ|外出/,travel:/旅行/,walk:/散歩/,study:/勉強|学ぶ|学んだり|学びや準備|知識を深め/,
+  review:/復習/,research:/調べ|情報を集|情報収集|情報源を探|情報を探|情報や学習方法/,skill:/練習|技術|スキル|身につけ/,
+  housework:/家事/,cleaning:/掃除/,tidying:/片づけ|片付け|整理整頓/,cooking:/料理/,
+  redecorating:/模様替え/,decluttering:/必要なものと|必要のなく|持ち物を見直|手放/,
+  beauty:/美容|身だしなみ/,fashion:/服|ファッション/,self_improvement:/自分磨き/,
+  exercise:/体を動か|運動/,stretch:/ストレッチ|体を伸ば/,break:/休憩|体を休/,
+  sleep:/睡眠|眠/,bath:/入浴|お風呂/,relaxation:/心地よ|リラックス|ほっと|気持ちをゆる|くつろげ|落ち着ける時間|気持ちにゆとり/,
+  self_care:/セルフケア|自分をいたわ|落ち着ける場所/,self_analysis:/自分が何|自分の希望|得意なこと|自己分析/,
+  reflection:/振り返|思い返|気持ちを見つめ|気持ちを整理|感じたか|何に価値を感じ|役立つものと|理由や背景を比べ|変えたいことと残したい|気持ちを書き留め/,
+  self_expression:/文章|言葉に|自分の言葉|表現|書き留め|伝えたい気持ちをメモ|表現したい内容/,
+  ideation:/アイデア|発想|案を考|工夫を考|浮かんだ案|思い浮かんだ/,planning_concept:/企画/,
+  planning:/予定|順番|順序|計画|約束|優先したい|何を優先|優先する課題|取り組むかを決め|手順に分け|試す手順|目的や条件をまとめ|変えたいことと残したい|できることと協力/,preparation:/準備|備えて/,goal_setting:/目標/,
+  challenge:/試して|挑戦|新しいことに取り組/,
+  gift:/プレゼント|贈り物/,phone:/電話/,line:/LINE/,meal:/食事/,
+  socializing:/交流/,consultation:/相談|話を聞いてもら|信頼できる人に話/,
+  discussion:/話し合|相手の話|お互いの考え/,
+  task:/作業|仕事を進|業務|課題/,documents:/書類/,checking:/確認|確かめ|読み返|見直し|条件をまとめ|比べたいことをまとめ|役立つものと/,
+  shopping:/買い物を楽し|買い物に出かけ/,social_media_posting:/SNSで発信|SNSに投稿/,
+  dating_search:/恋活/,marriage_search:/婚活/,approach:/誘って|誘い|声をかけ/,
+  confession:/告白/,date:/デートを楽し|デートや趣味を楽し|デートや好きな趣味を楽し|デートや食事を楽し/,
+  affection:/感謝の気持ちを伝|気持ちを伝|優しい言葉.*伝/,
+  physical_affection:/お互い.*スキンシップを楽し/,
+  conversation:/会話|耳を傾け|話を聞|感じ方を聞|話題にして/,
+  personal_time:/一人で|一人の時間/,
+  first_meeting:/初めて会う人と|初めて会う人との会話/,
+  training:/練習|研修/,coordination:/打ち合わせでは/,meeting:/会議(?:や面接)?では/,
+  negotiation:/交渉/,individual_meeting:/面談/,presentation:/プレゼン/,
+  proposal:/提案/,sales:/営業/,report:/報告/,materials:/資料/,
+  administration:/事務作業/,process_improvement:/業務.*改善|作業.*改善|手順.*工夫|手順を見直|仕事.*工夫|工夫.*試|進めやすく|業務.*整え|作業環境.*工夫|小さな工夫|方法を試|新しい方法.*試|原因を調べ|業務を見直|業務.*見直|作業の仕方.*手順/,
+  collaboration:/共同作業/,instruction:/指導/,handover:/引き継ぎ/,networking:/交流|人脈/,
+  job_change:/転職活動/,job_search:/就職.*活動/,interview:/面接では/,
+  career_planning:/働き方|キャリア/,interview_preparation:/面接.*メモ|面接.*準備/,
+  job_listing_search:/求人を検索/,resume_writing:/履歴書.*まとめ/,
+  budget:/予算/,household_finance:/家計.*管理|家計.*方法/,household_ledger:/家計簿/,
+  price_comparison:/価格|費用を比べ/,cashflow_review:/収支/,fixed_cost_review:/固定費/,
+  insurance_review:/保険/,financial_planning:/資金計画/,payment_review:/支払い予定|支払いや家計の予定/,
+  repayment_review:/返済予定/,investment_learning:/資産運用.*勉強/,dining_out:/外食|食事を楽し|味わったり/,
+  leisure:/レジャー/,sale_review:/売却.*検討/,cancellation_review:/解約.*検討/
+};
+export const semanticHintSupportsAction=(hint,id)=>!!actionCues[id]?.test(hint);
+const forbidden=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
+const norm=s=>s.replace(/するのもおすすめです。/g,"してみましょう。").replace(/のもおすすめです。/g,"のもよさそうです。");
+export function compileSemanticProse(config,profiles,integration,actions,blocked,quietIds){
+  if(config?.schema_version!==1||!config.integrations||!Array.isArray(config.single_recipes)||!config.single_overrides)fail("形式");
+  const categories=["overall","love","work","money"];
+  const checkApplication=(a,category,label)=>{
+    for(const key of ["day","quiet"]){
+      const p=a?.[key];
+      if(!text(p?.hint)||forbidden.test(p.hint)||!Array.isArray(p.actions)||!p.actions.length||uniq(p.actions).length!==p.actions.length||p.actions.length>4)fail(label+" "+key+" 文章・行動");
+      for(const id of p.actions)if(!actions.get(id)?.categories.includes(category)||blocked.has(id)||
+        (key==="quiet"&&!semanticQuietAllowed(id,category,quietIds))||!semanticHintSupportsAction(p.hint,id))fail(label+" "+key+" 行動 "+id+" / "+p.hint);
+    }
+  };
+  const integrations=new Map();
+  for(const rule of integration.rules.values()){
+    const p=config.integrations[rule.id];
+    if(rule.mode==="separate"){if(p)fail("別扱いの文章 "+rule.id);continue;}
+    if(!text(p?.guidance)||forbidden.test(p.guidance)||!p.applications||
+      Object.keys(p.applications).sort().join()!==rule.categories.slice().sort().join())fail("統合文章 "+rule.id);
+    for(const category of rule.categories)checkApplication(p.applications[category],category,rule.id+":"+category);
+    integrations.set(rule.id,p);
+  }
+  if(Object.keys(config.integrations).length!==integrations.size)fail("未登録の統合文章");
+  const recipes=[],seen=new Set();
+  for(const r of config.single_recipes){
+    if(!text(r.id)||seen.has(r.id)||!Array.isArray(r.cues)||!r.cues.length||r.cues.some(x=>!text(x))||
+      !Array.isArray(r.source_actions)||!r.source_actions.length||r.source_actions.some(id=>!actions.has(id))||!r.applications)fail("応用ルール "+r.id);
+    seen.add(r.id);
+    for(const [category,a] of Object.entries(r.applications)){
+      if(!categories.includes(category))fail("カテゴリー "+category);
+      checkApplication(a,category,r.id+":"+category);
+    }
+    recipes.push(r);
+  }
+  const overrides=new Map();
+  for(const [id,v] of Object.entries(config.single_overrides)){
+    const p=profiles.get(id);
+    if(!p||v.basis?.guidance!==p.facets.tendency.text||v.basis?.hint!==p.facets.application.text||
+      !v.applications||!Object.keys(v.applications).length)fail("個別応用の元文変更 "+id);
+    for(const [category,a] of Object.entries(v.applications)){
+      if(!categories.includes(category))fail("カテゴリー "+category);
+      checkApplication(a,category,id+":"+category);
+    }
+    overrides.set(id,v.applications);
+  }
+  return {integrations,recipes,overrides,quietIds,blocked};
+}
+function sourceActions(profile,hint,category,quiet,index){
+  return profile.action_candidates.filter(a=>index.actions.get(a.id)?.categories.includes(category)&&!index.semanticProse.blocked.has(a.id)&&
+    (!quiet||a.quiet_allowed&&semanticQuietAllowed(a.id,category,index.semanticProse.quietIds))&&semanticHintSupportsAction(hint,a.id)&&
+    !(a.id==="hobby"&&/候補|予定|絞|選ぶ|選んで/.test(hint)&&!/(楽しん|楽しむ時間|楽しみましょう|取り組ん|時間を使)/.test(hint))).map(a=>a.id).slice(0,4);
+}
+// Only these caution texts contain optional actions that merit a separate
+// quiet phrasing. All actual conditions are retained; the record provides
+// the original exact source reference.
+const quietCaution={
+  "sun_moon:opposition":"迷いが生じたら予定通りに進めることにこだわらず、今の自分の気持ちに合わせて予定を見直してみましょう。次に信頼できる人と話せる機会を考えたり、軽く体を伸ばしたりして気分を切り替えましょう。",
+  "moon_mars:square":"言葉や行動を急がず、慣れた静かな作業や軽いストレッチに気持ちを向けてみましょう。",
+  "residence:moon:taurus":"身近な楽しみを、自分のペースでゆっくり味わってみましょう。"
+};
+function recipeFor(profile,category,index){
+  const hint=profile.facets.application.text,ids=profile.action_candidates.map(a=>a.id);
+  for(const recipe of index.semanticProse.recipes){
+    if(!recipe.applications[category]||!recipe.source_actions.some(id=>ids.includes(id)))continue;
+    const quote=recipe.cues.find(c=>hint.includes(c));
+    if(quote)return {recipe,quote};
+  }
+  return null;
+}
+// A source-based fallback keeps the original application, and displays
+// only tags actually stated. No forced category action. A night fallback
+// retains the advice as a way to plan a later time if no quiet action can
+// be grounded. The category-specific fallback rate is audited, not hidden.
+function singleApplication(profile,category,quiet,index){
+  const original=norm(profile.facets.application.text);
+  const override=index.semanticProse.overrides.get(profile.id)?.[category];
+  const match=recipeFor(profile,category,index);
+  const variant=quiet?"quiet":"day";
+  const chosen=override?.[variant]??match?.recipe.applications[category]?.[variant];
+  const source=quiet&&profile.facets.quiet_application?profile.facets.quiet_application:profile.facets.application;
+  const base=quiet&&quietCaution[profile.id]?quietCaution[profile.id]:norm(source.text);
+  const trace={source:profile.facets.application.id,kind:override?"reviewed_override":match?"literal_application":"source_only",
+    recipe_id:override?null:match?.recipe.id??null,quote:override?null:match?.quote??null};
+  if(override)return {...chosen,trace,facet_ids:[profile.facets.application.id]};
+  if(profile.attention.required){
+    // Keep the original caution even when we add a category example.
+    // The overall hint does not need a repeated generic application.
+    const extra=category!=="overall"?chosen:null;
+    return {hint:base+(extra?extra.hint:""),actions:uniq([...(extra?.actions??[]),...sourceActions(profile,base,category,quiet,index)]).slice(0,4),
+      trace,facet_ids:uniq([profile.facets.application.id,source.id])};
+  }
+  // General daytime advice uses the source text itself; a category
+  // application or a quiet-specific variant is an explicit example.
+  if(category==="overall"&&!quiet){
+    const supported=sourceActions(profile,original,category,false,index);
+    if(supported.length||!chosen)return {hint:original,actions:supported,trace:{...trace,kind:"source_only"},facet_ids:uniq([profile.facets.application.id,source.id])};
+  }
+  if(quiet&&profile.facets.quiet_application&&category==="overall")return {hint:base,actions:sourceActions(profile,base,category,true,index),trace:{...trace,kind:"source_only"},facet_ids:uniq([profile.facets.application.id,source.id])};
+  if(chosen)return {...chosen,trace,facet_ids:[profile.facets.application.id]};
+  const allowed=sourceActions(profile,base,category,quiet,index);
+  // If the source suggests an external daytime action, don't prompt it
+  // now. Keep the source as a future planning example instead.
+  if(quiet&&profile.action_candidates.some(a=>!a.quiet_allowed)&&!profile.facets.quiet_application){
+    return {hint:"次に時間を取れるときに向けて、どんな過ごし方をしたいか考えてみましょう。",actions:[],trace:{...trace,kind:"quiet_planning_fallback"},facet_ids:uniq([profile.facets.application.id,source.id])};
+  }
+  return {hint:base,actions:allowed,trace,facet_ids:uniq([profile.facets.application.id,source.id])};
+}
+function makeAction(id,sources,index,category){
+  const a=index.actions.get(id);
+  const evidence=sources.map(s=>({source_id:s.id,facet_ids:uniq([s.profile.facets.application.id,...s.profile.application_candidates
+    .filter(c=>c.id===id&&c.category===category).flatMap(c=>c.source_facet_ids)])}));
+  return {id,label:a.label,categories:a.categories,evidenceIds:uniq(sources.map(s=>s.id)),sourceEvidence:evidence,score:1,conditions:[]};
+}
+const join=values=>uniq(values.filter(Boolean)).join("");
+export function renderSemanticAdvice(fortune,plan,index){
+  const profiles=plan.sources.map(s=>({...s,profile:index.semanticProfiles.get(s.interpretationId),candidate:fortune.allInfluences.find(c=>c.id===s.id)}));
+  const active=profiles.filter(s=>s.role!=="context"),context=profiles.filter(s=>s.role==="context");
+  const primary=active[0],integrated=index.semanticProse.integrations.get(plan.rule_id);
+  if(!primary||profiles.some(s=>!s.profile||!s.candidate)||plan.rule_id&&!integrated)throw Error("意味文章: 根拠不足");
+  // Rule order is stable independent of which member scored as the anchor.
+  const ordered=integrated?index.semanticIntegration.rules.get(plan.rule_id).member_ids.map(id=>active.find(s=>s.interpretationId===id)):active;
+  const visible=[...ordered,...context];
+  const meaning=join(visible.map(s=>s.profile.facets.explanation.text));
+  const guidance=join([integrated?integrated.guidance:primary.profile.facets.tendency.text,
+    ...context.map(s=>"また、"+s.profile.facets.tendency.text)]);
+  const app=integrated?integrated.applications[plan.category][fortune.quiet?"quiet":"day"]:singleApplication(primary.profile,plan.category,fortune.quiet,index);
+  // Independent context gets its own sourced hint. Don't pretend optional
+  // context is part of the reviewed combination or add unrelated tags.
+  const contexts=context.map(s=>({s,a:singleApplication(s.profile,plan.category,fortune.quiet,index)}));
+  const hint=join([app.hint,...contexts.map(({a})=>"また、"+a.hint)]);
+  const actions=app.actions.map(id=>makeAction(id,active,index,plan.category));
+  // The UI may intentionally have zero tags when no supported action fits.
+  const trace={mode:plan.mode,rule_id:plan.rule_id,
+    explanation:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.explanation.id]})),
+    tendency:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.tendency.id],anchor_ids:s.profile.anchors.filter(a=>a.priority==="primary").map(a=>a.id)})),
+    hint:[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
+      ...contexts.map(({s,a})=>({source_id:s.id,facet_ids:a.facet_ids,application:a.trace}))],
+    required_conditions:plan.required_conditions,omitted:plan.omitted};
+  return {anchorId:plan.primary_id,ruleId:integrated?"semantic:"+plan.rule_id:"semantic:single",
+    influenceIds:visible.map(s=>s.id),stars:visible.map(s=>s.candidate.title),meaning,guidance,hint,
+    hint_label:profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,actions,semanticTrace:trace};
+}
