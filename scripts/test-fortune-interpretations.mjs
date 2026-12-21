@@ -17,8 +17,23 @@ const configs=await loadConfigs("./config/");
 assert.equal(validateConfigs(configs),true);
 const index=createInterpretationIndex(configs);
 assert.equal(index.aspects.size,214);assert.equal(index.states.size,266);
-assert.equal(index.actions.size,108);
+assert.equal(index.actions.size,113);
 assert.ok([...index.actions.keys()].every(id=>actionFamily(id)));
+for(const [id,label,categories,family] of [
+  ["interview_preparation","面接準備",["work"],"career"],
+  ["job_listing_search","求人検索",["work"],"career"],
+  ["resume_writing","履歴書作成",["work"],"career"],
+  ["social_media_posting","SNS発信",["overall","work"],"presenting"],
+  ["first_meeting","初対面",["love"],"social"]
+]){
+  const action=index.actions.get(id);
+  assert.equal(action.label,label);
+  assert.deepEqual(action.categories,categories);
+  assert.equal(actionFamily(id),family);
+}
+assert.equal(index.actions.get("interview").label,"面接");
+assert.notEqual(index.actions.get("interview").id,index.actions.get("interview_preparation").id);
+assert.equal(index.actions.get("reconciliation").label,"仲直り");
 const candidateAction=(id,score)=>({...index.actions.get(id),evidenceIds:["source"],score,conditions:[]});
 const activityPool=[candidateAction("study",2),candidateAction("review",1.9),candidateAction("housework",1.8),candidateAction("hobby",1.7)];
 assert.deepEqual(diverseActions(activityPool,3).map(a=>a.id),["study","housework","hobby"]);

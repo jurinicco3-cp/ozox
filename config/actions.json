@@ -935,6 +935,47 @@
       "categories": [
         "love"
       ]
+    },
+    {
+      "id": "interview_preparation",
+      "label": "面接準備",
+      "definition": "面接で伝えたいことや自分の経験を整理し、質問への答えや必要な準備を考える。面接本番とは区別する。",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "job_listing_search",
+      "label": "求人検索",
+      "definition": "自分の希望や条件に合う求人を探し、仕事内容や働き方を調べる。応募とは区別する。",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "resume_writing",
+      "label": "履歴書作成",
+      "definition": "履歴書や職務経歴書を作成し、自分の経験や資格などを整理する。",
+      "categories": [
+        "work"
+      ]
+    },
+    {
+      "id": "social_media_posting",
+      "label": "SNS発信",
+      "definition": "自分の考え、作品、好きなもの、活動や役立つ情報をSNSで伝える。投稿内容の準備も含む。反応や拡散を保証しない。",
+      "categories": [
+        "overall",
+        "work"
+      ]
+    },
+    {
+      "id": "first_meeting",
+      "label": "初対面",
+      "definition": "マッチングアプリや趣味などで知り合った人と初めて直接会い、お互いを知る。相手の同意・都合・安全を優先する。",
+      "categories": [
+        "love"
+      ]
     }
   ]
 }
