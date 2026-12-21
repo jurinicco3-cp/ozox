@@ -1,3 +1,4 @@
+import {buildSemanticPlan} from "./semantic-integration.js";
 import {compileMoneyEntries,buildMoneyFortune} from "./money-fortune.js";
 import {compileWorkEntries,buildWorkFortune} from "./work-fortune.js";
 import {compileLoveEntries,buildLoveFortune} from "./love-fortune.js";
@@ -93,7 +94,12 @@ export async function buildJsonSchedule(store,start,end,configs){
  })};
  return {...schedule,blocks:schedule.blocks.map(block=>{
   const timetable=buildTimetableBlock(block,configs,dictionary);
-  return {...block,timetable,loveTimetable:timetable.map(f=>buildLoveFortune(f,block,dictionary,loveEntries)),workTimetable:timetable.map(f=>buildWorkFortune(f,block,dictionary,work)),moneyTimetable:timetable.map(f=>buildMoneyFortune(f,block,dictionary,money))};
+  const loveTimetable=timetable.map(f=>buildLoveFortune(f,block,dictionary,loveEntries));
+  const workTimetable=timetable.map(f=>buildWorkFortune(f,block,dictionary,work));
+  const moneyTimetable=timetable.map(f=>buildMoneyFortune(f,block,dictionary,money));
+  const semanticPlans=Object.fromEntries(Object.entries({overall:timetable,love:loveTimetable,work:workTimetable,money:moneyTimetable})
+    .map(([category,fortunes])=>[category,fortunes.map(f=>buildSemanticPlan(f,category,dictionary))]));
+  return {...block,timetable,loveTimetable,workTimetable,moneyTimetable,semanticPlans};
  })};
 }
 

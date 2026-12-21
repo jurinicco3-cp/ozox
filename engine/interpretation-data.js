@@ -1,3 +1,4 @@
+import {compileSemanticIntegration} from "./semantic-integration-data.js";
 import {compileSemanticProfiles} from "./semantic-data.js";
 // Version 1 dictionary contract: never substitute an unrelated interpretation.
 const nonempty = value => typeof value === "string" && value.trim().length > 0;
@@ -116,9 +117,10 @@ export function createInterpretationIndex(configs) {
     if (rule.action_candidates.some(a => blockedActionIds.has(a))) fail("統合する行動が対象外");
   }
   const semantic=compileSemanticProfiles(configs,{actions:actionMap,states:stateMap,aspects:aspectMap,planets,signs,aspectRules:aspects},blockedActionIds);
+  const semanticIntegration=compileSemanticIntegration(configs.semanticIntegration,semantic.profiles,semantic.concepts,configs.fortuneCategories.categories);
   return {
     actions: actionMap, states: stateMap, aspects: aspectMap, planets, signs, aspectRules: aspects,
-    semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts,
+    semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts, semanticIntegration,
     integration: integration.rules,
     aspectId(bodies, aspectType) {
       const pair = pairMap.get([...bodies].sort().join("_"));

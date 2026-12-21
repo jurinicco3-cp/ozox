@@ -1,0 +1,1647 @@
+{
+  "schema_version": 1,
+  "status": "reviewed_relations_preview",
+  "policy": {
+    "unreviewed": "single_source_or_essential_context",
+    "source_basis": "full_exact_text",
+    "transitive_merge": false,
+    "category_application": "not_final_copy"
+  },
+  "rules": [
+    {
+      "id": "growth-curiosity",
+      "mode": "common",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "learning",
+      "reason": "共通する興味・学びの広がりを中心に、太陽木星の積み重ねへの手応えと水星射手座の広い視点・新しい分野への関心を両方残す。復習だけに置き換えない。",
+      "shared_concepts": [
+        "curiosity"
+      ],
+      "members": [
+        {
+          "id": "sun_jupiter:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
+            "hint": "今までできるようになったことを土台にして、好きな活動を深めたり、興味のあることに取り組んだりしてみましょう。"
+          },
+          "anchors": [
+            "progress",
+            "interest"
+          ]
+        },
+        {
+          "id": "residence:mercury:sagittarius",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が、学びや新しい経験を大切にする射手座に滞在しています。",
+            "guidance": "広い視点から考え、新しい分野の知識に関心が向きそうです。",
+            "hint": "気になっていたことを調べたり、普段は触れない分野の本を読んだりしてみましょう。新しいアイデアを考えてみるのもよさそうです。"
+          },
+          "anchors": [
+            "perspective",
+            "interest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "information-expression",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "幅広い情報をつなげて考えることと、考えを言葉にして意見をまとめることが補い合う。集中や計画だけに置き換えない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_jupiter:trine",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "幅広い情報をつなげて考えやすく、学びが深まりそうです。",
+            "hint": "読んだ内容をまとめたり、学んだことを身近な場面で試したりしてみましょう。"
+          },
+          "anchors": [
+            "information",
+            "learning"
+          ]
+        },
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "initiative-responsibility-pressure",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "身近な作業を始めやすい傾向と責任による余裕の不足を両立させる。できることを選び、必要に応じ周りに頼る・休むという条件を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mars:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "やりたいと思ったことを始めやすく、身の回りの作業も進められそうです。",
+            "hint": "短い時間で終わることから取りかかってみましょう。気分も切り替わりそうです。"
+          },
+          "anchors": [
+            "begin",
+            "daily"
+          ]
+        },
+        {
+          "id": "moon_saturn:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星がぶつかり合う配置です。",
+            "guidance": "責任を意識するあまり、気持ちに余裕がなくなるかもしれません。",
+            "hint": "できることを選んで進め、必要なときには周りに頼ったり休憩を取ったりしましょう。"
+          },
+          "anchors": [
+            "pressure",
+            "rest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "constraints-new-method",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "既存のやり方の窮屈さと新しい方法への意欲を合わせ、変えられる部分を安全に試すという条件を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_uranus:square",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、変化や自由を象徴する天王星がぶつかり合う配置です。",
+            "guidance": "決まった予定ややり方が窮屈に感じられるかもしれません。",
+            "hint": "すべてを変えるのではなく、自分で変えられる部分を探してみましょう。"
+          },
+          "anchors": [
+            "restriction",
+            "change"
+          ]
+        },
+        {
+          "id": "residence:mars:aquarius",
+          "basis": {
+            "meaning": "行動力を象徴する火星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+            "guidance": "慣れた作業を違う方法で進めたり、身近な仕組みを変えたりしたくなりそうです。",
+            "hint": "安全に試せる工夫を選び、実際の使いやすさを確かめてみましょう。"
+          },
+          "anchors": [
+            "new_method",
+            "safe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-improvement",
+      "mode": "common",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "原因や仕組みを根本から整えたいという共通点を保つ。火星の着手、土星の手順や記録の見直しを区別する。",
+      "shared_concepts": [
+        "root_improvement"
+      ],
+      "members": [
+        {
+          "id": "mars_pluto:sextile",
+          "basis": {
+            "meaning": "行動力を象徴する火星と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "根本から改善したいことに、取りかかるきっかけが見つかりそうです。",
+            "hint": "繰り返し困っている作業の原因を調べ、変えられる部分から試してみましょう。"
+          },
+          "anchors": [
+            "root",
+            "cause"
+          ]
+        },
+        {
+          "id": "saturn_pluto:sextile",
+          "basis": {
+            "meaning": "責任や努力を象徴する土星と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "身近な仕組みを根本から整える手がかりが見つかりそうです。",
+            "hint": "記録や手順を見直し、不便が重なる部分を一つ選んで改善してみましょう。"
+          },
+          "anchors": [
+            "root"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-in-daily-practice",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "積み重ねへの手応え、新しい知識への関心、普段続ける家事や作業への意識をまとめ、経験や知ったことを日常で活かす方向を保つ。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_jupiter:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
+            "hint": "今までできるようになったことを土台にして、好きな活動を深めたり、興味のあることに取り組んだりしてみましょう。"
+          },
+          "anchors": [
+            "progress"
+          ]
+        },
+        {
+          "id": "residence:mercury:sagittarius",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が、学びや新しい経験を大切にする射手座に滞在しています。",
+            "guidance": "広い視点から考え、新しい分野の知識に関心が向きそうです。",
+            "hint": "気になっていたことを調べたり、普段は触れない分野の本を読んだりしてみましょう。新しいアイデアを考えてみるのもよさそうです。"
+          },
+          "anchors": [
+            "perspective",
+            "interest"
+          ]
+        },
+        {
+          "id": "moon_saturn:conjunction",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が重なる配置です。",
+            "guidance": "身の回りのことや、自分が続けている取り組みに気持ちが向きそうです。",
+            "hint": "いつもの家事や作業を一つずつ進め、終わったことを確かめてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "growth-open-mindedness",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "identity",
+      "reason": "気持ちの余裕と広い受け止め方、これまでの積み重ねへの手応えを両方活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "気持ちに余裕が生まれ、人や物事を広い視点で受け止めやすくなりそうです。",
+            "hint": "好きなことを楽しむ時間や、興味のあることを学ぶ時間をゆったり取ってみましょう。"
+          },
+          "anchors": [
+            "room",
+            "perspective"
+          ]
+        },
+        {
+          "id": "sun_jupiter:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
+            "hint": "今までできるようになったことを土台にして、好きな活動を深めたり、興味のあることに取り組んだりしてみましょう。"
+          },
+          "anchors": [
+            "progress"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsibility-retrograde",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "topic": "responsibility",
+      "reason": "責任による余裕の不足と、続けてきたことや役割の見直しを両立させる。必要な役割を果たしながら、頼る・休む・今の生活に合う方法を考える。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_saturn:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星がぶつかり合う配置です。",
+            "guidance": "責任を意識するあまり、気持ちに余裕がなくなるかもしれません。",
+            "hint": "できることを選んで進め、必要なときには周りに頼ったり休憩を取ったりしましょう。"
+          },
+          "anchors": [
+            "pressure",
+            "rest"
+          ]
+        },
+        {
+          "id": "retrograde:saturn",
+          "basis": {
+            "meaning": "責任や努力を象徴する土星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+            "guidance": "これまで続けてきたことの進め方や、引き受けている役割に目を向けたい時期です。",
+            "hint": "時間や手間がかかっていることがあれば、今の生活に合う方法を考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "try-and-organize",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "考えたことを試す意欲と生活を整える行動を合わせ、頭と手を動かしつつ整理する方向に活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_mars:conjunction",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が重なる配置です。",
+            "guidance": "考えたことをすぐに試したくなり、頭と手を動かす作業が進みそうです。",
+            "hint": "調べながら試す作業や、手順が明確な課題に集中してみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_saturn:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "生活を整えることで、気持ちも落ち着きやすくなりそうです。",
+            "hint": "身の回りを片づけたり、必要な手続きを確認したりする時間にしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "steady-expression",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "慣れたことを落ち着いて進めることと、自分の考えを言葉にしてまとめることを合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_saturn:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "落ち着いていつものことに取り組みやすくなりそうです。",
+            "hint": "慣れた家事や勉強など、こつこつ進めることに時間を使ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enjoy-and-discover",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "relationships",
+      "reason": "身近な楽しみがもたらす心地よさと、新しい楽しみ・人との交流の機会を区別したうえで活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_venus:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、愛情や喜びを象徴する金星が調和する配置です。",
+            "guidance": "身近な楽しみが気持ちを明るくするきっかけになりそうです。",
+            "hint": "好きな料理や作品を楽しんだり、心地よく過ごせる場所を整えたりしてみましょう。"
+          },
+          "anchors": [
+            "enjoy"
+          ]
+        },
+        {
+          "id": "venus_jupiter:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "新しい楽しみや気の合う人に出会うきっかけがありそうです。",
+            "hint": "興味のある趣味や交流の機会を調べ、気軽に楽しめるものを選んでみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "step-by-step-action",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "topic": "daily_life",
+      "reason": "気持ちを行動に移す力と、情報を順序立てて手順を整える力を組み合わせる。勢いだけ・確認だけに寄せない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_saturn:sextile",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "考えを順序立てて整理しやすく、作業の手順を整えられそうです。",
+            "hint": "よく使う記録や日々の手順を見直し、進めやすい形にしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_mars:conjunction",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、行動力を象徴する火星が重なる配置です。",
+            "guidance": "気持ちが行動につながりやすく、物事に勢いよく取り組めそうです。",
+            "hint": "気になっていた家事や作業に手をつけたり、体を動かしたりしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "incoherent-words-vs-creative-tools",
+      "mode": "separate",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "communication",
+      "reason": "言葉がまとまらない傾向への対処と、作品に新しい道具を取り入れる長期テーマは直接の関係が確認できない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mercury:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星がぶつかり合う配置です。",
+            "guidance": "気持ちと考えが食い違い、言葉がうまくまとまらないかもしれません。",
+            "hint": "伝えたいことを一度メモにまとめてみましょう。書いた内容や連絡の文章を読み返してから使うと落ち着いて進められそうです。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "uranus_neptune:sextile",
+          "basis": {
+            "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "好きな表現に新しい道具や方法を組み合わせるきっかけが見つかりそうです。",
+            "hint": "普段と違う方法を小さく試し、作品や企画の可能性を広げてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "excess-plans-vs-creative-tools",
+      "mode": "separate",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "creativity",
+      "reason": "予定や買い物を増やしすぎる注意と作品の方法の工夫を、単に可能性が広がるという理由で一緒にしない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星がぶつかり合う配置です。",
+            "guidance": "楽しい気分から予定や買い物の候補が増えすぎるかもしれません。",
+            "hint": "使える時間や予算を確認し、特に楽しみたいものに絞ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "uranus_neptune:sextile",
+          "basis": {
+            "meaning": "変化や自由を象徴する天王星と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "好きな表現に新しい道具や方法を組み合わせるきっかけが見つかりそうです。",
+            "hint": "普段と違う方法を小さく試し、作品や企画の可能性を広げてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "fresh-information-method",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "topic": "change",
+      "reason": "小さな発見による新鮮な気分と、新しい情報・道具を身近な方法の工夫に活かすことを結びつける。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_uranus:sextile",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星が調和する配置です。",
+            "guidance": "新しい情報が、慣れた仕事や勉強の工夫につながりそうです。",
+            "hint": "使ったことのない機能や方法を調べて、身近な作業に取り入れてみましょう。"
+          },
+          "anchors": [
+            "information",
+            "improve"
+          ]
+        },
+        {
+          "id": "moon_uranus:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。",
+            "guidance": "ちょっとした発見が気分を新鮮にしてくれそうです。",
+            "hint": "普段選ばない本や趣味に触れたり、いつもと違う方法を考えたりしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "enjoy-and-start",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love"
+      ],
+      "topic": "creativity",
+      "reason": "自分のやりたいことに気軽に踏み出す傾向と、好きな気持ちを素直に表現する意欲を保つ。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_moon:sextile",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。",
+            "guidance": "気持ちが前向きになり、自分のやりたいことに自然と取り組めそうです。気になっていたことにも、気軽に一歩踏み出せる時間帯です。",
+            "hint": "興味がありながらも、なかなか始められなかったことに取り組んでみましょう。自分が楽しいと感じることを選ぶと、充実した時間を過ごせそうです。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "venus_mars:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "好きなことへの意欲が高まり、自分の気持ちを素直に表現しやすくなりそうです。",
+            "hint": "好きなことに積極的に取り組んだり、自分の気持ちを表現したりするのに向いている時間帯です。"
+          },
+          "anchors": [
+            "enjoy",
+            "expression"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "imagination-skill",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "creativity",
+      "reason": "想像や共感を楽しむ傾向に、得意なことや創造力を広げるテーマを重ね、練習や作品づくりへ応用する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_neptune:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "想像することや人の気持ちを受け止めることを自然に楽しめそうです。",
+            "hint": "作品を作ることや、心に残る本にじっくり触れる時間を過ごしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:jupiter:leo",
+          "basis": {
+            "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "得意なことや創造力を、さらに広げることに目を向けたい時期です。",
+            "hint": "好きな分野の練習や作品づくりを通じて、自分なりの工夫を増やしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "steady-practice-skill",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "learning",
+      "reason": "慣れたことをこつこつ進める傾向と得意なことを広げるテーマを、練習や創作の継続として結びつける。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_saturn:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "落ち着いていつものことに取り組みやすくなりそうです。",
+            "hint": "慣れた家事や勉強など、こつこつ進めることに時間を使ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:jupiter:leo",
+          "basis": {
+            "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "得意なことや創造力を、さらに広げることに目を向けたい時期です。",
+            "hint": "好きな分野の練習や作品づくりを通じて、自分なりの工夫を増やしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "joy-creative-expression",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love"
+      ],
+      "topic": "creativity",
+      "reason": "楽しみと人とのつながりへの関心、得意なことや創造力の広がり、好きなものを表す気持ちを合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:conjunction",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が重なる配置です。",
+            "guidance": "気持ちが広がり、楽しいことや人とのつながりに関心が向きそうです。",
+            "hint": "身近な楽しみや興味のあることにゆっくり時間を使ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:jupiter:leo",
+          "basis": {
+            "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "得意なことや創造力を、さらに広げることに目を向けたい時期です。",
+            "hint": "好きな分野の練習や作品づくりを通じて、自分なりの工夫を増やしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:moon:leo",
+          "basis": {
+            "meaning": "気持ちや安心感を象徴する月が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "好きなものを楽しんだり、自分の気持ちを表現したくなりそうです。",
+            "hint": "楽しみながら作れることや、自分の好きな表現に時間を使ってみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "reflection-and-depth",
+      "mode": "complement",
+      "categories": [
+        "overall"
+      ],
+      "topic": "emotion",
+      "reason": "必要な変化を考えるための落ち着いた振り返りと、長く関心を持つテーマを深めることを合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_pluto:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "自分の気持ちを落ち着いて見つめ、必要な変化を考えやすくなりそうです。",
+            "hint": "ずっと気になっていたものや習慣を、自分に合う形に整えてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:sun:scorpio",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽が、物事を深く知ることを大切にする蠍座に滞在しています。",
+            "guidance": "自分が長く関心を持っていることや、大切にしている考えを深めたい時期です。",
+            "hint": "気になっていたテーマを調べたり、今も必要なものを整理したりしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "feeling-to-expression",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "creativity",
+      "reason": "感じ取ったことを優しい言葉や創作にする傾向と、違う見方につなげるテーマを、表現や振り返りとして活用する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_neptune:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "感じ取ったことが、優しい言葉や創作のきっかけになりそうです。",
+            "hint": "浮かんだ気持ちをメモしたり、好きな表現にしてみたりしましょう。"
+          },
+          "anchors": [
+            "gentle",
+            "inspiration"
+          ]
+        },
+        {
+          "id": "neptune_pluto:sextile",
+          "basis": {
+            "meaning": "夢や想像力を象徴する海王星と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "感じたことが、今までと違う見方につながるきっかけになりそうです。",
+            "hint": "心に残るテーマを調べたり、自分なりの作品や言葉にしてみたりしましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "conversation-expression-discovery",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love"
+      ],
+      "topic": "communication",
+      "reason": "会話や情報で自分の気持ちを理解すること、広い視点や新しい知識、好きな気持ちを素直に表す意欲を保つ。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mercury:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が調和する配置です。",
+            "guidance": "ちょっとした会話や情報から、自分の気持ちを理解する手がかりが見つかりそうです。",
+            "hint": "気になった言葉をメモしたり、相手の感じ方を聞いたりしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:mercury:sagittarius",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が、学びや新しい経験を大切にする射手座に滞在しています。",
+            "guidance": "広い視点から考え、新しい分野の知識に関心が向きそうです。",
+            "hint": "気になっていたことを調べたり、普段は触れない分野の本を読んだりしてみましょう。新しいアイデアを考えてみるのもよさそうです。"
+          },
+          "anchors": [
+            "perspective",
+            "interest"
+          ]
+        },
+        {
+          "id": "venus_mars:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "好きなことへの意欲が高まり、自分の気持ちを素直に表現しやすくなりそうです。",
+            "hint": "好きなことに積極的に取り組んだり、自分の気持ちを表現したりするのに向いている時間帯です。"
+          },
+          "anchors": [
+            "enjoy",
+            "expression"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focused-change",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "変えたい習慣を見つめる傾向と粘り強く進める力を、時間をかけた改善に活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mars_saturn:trine",
+          "basis": {
+            "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "集中力と粘り強さを活かして、こつこつ進められそうです。",
+            "hint": "練習や勉強、細かな作業など、時間をかけて仕上げたいことに取り組んでみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_pluto:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "自分の気持ちを落ち着いて見つめ、必要な変化を考えやすくなりそうです。",
+            "hint": "ずっと気になっていたものや習慣を、自分に合う形に整えてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "creative-feeling-action",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "creativity",
+      "reason": "感じたことを言葉や創作にするきっかけと、好意や好きなことを表す行動力を組み合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_neptune:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "感じ取ったことが、優しい言葉や創作のきっかけになりそうです。",
+            "hint": "浮かんだ気持ちをメモしたり、好きな表現にしてみたりしましょう。"
+          },
+          "anchors": [
+            "gentle",
+            "inspiration"
+          ]
+        },
+        {
+          "id": "venus_mars:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "好きなことへの意欲が高まり、自分の気持ちを素直に表現しやすくなりそうです。",
+            "hint": "好きなことに積極的に取り組んだり、自分の気持ちを表現したりするのに向いている時間帯です。"
+          },
+          "anchors": [
+            "enjoy",
+            "expression"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "careful-new-method",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "topic": "change",
+      "reason": "新しい方法を楽しむ傾向と、正確さを大切にして丁寧に仕上げる力を、試して確認する過ごし方に活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_saturn:trine",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "一つのことに落ち着いて集中し、丁寧に仕上げやすくなりそうです。",
+            "hint": "書類作成や復習など、正確さが必要な作業にじっくり取り組んでみましょう。"
+          },
+          "anchors": [
+            "focus",
+            "finish"
+          ]
+        },
+        {
+          "id": "moon_uranus:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。",
+            "guidance": "新しいことも気負わず楽しめ、いつもの生活を工夫しやすくなりそうです。",
+            "hint": "自分が使いやすいように身の回りを整えたり、好きな活動に違う方法を取り入れたりしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "open-enjoyment",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "relationships",
+      "reason": "心の余裕と広く受け止める傾向、新しい楽しみや交流の機会を合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "気持ちに余裕が生まれ、人や物事を広い視点で受け止めやすくなりそうです。",
+            "hint": "好きなことを楽しむ時間や、興味のあることを学ぶ時間をゆったり取ってみましょう。"
+          },
+          "anchors": [
+            "room",
+            "perspective"
+          ]
+        },
+        {
+          "id": "venus_jupiter:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "新しい楽しみや気の合う人に出会うきっかけがありそうです。",
+            "hint": "興味のある趣味や交流の機会を調べ、気軽に楽しめるものを選んでみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "patient-routine",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "落ち着いて普段の作業を進めることと、集中・粘り強く仕上げる力を活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mars_saturn:trine",
+          "basis": {
+            "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "集中力と粘り強さを活かして、こつこつ進められそうです。",
+            "hint": "練習や勉強、細かな作業など、時間をかけて仕上げたいことに取り組んでみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_saturn:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "落ち着いていつものことに取り組みやすくなりそうです。",
+            "hint": "慣れた家事や勉強など、こつこつ進めることに時間を使ってみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "creative-knowledge-practice",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "新しい知識と発想を結ぶ傾向を、いつもの暮らしや継続している作業へ活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_uranus:trine",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、変化や自由を象徴する天王星が調和する配置です。",
+            "guidance": "新しい知識と自分の発想を結びつけやすくなりそうです。",
+            "hint": "自分なりの工夫を加えた作品やメモを作ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_saturn:conjunction",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が重なる配置です。",
+            "guidance": "身の回りのことや、自分が続けている取り組みに気持ちが向きそうです。",
+            "hint": "いつもの家事や作業を一つずつ進め、終わったことを確かめてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "begin-and-continue",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "身の回りのことを始めやすい傾向と、こつこつ続けてきたことを進める機会を合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mars:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "やりたいと思ったことを始めやすく、身の回りの作業も進められそうです。",
+            "hint": "短い時間で終わることから取りかかってみましょう。気分も切り替わりそうです。"
+          },
+          "anchors": [
+            "begin",
+            "daily"
+          ]
+        },
+        {
+          "id": "sun_saturn:sextile",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "こつこつ続けてきたことを、さらに進めるきっかけが見つかりそうです。",
+            "hint": "普段の作業で気になっていた部分を整えたり、学んだことを復習したりするのに向いていそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "daily-skill-practice",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "learning",
+      "reason": "続けている身近な作業への関心と、得意なこと・創造力を広げることを、日常の練習に活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_saturn:conjunction",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が重なる配置です。",
+            "guidance": "身の回りのことや、自分が続けている取り組みに気持ちが向きそうです。",
+            "hint": "いつもの家事や作業を一つずつ進め、終わったことを確かめてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:jupiter:leo",
+          "basis": {
+            "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "得意なことや創造力を、さらに広げることに目を向けたい時期です。",
+            "hint": "好きな分野の練習や作品づくりを通じて、自分なりの工夫を増やしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "self-and-beauty",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love"
+      ],
+      "topic": "creativity",
+      "reason": "自分が何をしたいか素直に考えやすい傾向と、美しさや優しさを感じる時間の楽しみを保つ。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_moon:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が重なる配置です。",
+            "guidance": "自分のやりたいことと気持ちが一致しやすく、素直な気持ちで物事に取り組めそうです。",
+            "hint": "自分が何をしたいのかを大切にして、取り組みたいことやこれからの予定を考えてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "venus_neptune:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "優しさや美しさを感じることを、自然に楽しめそうです。",
+            "hint": "好きな作品や創作にじっくり時間を使い、心地よいひとときを過ごしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "responsibility-balance-review",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "responsibility",
+      "reason": "役割や進め方の見直しと、自分の希望と責任の間の迷いを合わせ、自分の時間も確保する条件を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "retrograde:saturn",
+          "basis": {
+            "meaning": "責任や努力を象徴する土星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+            "guidance": "これまで続けてきたことの進め方や、引き受けている役割に目を向けたい時期です。",
+            "hint": "時間や手間がかかっていることがあれば、今の生活に合う方法を考えてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "sun_saturn:opposition",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、責任や努力を象徴する土星が向かい合う配置です。",
+            "guidance": "自分のやりたいことと、果たしたい責任の間で迷うかもしれません。",
+            "hint": "必要なことと後でもできることを分け、自分の時間も確保できる予定に整えてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "words-and-new-information",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "新しい知識や意見で考えを広げる一方、気持ちと考えが食い違う傾向を保つ。メモや読み返しを条件にする。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_jupiter:sextile",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "新しい知識や人の意見が、自分の考えを広げるきっかけになりそうです。",
+            "hint": "普段は触れない分野の本を読んだり、気になっていることを調べたりしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_mercury:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星がぶつかり合う配置です。",
+            "guidance": "気持ちと考えが食い違い、言葉がうまくまとまらないかもしれません。",
+            "hint": "伝えたいことを一度メモにまとめてみましょう。書いた内容や連絡の文章を読み返してから使うと落ち着いて進められそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "life-method-change",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "topic": "change",
+      "reason": "新しいことを楽しむ工夫と暮らし・持ち物を自分に合う形へ見直す背景を合わせる。元の注意見出しを保持し、手持ちのものから無理なく工夫する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_uranus:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。",
+            "guidance": "新しいことも気負わず楽しめ、いつもの生活を工夫しやすくなりそうです。",
+            "hint": "自分が使いやすいように身の回りを整えたり、好きな活動に違う方法を取り入れたりしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:uranus:taurus",
+          "basis": {
+            "meaning": "変化や自由を象徴する天王星が、安定や心地よさを大切にする牡牛座に滞在しています。",
+            "guidance": "身近な暮らしや持ち物の使い方を、自分に合う形に変えていくことに目を向けたい時期です。",
+            "hint": "普段不便に感じるところを探し、手持ちのものを使って工夫しましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "self-enjoyment",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "identity",
+      "reason": "自分らしく落ち着いて過ごす余裕と、好きなことを気持ちと行動の調和で楽しむ傾向を保持する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_moon:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。",
+            "guidance": "心に余裕が生まれ、自分らしく過ごせそうです。やりたいことにも落ち着いて取り組める時間帯です。",
+            "hint": "自分の得意なことや興味のあることに、じっくり取り組んでみましょう。勉強や仕事に集中するのにも、大切な人と穏やかな時間を過ごすのにも向いています。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "venus_mars:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "気持ちと行動が自然とかみ合い、好きなことを思いきり楽しめそうです。",
+            "hint": "創作や趣味など、夢中になれることに時間を使ってみましょう。人との時間にも自分らしさを活かせそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "emotional-room",
+      "mode": "common",
+      "categories": [
+        "overall",
+        "love"
+      ],
+      "topic": "emotion",
+      "reason": "心の余裕という共通点を中心に、人や物事を広い視点で受け止めることと自分らしさ・落ち着いた行動を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "気持ちに余裕が生まれ、人や物事を広い視点で受け止めやすくなりそうです。",
+            "hint": "好きなことを楽しむ時間や、興味のあることを学ぶ時間をゆったり取ってみましょう。"
+          },
+          "anchors": [
+            "room",
+            "perspective"
+          ]
+        },
+        {
+          "id": "sun_moon:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、気持ちを象徴する月が調和する配置です。",
+            "guidance": "心に余裕が生まれ、自分らしく過ごせそうです。やりたいことにも落ち着いて取り組める時間帯です。",
+            "hint": "自分の得意なことや興味のあることに、じっくり取り組んでみましょう。勉強や仕事に集中するのにも、大切な人と穏やかな時間を過ごすのにも向いています。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "information-and-feeling",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "幅広い情報をつなげることと、頭で納得していても気持ちが異なる方向に向く傾向を区別し、感じ方と事実を分けて考える。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_jupiter:trine",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "幅広い情報をつなげて考えやすく、学びが深まりそうです。",
+            "hint": "読んだ内容をまとめたり、学んだことを身近な場面で試したりしてみましょう。"
+          },
+          "anchors": [
+            "information",
+            "learning"
+          ]
+        },
+        {
+          "id": "moon_mercury:opposition",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が向かい合う配置です。",
+            "guidance": "頭で納得していても気持ちが違う方向に向くかもしれません。",
+            "hint": "どう思うかと、実際に何が起きているかを分けて考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "gentle-and-active-words",
+      "mode": "complement",
+      "categories": [
+        "love",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "考えたことを試す力と、感じ取ったことを優しい表現にする傾向を合わせる。勢いだけでなく言葉の受け止め方を意識する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_mars:conjunction",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が重なる配置です。",
+            "guidance": "考えたことをすぐに試したくなり、頭と手を動かす作業が進みそうです。",
+            "hint": "調べながら試す作業や、手順が明確な課題に集中してみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_neptune:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "感じ取ったことが、優しい言葉や創作のきっかけになりそうです。",
+            "hint": "浮かんだ気持ちをメモしたり、好きな表現にしてみたりしましょう。"
+          },
+          "anchors": [
+            "gentle",
+            "inspiration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empathy-and-expression",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "想像や相手の気持ちを受け止めることと、自分の考えを言葉にしてまとめることを両方活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_neptune:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "想像することや人の気持ちを受け止めることを自然に楽しめそうです。",
+            "hint": "作品を作ることや、心に残る本にじっくり触れる時間を過ごしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-perspective",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love"
+      ],
+      "topic": "learning",
+      "reason": "人や物事を広く受け止める余裕と、普段とは違う考えや経験から可能性を広げる傾向。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "気持ちに余裕が生まれ、人や物事を広い視点で受け止めやすくなりそうです。",
+            "hint": "好きなことを楽しむ時間や、興味のあることを学ぶ時間をゆったり取ってみましょう。"
+          },
+          "anchors": [
+            "room",
+            "perspective"
+          ]
+        },
+        {
+          "id": "sun_jupiter:sextile",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "普段とは違う考え方や経験から、自分の可能性を広げられそうです。",
+            "hint": "少し気になっていた分野の本や情報に触れてみましょう。新しい楽しみや学びのきっかけになりそうです。"
+          },
+          "anchors": [
+            "possibilities",
+            "different_experience"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focused-persistence",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "気持ちと体の動きがかみ合って集中する傾向と粘り強さを、時間をかけて進める行動に活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mars_saturn:trine",
+          "basis": {
+            "meaning": "行動力を象徴する火星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "集中力と粘り強さを活かして、こつこつ進められそうです。",
+            "hint": "練習や勉強、細かな作業など、時間をかけて仕上げたいことに取り組んでみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_mars:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "気持ちと体の動きがかみ合い、取り組みたいことに集中しやすくなりそうです。",
+            "hint": "動きのある作業や運動など、自分のペースで進められることに力を使ってみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "communication-review",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "communication",
+      "reason": "言葉がまとまりにくい傾向と、受け取った情報や伝えたことの確認を合わせる。文章や連絡を読み返す条件を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mercury:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星がぶつかり合う配置です。",
+            "guidance": "気持ちと考えが食い違い、言葉がうまくまとまらないかもしれません。",
+            "hint": "伝えたいことを一度メモにまとめてみましょう。書いた内容や連絡の文章を読み返してから使うと落ち着いて進められそうです。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "retrograde:mercury",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+            "guidance": "伝えたことや受け取った情報を、改めて確認することに意識を向けたい時期です。",
+            "hint": "書類や連絡を読み返したり、以前学んだことを復習したりしてみましょう。"
+          },
+          "anchors": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy-and-self-owned-change",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "自分と変化する状況との間の迷いを、行動力で打ち消さない。自分が変えられることに力を使う条件を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_pluto:opposition",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が向かい合う配置です。",
+            "guidance": "自分が大切にしたい気持ちと、相手や状況の変化との間で迷うかもしれません。",
+            "hint": "自分では変えられないことまで抱え込まず、今できることを選んでみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "sun_mars:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "自分の意志と行動がかみ合い、目の前のことに力を注ぎやすくなりそうです。",
+            "hint": "進めたい作業にまとまった時間を使ってみましょう。無理のない範囲で少し難しいことに取り組むのもよさそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "discovery-and-action",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "ちょっとした発見・いつもと違う方法と、自分の意志に沿って目の前に力を注ぐことを合わせる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_uranus:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が調和する配置です。",
+            "guidance": "ちょっとした発見が気分を新鮮にしてくれそうです。",
+            "hint": "普段選ばない本や趣味に触れたり、いつもと違う方法を考えたりしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "sun_mars:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "自分の意志と行動がかみ合い、目の前のことに力を注ぎやすくなりそうです。",
+            "hint": "進めたい作業にまとまった時間を使ってみましょう。無理のない範囲で少し難しいことに取り組むのもよさそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "challenge-and-change-pressure",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "興味のある課題に着手する機会と、予定の変化が気になる傾向を両方保ち、余裕を持たせ小さく試す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mars_jupiter:sextile",
+          "basis": {
+            "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "少し難しいことにも取り組むきっかけが見つかりそうです。",
+            "hint": "興味のある学びや活動を、小さな課題から実際に試してみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "moon_uranus:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星がぶつかり合う配置です。",
+            "guidance": "予定の変更や周囲の変化が気になり、落ち着かないことがあるかもしれません。",
+            "hint": "変更できる予定には余裕を持たせ、安心できる慣れた作業にも時間を使いましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "change-and-system",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "change",
+      "reason": "いつもと違う刺激や小さな変化への関心と、既存の仕組みを新しい視点から見直すことを結びつける。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_uranus:conjunction",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、変化や自由を象徴する天王星が重なる配置です。",
+            "guidance": "いつもと違う刺激が欲しくなり、気分に合わせて過ごし方を変えたくなりそうです。",
+            "hint": "身近な環境や趣味に小さな変化を取り入れてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "uranus_pluto:trine",
+          "basis": {
+            "meaning": "変化や自由を象徴する天王星と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "新しい視点から、今ある仕組みを深く見直しやすくなりそうです。",
+            "hint": "仕事や生活の中で繰り返し困ることを調べ、使いやすい方法を考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "growth-and-creation",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "creativity",
+      "reason": "経験への手応えと、得意なことや創造力を広げるテーマをつなぐ。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "residence:jupiter:leo",
+          "basis": {
+            "meaning": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "得意なことや創造力を、さらに広げることに目を向けたい時期です。",
+            "hint": "好きな分野の練習や作品づくりを通じて、自分なりの工夫を増やしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "sun_jupiter:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
+            "hint": "今までできるようになったことを土台にして、好きな活動を深めたり、興味のあることに取り組んだりしてみましょう。"
+          },
+          "anchors": [
+            "progress"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care-and-routine",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "身の回りを整えて気持ちが落ち着く傾向と、思いやりや積み重ねを形にする傾向を、日常の具体的な手入れ・確認に活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_saturn:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "生活を整えることで、気持ちも落ち着きやすくなりそうです。",
+            "hint": "身の回りを片づけたり、必要な手続きを確認したりする時間にしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "venus_saturn:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "思いやりや普段の積み重ねを形にしやすくなりそうです。",
+            "hint": "約束や予定を確認し、長く大切に使いたいものの手入れにも時間を使ってみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    }
+  ]
+}

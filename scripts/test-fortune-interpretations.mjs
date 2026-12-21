@@ -1,3 +1,4 @@
+import {buildSemanticPlan} from "../engine/semantic-integration.js";
 import {overallHintSupportsAction,alignOverallHint} from "../engine/overall-advice-fit.js";
 import {actionFamily,diverseActions} from "../engine/action-selection.js";
 import {requiredContext,requiredBoundary,isLunar} from "../engine/period-advice.js";
@@ -82,6 +83,80 @@ assert.ok(sunJupiter.anchors.some(a=>a.concept_id==="accumulated_progress"&&a.pr
 assert.ok(sunJupiter.anchors.some(a=>a.concept_id==="curiosity"));
 assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="curiosity"&&a.priority==="primary"));
 assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective"&&a.priority==="primary"));
+// Reviewed semantic relationships: exact sources, caution and non-merging.
+{
+const relationIndex=index.semanticIntegration;
+assert.equal(relationIndex.rules.size,48);
+const cand=(id,override={})=>{
+  const p=semantic(id);
+  return {id:id+"@test",interpretationId:id,type:p.placement.kind,
+    evidence:{bodies:p.placement.bodies??[p.placement.body??"moon"],interval:{startTime:"2026-12-20T00:00:00Z",endTime:"2026-12-20T04:00:00Z"}},
+    strength:0.9,continuityStrength:0.9,linkedTo:null,theme_ids:p.legacy_tags.themes,direction_ids:p.legacy_tags.directions,...override};
+};
+const plan=(members,category="overall",quiet=false)=>buildSemanticPlan({allInfluences:members,quiet,
+  periodAdvice:{anchorId:members[0].id,influenceIds:members.map(c=>c.id)}},category,index);
+const sj=cand("sun_jupiter:trine"),msag=cand("residence:mercury:sagittarius"),moonSat=cand("moon_saturn:conjunction");
+const growth=plan([sj,msag]);
+assert.equal(growth.rule_id,"growth-curiosity");
+assert.equal(growth.mode,"common");
+assert.deepEqual(growth.shared_concepts,["curiosity"]);
+assert.ok(growth.sources[0].required_anchor_ids.includes(sunJupiter.id+"#progress"));
+assert.ok(growth.sources[1].required_anchor_ids.includes(mercurySagittarius.id+"#perspective"));
+assert.deepEqual(growth.sources,plan([sj,msag],"overall",true).sources);
+assert.equal(plan([sj,msag],"money").mode,"single","unreviewed category");
+assert.equal(plan([sj,msag,moonSat]).rule_id,"learning-in-daily-practice");
+assert.equal(plan([msag,sj,moonSat]).rule_id,"learning-in-daily-practice");
+assert.equal(plan([sj,moonSat]).mode,"single","no inferred subset of triple");
+assert.equal(plan([sj,{...msag,linkedTo:sj.id}]).mode,"single");
+assert.equal(plan([msag,{...sj,continuityStrength:0.39}]).mode,"single");
+assert.equal(plan([sj,{...msag,evidence:{...msag.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}]).mode,"single");
+assert.equal(plan([sj,cand("sun_jupiter:sextile")]).mode,"single","shared planet or old tags not enough");
+const complement=plan([cand("mercury_jupiter:trine"),cand("sun_mercury:conjunction")]);
+assert.equal(complement.rule_id,"information-expression");
+assert.equal(complement.mode,"complement");
+const adjustment=plan([cand("moon_mars:sextile"),cand("moon_saturn:square")]);
+assert.equal(adjustment.mode,"adjust");
+assert.ok(adjustment.required_conditions.some(x=>x.facet_or_anchor_id==="moon_saturn:square#application"));
+assert.ok(adjustment.sources.every(s=>s.facet_ids.includes(s.interpretationId+"#tendency")));
+const separate=plan([cand("moon_mercury:square"),cand("uranus_neptune:sextile")]);
+assert.equal(separate.mode,"single");
+assert.equal(separate.omitted[0].reason,"reviewed_separate");
+const voc=cand("voc"),context=plan([sj,msag,voc]);
+assert.equal(context.mode,"common");
+assert.equal(context.sources.find(s=>s.id===voc.id).role,"context");
+assert.ok(context.required_conditions.some(x=>x.source_id===voc.id));
+assert.equal(plan([voc,sj,msag]).mode,"single");
+const ingress=cand("ingress:moon:aries");
+const vocEnd=cand("voc_end",{linkedTo:ingress.id});
+const transition=plan([ingress,vocEnd,cand("residence:moon:aries",{linkedTo:ingress.id})]);
+assert.equal(transition.sources[1].role,"context");
+assert.equal(transition.omitted[0].reason,"linked_state");
+const workCandidates=plan([cand("sun_mercury:conjunction")],"work").action_candidates;
+assert.ok(workCandidates.some(a=>a.status==="pending_application_review"));
+assert.ok(plan([cand("sun_mercury:conjunction")],"work",true).action_candidates.every(a=>a.quiet_policy!=="day_only"));
+const invalidRelation=mutate=>{
+  const copy=structuredClone(configs);mutate(copy.semanticIntegration);
+  assert.throws(()=>createInterpretationIndex(copy),/意味統合設定/);
+};
+invalidRelation(d=>d.rules[0].members[0].id="unknown");
+invalidRelation(d=>d.rules[0].members[0].basis.guidance+="変更");
+invalidRelation(d=>d.rules[0].members[0].anchors=[]);
+invalidRelation(d=>d.rules[0].categories=["unknown"]);
+invalidRelation(d=>d.rules[0].shared_concepts=["unknown"]);
+invalidRelation(d=>d.rules[2].mode="complement");
+invalidRelation(d=>d.rules.push({...d.rules[0],id:"duplicate"}));
+invalidRelation(d=>d.policy.transitive_merge=true);
+// Exercise every registered rule in isolation, in every reviewed category.
+for(const rule of relationIndex.rules.values()){
+  for(const category of rule.categories){
+    const p=plan(rule.member_ids.map(id=>cand(id)),category);
+    assert.equal(p.rule_id,rule.mode==="separate"?null:rule.id,rule.id+" "+category);
+    assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
+  }
+}
+console.log("PASS: 48 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+
+}
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
 assert.equal(new Set(distinct.map(p=>p.relation.id)).size,5);
 assert.equal(new Set(distinct.map(p=>p.facets.tendency.text)).size,5);

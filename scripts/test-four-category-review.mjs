@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import "../engine/ephemeris-store.js";
+import {createInterpretationIndex} from "../engine/interpretation-data.js";
+import {compatibleTime} from "../engine/fortune-candidates.js";
 import {loadConfigs} from "../engine/config-loader.js";
 import {buildJsonSchedule} from "../engine/json-schedule-engine.js";
 import {presentationFortunes,selectPresentedFortune,minimumAdviceMinutes} from "../engine/timetable-fortune.js";
@@ -9,6 +11,10 @@ process.env.TZ="Asia/Tokyo";
 globalThis.location={href:"https://test.invalid/oz/index.html"};
 globalThis.fetch=async p=>new Response(await fs.readFile(p));
 const configs=await loadConfigs("./config/");
+const index=createInterpretationIndex(configs);
+const semanticStats={single:0,common:0,complement:0,adjust:0};
+const usedRules=new Set();
+let semanticChecks=0,growthChecks=0;
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 const fields={overall:"timetable",love:"loveTimetable",money:"moneyTimetable",work:"workTimetable"};
 const days=[...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-31","2027-01-01","2027-07-09","2027-12-15"];
@@ -32,6 +38,39 @@ for(const day of days){
       assert.ok(advice.guidance&&advice.hint&&advice.guidance!==advice.hint&&advice.actions.length);
       const active=new Map(f.allInfluences.map(c=>[c.id,c]));
       assert.ok(advice.influenceIds.every(id=>active.has(id)));
+      const plan=block.semanticPlans[category][sign];
+      assert.equal(plan.primary_id,advice.anchorId);
+      assert.equal(plan.category,category);
+      semanticStats[plan.mode]++;semanticChecks++;
+      const sourceSet=new Set(plan.sources.map(s=>s.id));
+      assert.equal(sourceSet.size,plan.sources.length);
+      assert.equal(plan.sources[0].role,"primary");
+      assert.deepEqual([...sourceSet,...plan.omitted.map(s=>s.id)].sort(),[...active.keys()].sort());
+      assert.ok(f.allInfluences.filter(requiredContext).every(c=>sourceSet.has(c.id)));
+      for(const source of plan.sources){
+        const c=active.get(source.id),p=index.semanticProfiles.get(c.interpretationId);
+        assert.equal(source.interpretationId,p.id);
+        assert.deepEqual(source.facet_ids,[p.facets.explanation.id,p.facets.tendency.id,p.facets.application.id]);
+        assert.deepEqual(source.anchor_ids,p.anchors.map(a=>a.id));
+        if(p.attention.required)assert.ok(plan.required_conditions.some(x=>x.source_id===source.id&&x.facet_or_anchor_id===p.facets.application.id));
+        for(const a of p.anchors.filter(a=>a.priority==="condition"))assert.ok(plan.required_conditions.some(x=>x.source_id===source.id&&x.facet_or_anchor_id===a.id));
+      }
+      for(const action of plan.action_candidates){
+        assert.ok(sourceSet.has(action.source_id)&&index.actions.get(action.id).categories.includes(category));
+        assert.ok(["legacy_candidate","pending_application_review"].includes(action.status));
+        if(f.quiet)assert.ok(action.quiet_allowed||action.quiet_policy==="quiet_internal_possible");
+      }
+      const integrated=plan.sources.filter(s=>s.role!=="context").map(s=>active.get(s.id));
+      if(plan.rule_id){
+        const rule=index.semanticIntegration.rules.get(plan.rule_id);usedRules.add(rule.id);
+        assert.equal(rule.mode,plan.mode);
+        assert.ok(rule.categories.includes(category));
+        assert.deepEqual(integrated.map(c=>c.interpretationId).sort(),rule.member_ids.slice().sort());
+        assert.ok(integrated.every(c=>!requiredContext(c)&&!c.linkedTo&&(c.type!=="aspect"||c.continuityStrength>=lunarThemeMinimum)));
+        assert.ok(integrated.every((c,i)=>integrated.slice(i+1).every(d=>compatibleTime(c,d))));
+        if(rule.id==="growth-curiosity"||rule.id==="learning-in-daily-practice")growthChecks++;
+      }else assert.equal(integrated.length,1);
+
       assert.ok(advice.actions.every(x=>x.categories.includes(category)&&x.evidenceIds.every(id=>active.has(id))));
     }
   }
@@ -103,3 +142,7 @@ assert.ok(Object.values(stats).some(s=>s.bridges>0));
 assert.ok(Object.values(stats).some(s=>s.mixed>0));
 console.log("PASS: "+days.length+" days × 12 signs × four categories; "+checks+" current/timetable checks.");
 console.log(JSON.stringify(stats));
+
+assert.ok(growthChecks>0,"known growth/curiosity case occurs in real schedules");
+assert.ok(semanticStats.common&&semanticStats.complement&&semanticStats.adjust);
+console.log("PASS semantic plans:",JSON.stringify({semanticChecks,semanticStats,usedRules:usedRules.size,growthChecks}));
