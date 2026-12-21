@@ -1331,18 +1331,16 @@
         "express",
         "connect"
       ],
-      "guidance": "気持ちを落ち着いて整理し、人の話にも耳を傾けやすくなりそうです。",
-      "quiet_hint": "思いついたことを短い文章にしたり、気になっていた本を読んだりしてみましょう。",
-      "hint": "考えていたことを言葉にしたり、相手の話をじっくり聞いたりしてみましょう。",
+      "guidance": "自分が感じていることを素直に言葉にしやすく、相手の気持ちも理解しやすくなりそうです。",
+      "quiet_hint": "最近心に残っている出来事について、自分がどう感じたのかを文章にしてみましょう。",
+      "hint": "普段なかなか伝えられない気持ちを言葉にしたり、身近な人と気持ちを伝え合ったりしてみましょう。",
       "action_ids": [
         "self_expression",
         "discussion",
-        "consultation",
-        "reading"
+        "consultation"
       ],
       "quiet_action_ids": [
-        "self_expression",
-        "reading"
+        "self_expression"
       ],
       "hint_label": "星の力を活かすヒント",
       "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が調和する配置です。"

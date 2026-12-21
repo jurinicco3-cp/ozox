@@ -166,7 +166,7 @@ const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(awai
 const words=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
 const fixed=a=>[a.stars,a.meaning,a.guidance,a.ruleId,a.hint_label];
 const seenActions=new Set();
-const semanticStats=Object.fromEntries(categories.map(c=>[c,{raw:0,shown:0,empty:0,short:0,shortImportant:0,context:0,sourceOnly:0,quietFallback:0,integrated:0,maxHint:0}]));
+const semanticStats=Object.fromEntries(categories.map(c=>[c,{raw:0,shown:0,empty:0,short:0,shortImportant:0,context:0,sourceOnly:0,quietFallback:0,integrated:0,maxHint:0,actions:0,multipleActions:0,categoryGuidance:0,mergedExplanations:0}]));
 function verify(f,plan,advice,category){
   const actual=new Map(f.allInfluences.map(c=>[c.id,c]));
   assert.ok(advice.semanticTrace&&advice.meaning&&advice.guidance&&advice.hint);
@@ -177,9 +177,27 @@ function verify(f,plan,advice,category){
   assert.deepEqual(advice.stars,advice.influenceIds.map(id=>actual.get(id).title));
   assert.ok(f.allInfluences.filter(requiredContext).every(c=>advice.influenceIds.includes(c.id)));
   assert.deepEqual(advice.semanticTrace.required_conditions,plan.required_conditions);
+  const explanationGroups=advice.semanticTrace.explanation_groups,tendencies=advice.semanticTrace.rendered_tendency;
+  assert.deepEqual(explanationGroups.flatMap(g=>g.source_ids).sort(),advice.influenceIds.slice().sort());
+  assert.equal(advice.meaning,[...new Set(explanationGroups.map(g=>g.text))].join(""));
+  assert.deepEqual(tendencies.flatMap(g=>g.source_ids).sort(),advice.influenceIds.slice().sort());
+  assert.equal(advice.guidance,[...new Set(tendencies.map((g,i)=>i?"また、"+g.text:g.text))].join(""));
+  for(const g of explanationGroups){
+    const ps=g.source_ids.map(id=>index.semanticProfiles.get(actual.get(id).interpretationId));
+    if(g.kind==="shared_aspect"){
+      assert.ok(ps.length>1&&ps.every(p=>p.placement.kind==="aspect"&&p.placement.aspect===g.aspect&&p.placement.bodies.includes(g.shared_body)));
+      const names=new Set(ps.flatMap(p=>p.symbols.filter(x=>x.kind==="body").map(x=>x.name)));
+      for(const name of names)assert.equal(g.text.split(name).length,2,g.text+" shared symbol once");
+      assert.match(g.text,/それぞれ/);
+    }else{
+      assert.equal(ps.length,1);
+      const normalized=ps[0].facets.explanation.text.replaceAll("気持ちを象徴する月","自分の感情や内面を表す月").replaceAll("考えや会話を象徴する水星","思考や言葉を表す水星");
+      assert.equal(g.text,normalized);
+    }
+  }
   for(const s of plan.sources){
     const p=index.semanticProfiles.get(s.interpretationId);
-    assert.ok(advice.meaning.includes(p.facets.explanation.text),s.interpretationId+" explanation preserved");
+    assert.ok(advice.semanticTrace.explanation.some(v=>v.source_id===s.id&&v.facet_ids.includes(p.facets.explanation.id)));
     assert.ok(advice.semanticTrace.tendency.some(v=>v.source_id===s.id&&v.facet_ids.includes(p.facets.tendency.id)));
     assert.ok(advice.semanticTrace.hint.some(v=>v.source_id===s.id&&v.facet_ids.includes(p.facets.application.id)));
     const application=advice.semanticTrace.hint.find(v=>v.source_id===s.id).application;
@@ -188,9 +206,19 @@ function verify(f,plan,advice,category){
       assert.ok(recipe&&recipe.cues.includes(application.quote)&&p.facets.application.text.includes(application.quote));
       assert.ok(recipe.source_actions.some(id=>p.action_candidates.some(a=>a.id===id)));
     }
-    if(s.role==="context"||!plan.rule_id)assert.ok(advice.guidance.includes(p.facets.tendency.text));
+    if(s.role==="context"||!plan.rule_id){
+      const g=tendencies.find(g=>g.source_ids.includes(s.id));
+      const reviewed=configs.semanticProse.single_overrides[s.interpretationId]?.applications[category]?.guidance;
+      if(g.kind==="reviewed_category")assert.equal(g.text,reviewed);
+      else if(g.kind==="source_with_category_focus"){
+        const recipe=configs.semanticProse.single_recipes.find(r=>r.id===g.recipe_id);
+        assert.ok(recipe.cues.includes(g.quote)&&p.facets.application.text.includes(g.quote));
+        assert.ok(recipe.source_actions.some(id=>p.action_candidates.some(a=>a.id===id)));
+        assert.equal(g.text,p.facets.tendency.text+recipe.applications[category].focus);
+      }else assert.equal(g.text,p.facets.tendency.text);
+    }
   }
-  if(plan.rule_id)assert.ok(advice.guidance.includes(configs.semanticProse.integrations[plan.rule_id].guidance));
+  if(plan.rule_id){const rule=configs.semanticProse.integrations[plan.rule_id];assert.equal(tendencies[0].text,rule.applications[category].guidance??rule.guidance);}
   if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
   assert.ok(advice.actions.length<=4);
   for(const a of advice.actions){
@@ -234,6 +262,17 @@ for(const r of index.semanticIntegration.rules.values())for(const category of r.
   assert.equal(day.ruleId,r.mode==="separate"?"semantic:single":"semantic:"+r.id);
   combinations+=2;
 }
+const shared=synthesized(["moon_jupiter:trine","sun_jupiter:trine"],"overall",false);
+assert.equal(shared.semanticTrace.explanation_groups.length,1);
+assert.equal(shared.semanticTrace.explanation_groups[0].shared_body,"jupiter");
+assert.match(shared.meaning,/自分の感情や内面を表す月/);
+assert.equal(shared.meaning.split("木星").length,2);
+const moonSpeech=categories.map(c=>synthesized(["moon_mercury:trine"],c,false));
+assert.equal(new Set(moonSpeech.map(a=>a.meaning)).size,1);
+assert.equal(new Set(moonSpeech.map(a=>a.guidance)).size,4);
+assert.match(moonSpeech[0].guidance,/感じていることを素直に言葉に/);
+assert.deepEqual(moonSpeech[2].actions.map(a=>a.id),["coordination","meeting","report","materials"]);
+assert.deepEqual(moonSpeech[3].actions.map(a=>a.id),["household_ledger","budget","consultation"]);
 const growth=synthesized(["sun_jupiter:trine","residence:mercury:sagittarius"],"overall",false);
 assert.match(growth.guidance,/身につけてきたことに手応え/);assert.match(growth.guidance,/新しい知識や経験/);
 assert.doesNotMatch(growth.guidance,/集中|見直し/);
@@ -258,13 +297,15 @@ for(const pair of pairIds)for(const category of categories){
   const ids=[...index.aspects.keys()].filter(id=>id.startsWith(pair+":"));
   const original=ids.map(id=>index.semanticProfiles.get(id).facets.tendency.text);
   const visible=ids.map(id=>synthesized([id],category,false).guidance);
-  assert.deepEqual(visible,original);
+  if(category==="overall")assert.deepEqual(visible,original);
+  assert.equal(new Set(visible).size,new Set(original).size,"distinct aspects retain distinct tendencies");
 }
 function invalid(change){
   const c=structuredClone(configs);change(c.semanticProse);
   assert.throws(()=>createInterpretationIndex(c),/意味文章設定/);
 }
 invalid(d=>delete d.integrations["growth-curiosity"]);
+invalid(d=>delete d.integrations["growth-curiosity"].applications.work.guidance);
 invalid(d=>d.single_overrides["sun_mercury:conjunction"].basis.hint+="改変");
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["contract"]);
 invalid(d=>d.single_overrides["sun_mercury:conjunction"].applications.work.quiet.actions=["interview"]);
@@ -294,6 +335,9 @@ for(const day of dates){
       if(kind==="source_only")st.sourceOnly++;
       if(kind==="quiet_planning_fallback")st.quietFallback++;
       if(!ad.actions.length)st.empty++;
+      st.actions+=ad.actions.length;if(ad.actions.length>1)st.multipleActions++;
+      if(ad.semanticTrace.rendered_tendency[0].kind!=="source")st.categoryGuidance++;
+      if(ad.semanticTrace.explanation_groups.some(g=>g.kind==="shared_aspect"))st.mergedExplanations++;
       st.maxHint=Math.max(st.maxHint,ad.hint.length);
       const alternate=c==="overall"?alt[sign]:c==="love"?buildLoveFortune(alt[sign],block,index,love):c==="work"?buildWorkFortune(alt[sign],block,index,work):buildMoneyFortune(alt[sign],block,index,money);
       const alternatePlan=buildSemanticPlan(alternate,c,index);

@@ -47,7 +47,7 @@ const actionCues={
   conversation:/会話|耳を傾け|話を聞|感じ方を聞|話題にして/,
   personal_time:/一人で|一人の時間/,
   first_meeting:/初めて会う人と|初めて会う人との会話/,
-  training:/練習|研修/,coordination:/打ち合わせでは/,meeting:/会議(?:や面接)?では/,
+  training:/練習|研修/,coordination:/打ち合わせ(?:では|や会議では|やプレゼンで)/,meeting:/会議(?:や面接)?では/,
   negotiation:/交渉/,individual_meeting:/面談/,presentation:/プレゼン/,
   proposal:/提案/,sales:/営業/,report:/報告/,materials:/資料/,
   administration:/事務作業/,process_improvement:/業務.*改善|作業.*改善|手順.*工夫|手順を見直|仕事.*工夫|工夫.*試|進めやすく|業務.*整え|作業環境.*工夫|小さな工夫|方法を試|新しい方法.*試|原因を調べ|業務を見直|業務.*見直|作業の仕方.*手順/,
@@ -68,6 +68,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
   if(config?.schema_version!==1||!config.integrations||!Array.isArray(config.single_recipes)||!config.single_overrides)fail("形式");
   const categories=["overall","love","work","money"];
   const checkApplication=(a,category,label)=>{
+    for(const key of ["guidance","focus"])if(a?.[key]!==undefined&&(!text(a[key])||forbidden.test(a[key])))fail(label+" "+key);
     for(const key of ["day","quiet"]){
       const p=a?.[key];
       if(!text(p?.hint)||forbidden.test(p.hint)||!Array.isArray(p.actions)||!p.actions.length||uniq(p.actions).length!==p.actions.length||p.actions.length>4)fail(label+" "+key+" 文章・行動");
@@ -81,7 +82,10 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(rule.mode==="separate"){if(p)fail("別扱いの文章 "+rule.id);continue;}
     if(!text(p?.guidance)||forbidden.test(p.guidance)||!p.applications||
       Object.keys(p.applications).sort().join()!==rule.categories.slice().sort().join())fail("統合文章 "+rule.id);
-    for(const category of rule.categories)checkApplication(p.applications[category],category,rule.id+":"+category);
+    for(const category of rule.categories){
+      checkApplication(p.applications[category],category,rule.id+":"+category);
+      if(category!=="overall"&&!text(p.applications[category].guidance))fail(rule.id+" カテゴリー別傾向 "+category);
+    }
     integrations.set(rule.id,p);
   }
   if(Object.keys(config.integrations).length!==integrations.size)fail("未登録の統合文章");
@@ -176,6 +180,60 @@ function makeAction(id,sources,index,category){
   return {id,label:a.label,categories:a.categories,evidenceIds:uniq(sources.map(s=>s.id)),sourceEvidence:evidence,score:1,conditions:[]};
 }
 const join=values=>uniq(values.filter(Boolean)).join("");
+// Compact only the standard explanation format and only when the actual
+// aspect and shared body are identical. Nonstandard texts are never rebuilt.
+const originalSymbols={
+  sun:"自分らしさを象徴する太陽",moon:"気持ちを象徴する月",mercury:"考えや会話を象徴する水星",
+  venus:"愛情や喜びを象徴する金星",mars:"行動力を象徴する火星",jupiter:"成長や可能性を象徴する木星",
+  saturn:"責任や努力を象徴する土星",uranus:"変化や自由を象徴する天王星",
+  neptune:"夢や想像力を象徴する海王星",pluto:"大きな変化を象徴する冥王星"
+};
+const symbolText={...originalSymbols,moon:"自分の感情や内面を表す月",mercury:"思考や言葉を表す水星"};
+const aspectText={conjunction:"重なる",sextile:"調和する",trine:"調和する",square:"ぶつかり合う",opposition:"向かい合う"};
+const standardAspect=p=>{
+  const {kind,bodies,aspect}=p.placement;
+  return kind==="aspect"&&bodies.length===2&&aspectText[aspect]&&
+    p.facets.explanation.text===originalSymbols[bodies[0]]+"と、"+originalSymbols[bodies[1]]+"が"+aspectText[aspect]+"配置です。";
+};
+function compactExplanations(visible){
+  const groups=[],used=new Set();
+  for(const s of visible){
+    if(used.has(s.id))continue;
+    const p=s.profile,placement=p.placement;
+    let members=[s],kind="source",shared=null,result=p.facets.explanation.text;
+    if(standardAspect(p)){
+      kind="aspect";
+      const options=placement.bodies.map(body=>({body,members:[s,...visible.filter(t=>t!==s&&!used.has(t.id)&&standardAspect(t.profile)&&
+        t.profile.placement.aspect===placement.aspect&&t.profile.placement.bodies.includes(body))]}));
+      const best=options.sort((a,b)=>b.members.length-a.members.length)[0];
+      members=best.members;
+      if(members.length>1){
+        kind="shared_aspect";shared=best.body;
+        const others=members.map(m=>m.profile.placement.bodies.find(b=>b!==shared));
+        result=others.map(b=>symbolText[b]).join("と、")+"が、"+symbolText[shared]+"とそれぞれ"+aspectText[placement.aspect]+"配置です。";
+      }else{
+        result=placement.bodies.map(b=>symbolText[b]).join("と、")+"が"+aspectText[placement.aspect]+"配置です。";
+      }
+    }else{
+      // State text may contain additional meanings (e.g. security). Keep those.
+      result=result.replaceAll(originalSymbols.moon,symbolText.moon).replaceAll(originalSymbols.mercury,symbolText.mercury);
+    }
+    members.forEach(m=>used.add(m.id));
+    groups.push({kind,source_ids:members.map(m=>m.id),shared_body:shared,aspect:kind==="source"?null:placement.aspect,text:result});
+  }
+  return groups;
+}
+function singleGuidance(profile,category,index){
+  const original=profile.facets.tendency.text;
+  const override=index.semanticProse.overrides.get(profile.id)?.[category]?.guidance;
+  if(override)return {text:override,kind:"reviewed_category"};
+  // An application purpose can contextualize but must never replace the
+  // exact original tendency, especially cautions.
+  const match=category!=="overall"?recipeFor(profile,category,index):null;
+  const focus=match?.recipe.applications[category]?.focus;
+  return focus?{text:original+focus,kind:"source_with_category_focus",recipe_id:match.recipe.id,quote:match.quote}:{text:original,kind:"source"};
+}
+
 export function renderSemanticAdvice(fortune,plan,index){
   const profiles=plan.sources.map(s=>({...s,profile:index.semanticProfiles.get(s.interpretationId),candidate:fortune.allInfluences.find(c=>c.id===s.id)}));
   const active=profiles.filter(s=>s.role!=="context"),context=profiles.filter(s=>s.role==="context");
@@ -184,9 +242,11 @@ export function renderSemanticAdvice(fortune,plan,index){
   // Rule order is stable independent of which member scored as the anchor.
   const ordered=integrated?index.semanticIntegration.rules.get(plan.rule_id).member_ids.map(id=>active.find(s=>s.interpretationId===id)):active;
   const visible=[...ordered,...context];
-  const meaning=join(visible.map(s=>s.profile.facets.explanation.text));
-  const guidance=join([integrated?integrated.guidance:primary.profile.facets.tendency.text,
-    ...context.map(s=>"また、"+s.profile.facets.tendency.text)]);
+  const explanationGroups=compactExplanations(visible);
+  const meaning=join(explanationGroups.map(g=>g.text));
+  const primaryGuidance=integrated?{text:integrated.applications[plan.category].guidance??integrated.guidance,kind:"reviewed_integration",rule_id:plan.rule_id}:singleGuidance(primary.profile,plan.category,index);
+  const contextGuidance=context.map(s=>({s,g:singleGuidance(s.profile,plan.category,index)}));
+  const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
   const app=integrated?integrated.applications[plan.category][fortune.quiet?"quiet":"day"]:singleApplication(primary.profile,plan.category,fortune.quiet,index);
   // Independent context gets its own sourced hint. Don't pretend optional
   // context is part of the reviewed combination or add unrelated tags.
@@ -196,6 +256,8 @@ export function renderSemanticAdvice(fortune,plan,index){
   // The UI may intentionally have zero tags when no supported action fits.
   const trace={mode:plan.mode,rule_id:plan.rule_id,
     explanation:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.explanation.id]})),
+    explanation_groups:explanationGroups,
+    rendered_tendency:[{source_ids:active.map(s=>s.id),...primaryGuidance},...contextGuidance.map(({s,g})=>({source_ids:[s.id],...g}))],
     tendency:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.tendency.id],anchor_ids:s.profile.anchors.filter(a=>a.priority==="primary").map(a=>a.id)})),
     hint:[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
       ...contexts.map(({s,a})=>({source_id:s.id,facet_ids:a.facet_ids,application:a.trace}))],
