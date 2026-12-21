@@ -18,7 +18,8 @@ const CONFIG_PATHS = {
   influenceIntegration: "influence-integration.json",
   loveInterpretations: "love-interpretations.json",
   workInterpretations: "work-interpretations.json",
-  moneyInterpretations: "money-interpretations.json"
+  moneyInterpretations: "money-interpretations.json",
+  semanticAnnotations: "semantic-annotations.json"
 };
 
 /**
@@ -71,7 +72,7 @@ export function validateConfigs(configs) {
     "scoringRules",
     "interpretationRules",
     "planetCombinations",
-    "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations"
+    "actions", "aspectInterpretations", "stateInterpretations", "influenceIntegration", "loveInterpretations", "workInterpretations", "moneyInterpretations", "semanticAnnotations"
   ];
 
   for (const key of requiredKeys) {

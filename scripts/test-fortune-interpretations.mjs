@@ -34,6 +34,85 @@ for(const [id,label,categories,family] of [
 assert.equal(index.actions.get("interview").label,"面接");
 assert.notEqual(index.actions.get("interview").id,index.actions.get("interview_preparation").id);
 assert.equal(index.actions.get("reconciliation").label,"仲直り");
+// Semantic-data migration: every source remains intact. Annotated phrases
+// point into the original text; tags and proposed actions never become facts.
+assert.equal(index.semanticProfiles.size,480);
+assert.equal(index.semanticConcepts.size,36);
+let anchored=0,anchors=0,proposed=0;
+for(const [id,e] of [...index.aspects,...index.states]){
+  const p=index.semanticProfiles.get(id);
+  assert.ok(p&&p.id===id);
+  assert.deepEqual(p.placement,e.aspect?{kind:"aspect",bodies:e.bodies,aspect:e.aspect}:e.match);
+  assert.equal(p.facets.explanation.text,e.meaning);
+  assert.equal(p.facets.tendency.text,e.guidance);
+  assert.equal(p.facets.application.text,e.hint);
+  assert.equal(p.facets.quiet_application?.text,e.quiet_hint);
+  assert.equal(p.relation.explanation_id,p.facets.explanation.id);
+  assert.equal(p.attention.label,e.hint_label);
+  assert.equal(p.attention.required,e.hint_label==="星と上手に付き合うヒント");
+  assert.equal(p.attention.facet_id,p.attention.required?p.facets.application.id:null);
+  assert.deepEqual(p.legacy_tags.directions,e.direction_ids);
+  assert.deepEqual(p.legacy_tags.themes,e.theme_ids);
+  assert.deepEqual(p.action_candidates.map(a=>a.id),e.action_ids);
+  assert.deepEqual(p.action_candidates.filter(a=>a.quiet_allowed).map(a=>a.id).sort(),[...e.quiet_action_ids].sort());
+  const ids=new Set(Object.values(p.facets).filter(Boolean).map(f=>f.id));
+  for(const a of p.anchors){
+    assert.ok(!ids.has(a.id));ids.add(a.id);
+    assert.ok(ids.has(a.source.facet_id));
+    assert.equal(e[a.source.field].slice(a.source.start,a.source.end),a.text);
+    assert.ok(index.semanticConcepts.has(a.concept_id));anchors++;
+  }
+  if(p.anchors.length){anchored++;assert.ok(p.anchors.some(a=>a.priority==="primary"));}
+  assert.equal(p.annotation_status,p.anchors.length?"anchored_examples":"source_preserved");
+  for(const a of p.application_candidates){
+    assert.equal(a.status,"pending_application_review");
+    assert.ok(index.actions.get(a.id).categories.includes(a.category));
+    assert.ok(a.source_facet_ids.every(k=>p.anchors.some(x=>x.id===k)));
+    assert.ok(!blockedActionIds.has(a.id));
+    proposed++;
+  }
+  for(const x of p.symbols){
+    assert.equal(x.principle,(x.kind==="body"?index.planets:index.signs).get(x.id).principle);
+  }
+}
+assert.equal(anchored,28);assert.equal(anchors,60);assert.equal(proposed,14);
+const semantic=id=>index.semanticProfiles.get(id);
+const sunJupiter=semantic("sun_jupiter:trine"), mercurySagittarius=semantic("residence:mercury:sagittarius");
+assert.ok(sunJupiter.anchors.some(a=>a.concept_id==="accumulated_progress"&&a.priority==="primary"));
+assert.ok(sunJupiter.anchors.some(a=>a.concept_id==="curiosity"));
+assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="curiosity"&&a.priority==="primary"));
+assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective"&&a.priority==="primary"));
+const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
+assert.equal(new Set(distinct.map(p=>p.relation.id)).size,5);
+assert.equal(new Set(distinct.map(p=>p.facets.tendency.text)).size,5);
+assert.ok(semantic("sun_jupiter:square").attention.required);
+assert.ok(semantic("sun_jupiter:opposition").attention.required);
+assert.equal(semantic("station:mercury:direct").relation.id,"station_direct");
+assert.equal(semantic("station:mercury:retrograde").relation.id,"station_retrograde");
+assert.notEqual(semantic("retrograde:mercury").relation.id,semantic("station:mercury:retrograde").relation.id);
+assert.notEqual(semantic("residence:mercury:sagittarius").relation.id,semantic("ingress:mercury:sagittarius").relation.id);
+assert.ok(semantic("voc").attention.required);
+assert.ok(semantic("voc").anchors.some(a=>a.priority==="condition"));
+const newApplications=[...index.semanticProfiles.values()].flatMap(p=>p.application_candidates);
+for(const id of ["interview","interview_preparation","resume_writing","job_listing_search","social_media_posting","first_meeting"]){
+  assert.ok(newApplications.some(a=>a.id===id));
+}
+assert.ok(newApplications.filter(a=>["interview","first_meeting"].includes(a.id)).every(a=>a.quiet_policy==="day_only"));
+assert.ok(newApplications.filter(a=>a.id==="interview_preparation").every(a=>a.quiet_policy==="quiet_internal_possible"));
+const semanticCorrupt=edit=>{
+  const copy=structuredClone(configs);edit(copy);
+  assert.throws(()=>validateConfigs(copy),/意味データ設定/);
+};
+semanticCorrupt(c=>c.semanticAnnotations.entries[0].anchors[0].quote="存在しない文章");
+semanticCorrupt(c=>c.semanticAnnotations.entries[0].anchors[0].concept="unknown");
+semanticCorrupt(c=>c.semanticAnnotations.entries[0].anchors[0].id="tendency");
+semanticCorrupt(c=>c.semanticAnnotations.entries[0].id="unknown");
+semanticCorrupt(c=>c.semanticAnnotations.entries.push(c.semanticAnnotations.entries[0]));
+semanticCorrupt(c=>c.semanticAnnotations.application_candidates[0].basis=["unknown"]);
+semanticCorrupt(c=>c.semanticAnnotations.application_candidates[0].category="money");
+semanticCorrupt(c=>c.semanticAnnotations.application_candidates[0].action_id="contract");
+console.log("PASS: 480 lossless semantic profiles, 28 annotated examples, 60 exact-text anchors, 14 conditional application candidates");
+
 const candidateAction=(id,score)=>({...index.actions.get(id),evidenceIds:["source"],score,conditions:[]});
 const activityPool=[candidateAction("study",2),candidateAction("review",1.9),candidateAction("housework",1.8),candidateAction("hobby",1.7)];
 assert.deepEqual(diverseActions(activityPool,3).map(a=>a.id),["study","housework","hobby"]);

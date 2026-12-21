@@ -1,0 +1,909 @@
+{
+  "schema_version": 1,
+  "status": "source-preserved-profiles-with-reviewed-example-anchors",
+  "policy": {
+    "source": "既存の元文章が唯一の基本解釈。概念注釈は意味の出典を示す例で、これだけで統合しない。",
+    "applications": "カテゴリー別の応用候補。現行の推奨行動や出力は変更しない。"
+  },
+  "concepts": [
+    {
+      "id": "accumulated_progress",
+      "label": "積み重ねへの手応え",
+      "definition": "今まで身につけたことや経験に手応えを感じること"
+    },
+    {
+      "id": "curiosity",
+      "label": "興味の広がり",
+      "definition": "気になっていることや新しい知識・経験に関心を向けること"
+    },
+    {
+      "id": "broaden_perspective",
+      "label": "視野の広がり",
+      "definition": "幅広い情報や異なる見方を受け入れて考えること"
+    },
+    {
+      "id": "new_possibilities",
+      "label": "可能性の広がり",
+      "definition": "新しい選択肢や今後の可能性に目を向けること"
+    },
+    {
+      "id": "future_intentions",
+      "label": "これからしたいこと",
+      "definition": "今後何をしたいか、次の方向性を考えること"
+    },
+    {
+      "id": "overcommitment",
+      "label": "予定の詰め込み",
+      "definition": "やりたいことが増え、使える時間や余裕を超えそうになること"
+    },
+    {
+      "id": "capacity_balance",
+      "label": "今使える時間や力とのバランス",
+      "definition": "広げたいことと現実に使える時間や力を考え合わせること"
+    },
+    {
+      "id": "connect_information",
+      "label": "情報をつなげる",
+      "definition": "別々の情報を関連付けて考えること"
+    },
+    {
+      "id": "deepen_learning",
+      "label": "理解を深める",
+      "definition": "学んだことの理解を深めること"
+    },
+    {
+      "id": "verbalize",
+      "label": "考えを言葉にする",
+      "definition": "自分の考えや気持ちを言葉などにして伝えること"
+    },
+    {
+      "id": "organize_thoughts",
+      "label": "考えをまとめる",
+      "definition": "自分が考えている内容・意見を整理すること"
+    },
+    {
+      "id": "begin_action",
+      "label": "行動を始める",
+      "definition": "やりたいことや必要なことに取りかかること"
+    },
+    {
+      "id": "daily_tasks",
+      "label": "身近な作業",
+      "definition": "暮らしの中の普段の作業に取り組むこと"
+    },
+    {
+      "id": "responsibility_pressure",
+      "label": "責任による余裕の不足",
+      "definition": "責任を意識しすぎて気持ちの余裕がなくなりそうになること"
+    },
+    {
+      "id": "pace_adjustment",
+      "label": "無理のない進め方",
+      "definition": "使える時間や力を考慮し、必要な休憩などを選ぶこと"
+    },
+    {
+      "id": "restrictive_methods",
+      "label": "決まったやり方の窮屈さ",
+      "definition": "既存の予定や方法に窮屈さを感じること"
+    },
+    {
+      "id": "change_method",
+      "label": "やり方を工夫する",
+      "definition": "慣れた方法や仕組みを違う方法で進めること"
+    },
+    {
+      "id": "root_improvement",
+      "label": "根本からの改善",
+      "definition": "繰り返される問題の原因や仕組みを改善すること"
+    },
+    {
+      "id": "friendly_exchange",
+      "label": "言葉を交わす楽しみ",
+      "definition": "会話を通して人とのつながりや楽しみを感じること"
+    },
+    {
+      "id": "others_interest",
+      "label": "相手を知る",
+      "definition": "相手の興味や考えに関心を向けること"
+    },
+    {
+      "id": "share_likes",
+      "label": "好きなものを紹介する",
+      "definition": "自分の好きなものを言葉などで伝えて共有すること"
+    },
+    {
+      "id": "calm_concentration",
+      "label": "落ち着いた集中",
+      "definition": "一つのことに落ち着いて集中すること"
+    },
+    {
+      "id": "careful_finish",
+      "label": "丁寧に仕上げる",
+      "definition": "正確さや確認を大切にして作業を仕上げること"
+    },
+    {
+      "id": "emotional_room",
+      "label": "心の余裕",
+      "definition": "気持ちに余裕を持つこと"
+    },
+    {
+      "id": "gentle_expression",
+      "label": "優しい言葉や表現",
+      "definition": "感じたことを優しい言葉や表現にすること"
+    },
+    {
+      "id": "inspiration",
+      "label": "創作のきっかけ",
+      "definition": "感じ取ったことや想像力を創作につなげること"
+    },
+    {
+      "id": "new_information",
+      "label": "新しい情報",
+      "definition": "普段触れない情報や方法に触れること"
+    },
+    {
+      "id": "express_feelings",
+      "label": "素直な気持ちの表現",
+      "definition": "自分の好きな気持ちや感じたことを率直に表すこと"
+    },
+    {
+      "id": "enjoyment",
+      "label": "好きなことを楽しむ",
+      "definition": "本人の好きなことや身近な喜びを楽しむこと"
+    },
+    {
+      "id": "review_communication",
+      "label": "やり取りの確認",
+      "definition": "伝えた内容や受け取った情報・連絡の方法を見直すこと"
+    },
+    {
+      "id": "apply_reviewed",
+      "label": "見直した経験を活かす",
+      "definition": "確認・整理してきた情報や手順をこれからの活動に活かすこと"
+    },
+    {
+      "id": "fresh_start_learning",
+      "label": "学びの節目",
+      "definition": "これから知りたい分野や考え方の幅を広げる節目"
+    },
+    {
+      "id": "verify_conditions",
+      "label": "条件を確認する",
+      "definition": "思い込みや確認不足に注意し、必要な条件を確かめること"
+    },
+    {
+      "id": "shift_plans",
+      "label": "気持ちや予定の切替",
+      "definition": "気持ちや予定を次の時間に向けて切り替えること"
+    },
+    {
+      "id": "review_notes",
+      "label": "記録や手順の見直し",
+      "definition": "記録や手順を確認し直すこと"
+    },
+    {
+      "id": "safe_experiment",
+      "label": "安全に試せる工夫",
+      "definition": "安全に試せる範囲を選び、使いやすさを確認すること"
+    }
+  ],
+  "entries": [
+    {
+      "id": "sun_jupiter:trine",
+      "anchors": [
+        {
+          "id": "progress",
+          "concept": "accumulated_progress",
+          "field": "guidance",
+          "quote": "自分が積み重ねてきたことに手応えを感じ",
+          "priority": "primary"
+        },
+        {
+          "id": "interest",
+          "concept": "curiosity",
+          "field": "hint",
+          "quote": "興味のあることに取り組んだりしてみましょう",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "sun_jupiter:sextile",
+      "anchors": [
+        {
+          "id": "possibilities",
+          "concept": "new_possibilities",
+          "field": "guidance",
+          "quote": "自分の可能性を広げられそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "different_experience",
+          "concept": "broaden_perspective",
+          "field": "guidance",
+          "quote": "普段とは違う考え方や経験",
+          "priority": "primary"
+        },
+        {
+          "id": "interest",
+          "concept": "curiosity",
+          "field": "hint",
+          "quote": "少し気になっていた分野の本や情報に触れてみましょう",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "sun_jupiter:conjunction",
+      "anchors": [
+        {
+          "id": "interest",
+          "concept": "curiosity",
+          "field": "guidance",
+          "quote": "新しいことへの関心が広がり",
+          "priority": "primary"
+        },
+        {
+          "id": "future",
+          "concept": "future_intentions",
+          "field": "guidance",
+          "quote": "これから何をしたいか考える",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "sun_jupiter:square",
+      "anchors": [
+        {
+          "id": "overcommit",
+          "concept": "overcommitment",
+          "field": "guidance",
+          "quote": "予定を詰め込みすぎてしまうかもしれません",
+          "priority": "primary"
+        },
+        {
+          "id": "pace",
+          "concept": "pace_adjustment",
+          "field": "hint",
+          "quote": "ひとつひとつ楽しむ余裕を持ちましょう",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "sun_jupiter:opposition",
+      "anchors": [
+        {
+          "id": "balance",
+          "concept": "capacity_balance",
+          "field": "guidance",
+          "quote": "できることを広げたい気持ちと、今使える時間や力との間に差を感じる",
+          "priority": "primary"
+        },
+        {
+          "id": "pace",
+          "concept": "pace_adjustment",
+          "field": "hint",
+          "quote": "すべてを引き受ける必要はありません",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:mercury:sagittarius",
+      "anchors": [
+        {
+          "id": "perspective",
+          "concept": "broaden_perspective",
+          "field": "guidance",
+          "quote": "広い視点から考え",
+          "priority": "primary"
+        },
+        {
+          "id": "interest",
+          "concept": "curiosity",
+          "field": "guidance",
+          "quote": "新しい分野の知識に関心が向きそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "new_reading",
+          "concept": "new_information",
+          "field": "hint",
+          "quote": "普段は触れない分野の本を読んだり",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "mercury_jupiter:trine",
+      "anchors": [
+        {
+          "id": "information",
+          "concept": "connect_information",
+          "field": "guidance",
+          "quote": "幅広い情報をつなげて考えやすく",
+          "priority": "primary"
+        },
+        {
+          "id": "learning",
+          "concept": "deepen_learning",
+          "field": "guidance",
+          "quote": "学びが深まりそうです",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "sun_mercury:conjunction",
+      "anchors": [
+        {
+          "id": "expression",
+          "concept": "verbalize",
+          "field": "guidance",
+          "quote": "考えていることを言葉にしやすく",
+          "priority": "primary"
+        },
+        {
+          "id": "organize",
+          "concept": "organize_thoughts",
+          "field": "guidance",
+          "quote": "自分の意見がまとまりそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "notes",
+          "concept": "organize_thoughts",
+          "field": "hint",
+          "quote": "頭の中にある考えを文章やメモにしてみましょう",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "moon_mars:sextile",
+      "anchors": [
+        {
+          "id": "begin",
+          "concept": "begin_action",
+          "field": "guidance",
+          "quote": "やりたいと思ったことを始めやすく",
+          "priority": "primary"
+        },
+        {
+          "id": "daily",
+          "concept": "daily_tasks",
+          "field": "guidance",
+          "quote": "身の回りの作業も進められそうです",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "moon_saturn:square",
+      "anchors": [
+        {
+          "id": "pressure",
+          "concept": "responsibility_pressure",
+          "field": "guidance",
+          "quote": "責任を意識するあまり、気持ちに余裕がなくなるかもしれません",
+          "priority": "primary"
+        },
+        {
+          "id": "rest",
+          "concept": "pace_adjustment",
+          "field": "hint",
+          "quote": "必要なときには周りに頼ったり休憩を取ったりしましょう",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "sun_uranus:square",
+      "anchors": [
+        {
+          "id": "restriction",
+          "concept": "restrictive_methods",
+          "field": "guidance",
+          "quote": "決まった予定ややり方が窮屈に感じられるかもしれません",
+          "priority": "primary"
+        },
+        {
+          "id": "change",
+          "concept": "change_method",
+          "field": "hint",
+          "quote": "すべてを変えるのではなく、自分で変えられる部分を探してみましょう",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:mars:aquarius",
+      "anchors": [
+        {
+          "id": "new_method",
+          "concept": "change_method",
+          "field": "guidance",
+          "quote": "慣れた作業を違う方法で進めたり、身近な仕組みを変えたり",
+          "priority": "primary"
+        },
+        {
+          "id": "safe",
+          "concept": "safe_experiment",
+          "field": "hint",
+          "quote": "安全に試せる工夫を選び",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "mars_pluto:sextile",
+      "anchors": [
+        {
+          "id": "root",
+          "concept": "root_improvement",
+          "field": "guidance",
+          "quote": "根本から改善したいことに、取りかかるきっかけ",
+          "priority": "primary"
+        },
+        {
+          "id": "cause",
+          "concept": "root_improvement",
+          "field": "hint",
+          "quote": "繰り返し困っている作業の原因を調べ",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "saturn_pluto:sextile",
+      "anchors": [
+        {
+          "id": "root",
+          "concept": "root_improvement",
+          "field": "guidance",
+          "quote": "身近な仕組みを根本から整える手がかり",
+          "priority": "primary"
+        },
+        {
+          "id": "review",
+          "concept": "review_notes",
+          "field": "hint",
+          "quote": "記録や手順を見直し",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "mercury_venus:sextile",
+      "anchors": [
+        {
+          "id": "connection",
+          "concept": "friendly_exchange",
+          "field": "guidance",
+          "quote": "言葉を交わすことが、新しい楽しみや人とのつながりにつながりそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "others",
+          "concept": "others_interest",
+          "field": "hint",
+          "quote": "相手が興味を持っていることを知ったり",
+          "priority": "support"
+        },
+        {
+          "id": "share",
+          "concept": "share_likes",
+          "field": "hint",
+          "quote": "自分の好きなものを紹介したり",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "mercury_saturn:trine",
+      "anchors": [
+        {
+          "id": "focus",
+          "concept": "calm_concentration",
+          "field": "guidance",
+          "quote": "一つのことに落ち着いて集中し",
+          "priority": "primary"
+        },
+        {
+          "id": "finish",
+          "concept": "careful_finish",
+          "field": "guidance",
+          "quote": "丁寧に仕上げやすくなりそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "precision",
+          "concept": "careful_finish",
+          "field": "hint",
+          "quote": "書類作成や復習など、正確さが必要な作業",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "moon_jupiter:trine",
+      "anchors": [
+        {
+          "id": "room",
+          "concept": "emotional_room",
+          "field": "guidance",
+          "quote": "気持ちに余裕が生まれ",
+          "priority": "primary"
+        },
+        {
+          "id": "perspective",
+          "concept": "broaden_perspective",
+          "field": "guidance",
+          "quote": "人や物事を広い視点で受け止めやすく",
+          "priority": "primary"
+        },
+        {
+          "id": "enjoy",
+          "concept": "enjoyment",
+          "field": "hint",
+          "quote": "好きなことを楽しむ時間",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "moon_neptune:sextile",
+      "anchors": [
+        {
+          "id": "gentle",
+          "concept": "gentle_expression",
+          "field": "guidance",
+          "quote": "優しい言葉や創作のきっかけ",
+          "priority": "primary"
+        },
+        {
+          "id": "inspiration",
+          "concept": "inspiration",
+          "field": "guidance",
+          "quote": "感じ取ったことが、優しい言葉や創作のきっかけになりそうです",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "mercury_uranus:sextile",
+      "anchors": [
+        {
+          "id": "information",
+          "concept": "new_information",
+          "field": "guidance",
+          "quote": "新しい情報が",
+          "priority": "primary"
+        },
+        {
+          "id": "improve",
+          "concept": "change_method",
+          "field": "guidance",
+          "quote": "慣れた仕事や勉強の工夫につながりそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "new_tools",
+          "concept": "change_method",
+          "field": "hint",
+          "quote": "使ったことのない機能や方法を調べて",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "venus_mars:sextile",
+      "anchors": [
+        {
+          "id": "enjoy",
+          "concept": "enjoyment",
+          "field": "guidance",
+          "quote": "好きなことへの意欲が高まり",
+          "priority": "primary"
+        },
+        {
+          "id": "expression",
+          "concept": "express_feelings",
+          "field": "guidance",
+          "quote": "自分の気持ちを素直に表現しやすくなりそうです",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "moon_venus:sextile",
+      "anchors": [
+        {
+          "id": "enjoy",
+          "concept": "enjoyment",
+          "field": "guidance",
+          "quote": "身近な楽しみが気持ちを明るくするきっかけになりそうです",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "residence:mercury:gemini",
+      "anchors": [
+        {
+          "id": "interest",
+          "concept": "curiosity",
+          "field": "guidance",
+          "quote": "さまざまな話題に関心が向き",
+          "priority": "primary"
+        },
+        {
+          "id": "perspective",
+          "concept": "broaden_perspective",
+          "field": "guidance",
+          "quote": "新しい知識や人の意見に触れたくなりそうです",
+          "priority": "primary"
+        },
+        {
+          "id": "verbalize",
+          "concept": "verbalize",
+          "field": "hint",
+          "quote": "学んだ内容を言葉にしてみましょう",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "retrograde:mercury",
+      "anchors": [
+        {
+          "id": "review",
+          "concept": "review_communication",
+          "field": "guidance",
+          "quote": "伝えたことや受け取った情報を、改めて確認する",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "station:mercury:direct",
+      "anchors": [
+        {
+          "id": "apply",
+          "concept": "apply_reviewed",
+          "field": "guidance",
+          "quote": "見直した情報や手順を、実際の活動に活かしていく節目",
+          "priority": "primary"
+        },
+        {
+          "id": "check",
+          "concept": "verify_conditions",
+          "field": "hint",
+          "quote": "必要な確認を続けながら",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "station:mercury:retrograde",
+      "anchors": [
+        {
+          "id": "review",
+          "concept": "review_communication",
+          "field": "guidance",
+          "quote": "普段の連絡や情報の扱い方を見直す節目",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "ingress:mercury:sagittarius",
+      "anchors": [
+        {
+          "id": "start",
+          "concept": "fresh_start_learning",
+          "field": "guidance",
+          "quote": "学びや考え方の幅を広げる節目",
+          "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "voc",
+      "anchors": [
+        {
+          "id": "verify",
+          "concept": "verify_conditions",
+          "field": "guidance",
+          "quote": "思い込みや確認不足に気をつけたい",
+          "priority": "primary"
+        },
+        {
+          "id": "conditions",
+          "concept": "verify_conditions",
+          "field": "hint",
+          "quote": "大きな買い物や契約は条件をよく確認しましょう",
+          "priority": "condition"
+        },
+        {
+          "id": "daily",
+          "concept": "daily_tasks",
+          "field": "hint",
+          "quote": "普段通りの作業",
+          "priority": "support"
+        }
+      ]
+    },
+    {
+      "id": "voc_end",
+      "anchors": [
+        {
+          "id": "shift",
+          "concept": "shift_plans",
+          "field": "guidance",
+          "quote": "気持ちや予定を切り替えるきっかけ",
+          "priority": "primary"
+        }
+      ]
+    }
+  ],
+  "application_candidates": [
+    {
+      "interpretation_id": "sun_mercury:conjunction",
+      "action_id": "interview",
+      "category": "work",
+      "basis": [
+        "expression",
+        "organize"
+      ],
+      "application": "考えや経験を自分の言葉で伝える面接。結果は保証しない。",
+      "quiet_policy": "day_only"
+    },
+    {
+      "interpretation_id": "sun_mercury:conjunction",
+      "action_id": "interview_preparation",
+      "category": "work",
+      "basis": [
+        "organize",
+        "notes"
+      ],
+      "application": "面接で伝えたい経験や考えを文章・メモに整理する。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "sun_mercury:conjunction",
+      "action_id": "social_media_posting",
+      "category": "work",
+      "basis": [
+        "expression",
+        "organize"
+      ],
+      "application": "仕事や活動について伝えたい考えを言葉にする。",
+      "quiet_policy": "day_only"
+    },
+    {
+      "interpretation_id": "sun_mercury:conjunction",
+      "action_id": "social_media_posting",
+      "category": "overall",
+      "basis": [
+        "expression",
+        "organize"
+      ],
+      "application": "自分の考えを言葉にして発信する。",
+      "quiet_policy": "day_only"
+    },
+    {
+      "interpretation_id": "mercury_saturn:trine",
+      "action_id": "resume_writing",
+      "category": "work",
+      "basis": [
+        "finish",
+        "precision"
+      ],
+      "application": "経験や資格などを正確に書類にまとめる。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "mercury_saturn:trine",
+      "action_id": "interview_preparation",
+      "category": "work",
+      "basis": [
+        "focus",
+        "finish"
+      ],
+      "application": "面接で確認したい内容や用意する資料を丁寧に整理する。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "residence:mercury:sagittarius",
+      "action_id": "job_listing_search",
+      "category": "work",
+      "basis": [
+        "perspective",
+        "interest"
+      ],
+      "application": "新しい分野を含め、興味のある仕事の内容や条件を調べる。応募とは区別する。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "sun_jupiter:sextile",
+      "action_id": "job_listing_search",
+      "category": "work",
+      "basis": [
+        "possibilities",
+        "different_experience",
+        "interest"
+      ],
+      "application": "普段は検討しない職種や働き方も、自分の希望に照らして調べる。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "sun_jupiter:conjunction",
+      "action_id": "job_search",
+      "category": "work",
+      "basis": [
+        "interest",
+        "future"
+      ],
+      "application": "興味を持った分野やこれからの働き方を考え、就職活動の準備をする。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "sun_jupiter:conjunction",
+      "action_id": "job_change",
+      "category": "work",
+      "basis": [
+        "interest",
+        "future"
+      ],
+      "application": "今後どんな働き方をしたいか考え、転職活動の準備をする。",
+      "quiet_policy": "quiet_internal_possible"
+    },
+    {
+      "interpretation_id": "mercury_venus:sextile",
+      "action_id": "first_meeting",
+      "category": "love",
+      "basis": [
+        "connection",
+        "others"
+      ],
+      "application": "初めて会う人との会話を楽しみ、相手の興味や考えを聞く。相手の同意・都合と安全を優先する。",
+      "quiet_policy": "day_only"
+    },
+    {
+      "interpretation_id": "moon_jupiter:trine",
+      "action_id": "first_meeting",
+      "category": "love",
+      "basis": [
+        "room",
+        "perspective"
+      ],
+      "application": "心に余裕を持って初めて会う人の話を受け止める。相手の同意・都合と安全を優先する。",
+      "quiet_policy": "day_only"
+    },
+    {
+      "interpretation_id": "mercury_venus:sextile",
+      "action_id": "social_media_posting",
+      "category": "overall",
+      "basis": [
+        "connection",
+        "share"
+      ],
+      "application": "好きなものを紹介したり発信した内容について会話を楽しんだりする。反応の多さは保証しない。",
+      "quiet_policy": "day_only"
+    },
+    {
+      "interpretation_id": "mercury_venus:sextile",
+      "action_id": "social_media_posting",
+      "category": "work",
+      "basis": [
+        "connection",
+        "share"
+      ],
+      "application": "自分の活動や作品を紹介する文章や発信を考える。反応の多さを保証しない。",
+      "quiet_policy": "day_only"
+    }
+  ]
+}
