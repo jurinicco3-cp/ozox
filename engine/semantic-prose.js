@@ -199,7 +199,8 @@ function makeAction(id,sources,index,category){
 }
 const join=values=>uniq(values.filter(Boolean)).join("");
 // Compact only the standard explanation format and only when the actual
-// aspect and shared body are identical. Nonstandard texts are never rebuilt.
+// placement can be verified against the original. Different relations stay
+// explicit in a shared-body sentence. Nonstandard texts are never rebuilt.
 const originalSymbols={
   sun:"自分らしさを象徴する太陽",moon:"気持ちを象徴する月",mercury:"考えや会話を象徴する水星",
   venus:"愛情や喜びを象徴する金星",mars:"行動力を象徴する火星",jupiter:"成長や可能性を象徴する木星",
@@ -208,6 +209,8 @@ const originalSymbols={
 };
 const symbolText={...originalSymbols,moon:"自分の感情や内面を表す月",mercury:"思考や言葉を表す水星"};
 const aspectText={conjunction:"重なる",sextile:"調和する",trine:"調和する",square:"ぶつかり合う",opposition:"向かい合う"};
+const aspectConnect={conjunction:"重なり",sextile:"調和し",trine:"調和し",square:"ぶつかり合い",opposition:"向かい合い"};
+const tensionAspect=id=>["square","opposition"].includes(id);
 const standardAspect=p=>{
   const {kind,bodies,aspect}=p.placement;
   return kind==="aspect"&&bodies.length===2&&aspectText[aspect]&&
@@ -230,14 +233,27 @@ function compactExplanations(visible){
         const others=members.map(m=>m.profile.placement.bodies.find(b=>b!==shared));
         result=others.map(b=>symbolText[b]).join("と、")+"が、"+symbolText[shared]+"とそれぞれ"+aspectText[placement.aspect]+"配置です。";
       }else{
-        result=placement.bodies.map(b=>symbolText[b]).join("と、")+"が"+aspectText[placement.aspect]+"配置です。";
+        // If two verified standard aspects share a body but describe
+        // different relations, keep both relations and avoid restating the
+        // shared symbol. Never merge merely because the same word appears.
+        const other=visible.find(t=>t!==s&&!used.has(t.id)&&standardAspect(t.profile)&&
+          aspectText[t.profile.placement.aspect]!==aspectText[placement.aspect]&&
+          placement.bodies.filter(b=>t.profile.placement.bodies.includes(b)).length===1);
+        if(other){
+          members=[s,other];kind="shared_mixed_aspects";
+          shared=placement.bodies.find(b=>other.profile.placement.bodies.includes(b));
+          const first=placement.aspect,second=other.profile.placement.aspect;
+          const firstBody=placement.bodies.find(b=>b!==shared),secondBody=other.profile.placement.bodies.find(b=>b!==shared);
+          const bridge=tensionAspect(first)!==tensionAspect(second)?aspectText[first]+"一方、":aspectConnect[first]+"、";
+          result=symbolText[shared]+"が、"+symbolText[firstBody]+"と"+bridge+symbolText[secondBody]+"とは"+aspectText[second]+"配置です。";
+        }else result=placement.bodies.map(b=>symbolText[b]).join("と、")+"が"+aspectText[placement.aspect]+"配置です。";
       }
     }else{
       // State text may contain additional meanings (e.g. security). Keep those.
       result=result.replaceAll(originalSymbols.moon,symbolText.moon).replaceAll(originalSymbols.mercury,symbolText.mercury);
     }
     members.forEach(m=>used.add(m.id));
-    groups.push({kind,source_ids:members.map(m=>m.id),shared_body:shared,aspect:kind==="source"?null:placement.aspect,text:result});
+    groups.push({kind,source_ids:members.map(m=>m.id),shared_body:shared,aspect:kind==="source"||kind==="shared_mixed_aspects"?null:placement.aspect,...(kind==="shared_mixed_aspects"?{aspects:members.map(m=>({source_id:m.id,aspect:m.profile.placement.aspect}))}:{}),text:result});
   }
   return groups;
 }

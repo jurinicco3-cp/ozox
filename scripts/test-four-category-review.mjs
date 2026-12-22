@@ -189,6 +189,14 @@ function verify(f,plan,advice,category){
       const names=new Set(ps.flatMap(p=>p.symbols.filter(x=>x.kind==="body").map(x=>x.name)));
       for(const name of names)assert.equal(g.text.split(name).length,2,g.text+" shared symbol once");
       assert.match(g.text,/それぞれ/);
+    }else if(g.kind==="shared_mixed_aspects"){
+      assert.equal(ps.length,2);
+      assert.ok(ps.every(p=>p.placement.kind==="aspect"&&p.placement.bodies.includes(g.shared_body)));
+      assert.deepEqual(g.aspects,g.source_ids.map((source_id,i)=>({source_id,aspect:ps[i].placement.aspect})));
+      const names=new Set(ps.flatMap(p=>p.symbols.filter(x=>x.kind==="body").map(x=>x.name)));
+      for(const name of names)assert.equal(g.text.split(name).length,2,g.text+" shared symbols once");
+      const words={conjunction:/重な/,sextile:/調和/,trine:/調和/,square:/ぶつかり合/,opposition:/向かい合/};
+      for(const p of ps)assert.match(g.text,words[p.placement.aspect]);
     }else{
       assert.equal(ps.length,1);
       const normalized=ps[0].facets.explanation.text.replaceAll("気持ちを象徴する月","自分の感情や内面を表す月").replaceAll("考えや会話を象徴する水星","思考や言葉を表す水星");
@@ -273,6 +281,18 @@ assert.equal(new Set(moonSpeech.map(a=>a.guidance)).size,4);
 assert.match(moonSpeech[0].guidance,/感じていることを素直に言葉に/);
 assert.deepEqual(moonSpeech[2].actions.map(a=>a.id),["coordination","meeting","report","materials"]);
 assert.deepEqual(moonSpeech[3].actions.map(a=>a.id),["household_ledger","budget","consultation"]);
+for(const category of categories){
+  const combo=synthesized(["moon_mars:square","moon_saturn:sextile"],category,false);
+  const swapped=synthesized(["moon_saturn:sextile","moon_mars:square"],category,true);
+  assert.deepEqual(fixed(combo),fixed(swapped));
+  assert.equal(combo.hint,swapped.hint);
+  assert.equal(combo.ruleId,"semantic:reactivity-and-routine");
+  assert.match(combo.meaning,/火星とぶつかり合う一方、責任や努力を象徴する土星とは調和/);
+  assert.equal(combo.meaning.split("月").length,2);
+  assert.match(combo.guidance,/急いでしまうかもしれません/);
+  assert.match(combo.guidance,/落ち着きやす/);
+  assert.ok(combo.actions.length>=2);
+}
 const growth=synthesized(["sun_jupiter:trine","residence:mercury:sagittarius"],"overall",false);
 assert.match(growth.guidance,/身につけてきたことに手応え/);assert.match(growth.guidance,/新しい知識や経験/);
 assert.doesNotMatch(growth.guidance,/集中|見直し/);
@@ -354,6 +374,17 @@ for(const day of dates){
     assert.equal(periods[0].startTime,schedule.startTime);assert.equal(periods.at(-1).endTime,schedule.endTime);
     assert.deepEqual(periods.flatMap(p=>p.sourceFortunes),schedule.blocks.map(b=>b[fields[c]][sign]));
     if(day==="2026-12-22"&&sign===0){
+      const evening=periods.at(-1),rawEvening=evening.sourceFortunes;
+      assert.equal(evening.startTime.slice(0,19),c==="work"?"2026-12-22T07:30:27":"2026-12-22T08:30:00");
+      assert.equal(evening.endTime,schedule.endTime);
+      assert.equal(evening.periodAdvice.ruleId,"semantic:reactivity-and-routine");
+      assert.deepEqual(evening.periodAdvice.stars,["月と火星のスクエア","月と土星のセクスタイル"]);
+      for(const f of rawEvening){
+        const active=f.allInfluences.filter(x=>["moon_mars:square","moon_saturn:sextile"].includes(x.interpretationId));
+        assert.equal(active.length,2);assert.ok(active.every(x=>x.continuityStrength>=lunarThemeMinimum));
+        assert.ok(active.every(x=>Date.parse(x.evidence.interval.startTime)<=Date.parse(f.startTime)&&Date.parse(x.evidence.interval.endTime)>=Date.parse(f.endTime)));
+        assert.equal(f.periodAdvice.semanticTrace.required_conditions.find(x=>x.facet_or_anchor_id==="moon_mars:square#application")?.source_id,active.find(x=>x.interpretationId==="moon_mars:square").id);
+      }
       const withNote=periods.filter(p=>p.periodAdvice.milestones?.length);
       assert.equal(withNote.length,1,c+" reviewed solar ingress retained");
       const period=withNote[0],note=period.periodAdvice.milestones[0];

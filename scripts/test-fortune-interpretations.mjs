@@ -86,7 +86,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,48);
+assert.equal(relationIndex.rules.size,49);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -118,6 +118,20 @@ const adjustment=plan([cand("moon_mars:sextile"),cand("moon_saturn:square")]);
 assert.equal(adjustment.mode,"adjust");
 assert.ok(adjustment.required_conditions.some(x=>x.facet_or_anchor_id==="moon_saturn:square#application"));
 assert.ok(adjustment.sources.every(s=>s.facet_ids.includes(s.interpretationId+"#tendency")));
+// Moon–Mars tension and Moon–Saturn routine must coexist rather than
+// alternately suppress each other's meaning as their relative rank changes.
+const tense=cand("moon_mars:square"),steady=cand("moon_saturn:sextile");
+for(const category of ["overall","love","work","money"]){
+  for(const members of [[tense,steady],[steady,tense]])for(const quiet of [false,true]){
+    const p=plan(members,category,quiet);
+    assert.equal(p.rule_id,"reactivity-and-routine");
+    assert.equal(p.mode,"adjust");
+    assert.ok(p.required_conditions.some(x=>x.source_id===tense.id&&x.facet_or_anchor_id==="moon_mars:square#application"));
+  }
+  assert.equal(plan([tense],category).mode,"single");
+  assert.equal(plan([steady,{...tense,continuityStrength:0.39}],category).mode,"single");
+  assert.equal(plan([tense,{...steady,evidence:{...steady.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).mode,"single");
+}
 const separate=plan([cand("moon_mercury:square"),cand("uranus_neptune:sextile")]);
 assert.equal(separate.mode,"single");
 assert.equal(separate.omitted[0].reason,"reviewed_separate");
@@ -154,7 +168,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 48 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 49 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
