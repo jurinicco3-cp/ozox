@@ -24,7 +24,7 @@ const usedRules=new Set();
 let semanticChecks=0,growthChecks=0;
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 const fields={overall:"timetable",love:"loveTimetable",money:"moneyTimetable",work:"workTimetable"};
-const days=[...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-31","2027-01-01","2027-07-09","2027-12-15"];
+const days=[...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15"];
 const signature=p=>JSON.stringify([p.periodAdvice.stars,p.periodAdvice.meaning,p.periodAdvice.guidance,
   p.periodAdvice.hint_label,p.periodAdvice.hint,p.periodAdvice.actions.map(a=>[a.id,a.label])]);
 const duration=p=>(Date.parse(p.endTime)-Date.parse(p.startTime))/60000;
@@ -295,6 +295,19 @@ expandedActions(["moon_neptune:sextile"],"money",false,["budget","hobby","leisur
 expandedActions(["moon_neptune:sextile"],"money",true,["reflection","research","budget"]);
 expandedActions(["moon_saturn:conjunction"],"money",false,["household_ledger","cashflow_review","fixed_cost_review"]);
 expandedActions(["voc"],"love",true,["planning","self_expression","personal_time"]);
+// Keep the original tendency, but make the category application genuinely useful.
+for(const quiet of [false,true]){
+  const saturnMoney=expandedActions(["sun_saturn:square"],"money",quiet,["payment_review","household_ledger","budget"]);
+  assert.match(saturnMoney.guidance,/心に余裕がなくなる/);
+  assert.match(saturnMoney.hint,/必要な支払いは普段通り対応/);
+  assert.match(saturnMoney.hint,/一つずつ/);
+  expandedActions(["sun_saturn:square"],"work",quiet,["planning","administration","checking","break"]);
+  expandedActions(["sun_saturn:square"],"love",quiet,["planning","personal_time"]);
+}
+expandedActions(["sun_mars:trine"],"love",false,["line","approach","planning"]);
+expandedActions(["sun_mars:trine"],"love",true,["planning","self_expression"]);
+expandedActions(["sun_mercury:conjunction"],"love",false,["conversation","line","self_expression"]);
+expandedActions(["sun_mercury:conjunction"],"love",true,["self_expression"]);
 const changeOptions=expandedActions(["moon_uranus:conjunction","uranus_pluto:trine"],"overall",false,["tidying","redecorating"]);
 assert.equal(changeOptions.ruleId,"semantic:change-and-system");
 for(const category of categories){
@@ -348,7 +361,7 @@ invalid(d=>d.single_overrides["sun_mercury:conjunction"].basis.hint+="改変");
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["contract"]);
 invalid(d=>d.single_overrides["sun_mercury:conjunction"].applications.work.quiet.actions=["interview"]);
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["reading","social_media_posting"]);
-const dates=[...new Set([...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
+const dates=[...new Set([...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
 const reviewExamples={};
@@ -373,6 +386,7 @@ for(const day of dates){
       if(kind==="source_only")st.sourceOnly++;
       if(kind==="quiet_planning_fallback")st.quietFallback++;
       if(!ad.actions.length)st.empty++;
+      if(day==="2026-12-29")assert.ok(ad.actions.length,"reviewed sample date must have at least one supported action");
       st.actions+=ad.actions.length;if(ad.actions.length>1)st.multipleActions++;
       if(ad.semanticTrace.rendered_tendency[0].kind!=="source")st.categoryGuidance++;
       if(ad.semanticTrace.explanation_groups.some(g=>g.kind==="shared_aspect"))st.mergedExplanations++;
@@ -389,6 +403,23 @@ for(const day of dates){
     const periods=presentationFortunes(schedule,sign,c),st=semanticStats[c];
     assert.equal(periods[0].startTime,schedule.startTime);assert.equal(periods.at(-1).endTime,schedule.endTime);
     assert.deepEqual(periods.flatMap(p=>p.sourceFortunes),schedule.blocks.map(b=>b[fields[c]][sign]));
+    if(day==="2026-12-29"&&sign===3){
+      if(c==="love"){
+        const t=periods.find(p=>p.periodAdvice.stars.includes("太陽と水星のコンジャンクション"));
+        assert.ok(t);
+        assert.deepEqual(t.periodAdvice.actions.map(a=>a.id),["conversation","line","self_expression"]);
+      }
+      if(c==="money"||c==="work"){
+        const t=periods.find(p=>p.periodAdvice.stars.includes("太陽と土星のスクエア"));
+        assert.ok(t);
+        assert.deepEqual(t.periodAdvice.actions.map(a=>a.id),c==="money"?["payment_review","household_ledger","budget"]:["planning","administration","checking","break"]);
+      }
+      if(c==="work"){
+        const rest=periods.find(p=>p.periodAdvice.stars.includes("月と金星のセクスタイル"));
+        assert.ok(rest&&duration(rest)>10&&duration(rest)<15);
+        assert.deepEqual(rest.periodAdvice.actions.map(a=>a.id),["break"]);
+      }
+    }
     if(day==="2026-12-22"&&sign===0){
       const evening=periods.at(-1),rawEvening=evening.sourceFortunes;
       assert.equal(evening.startTime.slice(0,19),c==="work"?"2026-12-22T07:30:27":"2026-12-22T08:30:00");
