@@ -42,8 +42,14 @@ export function renderFortune(fortune,dayEnd){
   card.append(node("h3","fortune-time",formatRange(fortune,dayEnd)));
   const advice=fortune.periodAdvice;
   const section=node("div","fortune-group");
-  section.append(node("h3","star-title",advice.stars.join("・")),node("p","star-meaning",advice.meaning),
-    node("h4","fortune-label","運勢と過ごし方"),node("p","fortune-guidance",advice.guidance),
+  section.append(node("h3","star-title",advice.stars.join("・")),node("p","star-meaning",advice.meaning));
+  for(const milestone of advice.milestones??[]){
+    const note=node("div","milestone-note"),heading=node("h4","milestone-heading");
+    const time=node("time","milestone-time",clock(milestone.exactTime));time.dateTime=milestone.exactTime;
+    heading.append(time,node("span","milestone-title",milestone.title));
+    note.append(heading,node("p","milestone-meaning",milestone.meaning+milestone.guidance));section.append(note);
+  }
+  section.append(node("h4","fortune-label","運勢と過ごし方"),node("p","fortune-guidance",advice.guidance),
     node("h4","fortune-label",advice.hint_label),node("p","fortune-hint",advice.hint));
   if(advice.actions.length){
     section.append(node("h4","fortune-label","おすすめの行動"));
@@ -56,8 +62,12 @@ export function renderFortune(fortune,dayEnd){
 }
 export function renderPeriod(fortune,dayEnd){
   const details=node("details","period"),summary=node("summary");
-  summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),
-    node("span","summary-stars",fortune.periodAdvice.stars.join("・")));
+  const stars=node("span","summary-stars");stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
+  for(const milestone of fortune.periodAdvice.milestones??[]){
+    const label=node("span","summary-milestone"),time=node("time","milestone-time",clock(milestone.exactTime));time.dateTime=milestone.exactTime;
+    label.append(time,node("span","milestone-title",milestone.title));stars.append(label);
+  }
+  summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),stars);
   details.append(summary,renderFortune(fortune,dayEnd));
   return details;
 }

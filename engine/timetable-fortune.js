@@ -285,6 +285,34 @@ function supportsNeighbour(short,neighbour,edge){
     })&&advice.actions.every(a=>a.evidenceIds.every(id=>active.has(id)));
   });
 }
+// A reviewed point event may be displayed inside an otherwise uninterrupted
+// period. No other boundary or altered tendency is swallowed: both adjacent
+// cards, the base interpretation inside the middle card, and its actual
+// source IDs and action list must match. Raw astronomical blocks stay intact.
+function milestoneBridge(previous,middle,following){
+  if(!previous||!following||periodDuration(middle)>=minimumAdviceMinutes||
+    periodDuration(previous)<minimumAdviceMinutes||periodDuration(following)<minimumAdviceMinutes||
+    previous.endTime!==middle.startTime||middle.endTime!==following.startTime||
+    signature(previous)!==signature(following)||middle.sourceFortunes.length!==1)return null;
+  const raw=middle.sourceFortunes[0],note=raw.periodAdvice.milestoneCandidate;
+  if(!note)return null;
+  const base=note.base,a=previous.periodAdvice,b=following.periodAdvice;
+  if(a.influenceIds.length!==1||b.influenceIds.length!==1||a.influenceIds[0]!==base.source_id||b.influenceIds[0]!==base.source_id||
+     ![a,b].every(p=>p.meaning===base.meaning&&p.guidance===base.guidance&&p.hint===base.hint&&p.hint_label===base.hint_label&&
+       JSON.stringify(p.actions.map(x=>x.id))===JSON.stringify(base.actions)))return null;
+  if(raw.periodAdvice.influenceIds.length!==2||!raw.periodAdvice.influenceIds.includes(base.source_id)||
+     !raw.periodAdvice.influenceIds.includes(note.source_id)||raw.periodAdvice.semanticTrace.required_conditions.some(c=>c.source_id!==base.source_id))return null;
+  if(raw.allInfluences.some(c=>requiredBoundary(c)&&c.id!==note.source_id)||!raw.allInfluences.some(c=>c.id===base.source_id)||
+    !raw.allInfluences.some(c=>c.id===note.source_id&&requiredBoundary(c)&&c.evidence.event?.exactTime===note.exactTime)||
+    ms(note.exactTime)<ms(raw.startTime)||ms(note.exactTime)>=ms(raw.endTime))return null;
+  if(![a,b].every(p=>JSON.stringify(p.semanticTrace?.required_conditions)===JSON.stringify(raw.periodAdvice.semanticTrace.required_conditions)))return null;
+  const {base:_,...display}=note;
+  return {...display,startTime:middle.startTime,endTime:middle.endTime};
+}
+function carryMilestones(target,...notes){
+  const all=[...(target.periodAdvice.milestones??[]),...notes].sort((a,b)=>ms(a.exactTime)-ms(b.exactTime));
+  if(all.length)target.periodAdvice={...target.periodAdvice,milestones:all};
+}
 export function presentationFortunes(schedule,signIndex,category="overall"){
   const result=[];
   for(const block of schedule?.blocks??[]){
@@ -292,6 +320,15 @@ export function presentationFortunes(schedule,signIndex,category="overall"){
     if(previous&&previous.endTime===f.startTime&&!visibleBoundary(f,category)&&signature(previous)===signature(f)){
       previous.endTime=f.endTime;previous.sourceFortunes.push(f);
     }else result.push({...f,sourceFortunes:[f],editorialBridges:[]});
+  }
+  for(let i=1;i<result.length-1;i++){
+    const previous=result[i-1],middle=result[i],following=result[i+1],note=milestoneBridge(previous,middle,following);
+    if(!note)continue;
+    carryMilestones(previous,note,...(following.periodAdvice.milestones??[]));
+    previous.endTime=following.endTime;
+    previous.sourceFortunes.push(...middle.sourceFortunes,...following.sourceFortunes);
+    previous.editorialBridges.push(...middle.editorialBridges,...following.editorialBridges);
+    result.splice(i,2);i--;
   }
   for(let i=0;i<result.length;i++){
     const short=result[i];
@@ -315,7 +352,7 @@ export function presentationFortunes(schedule,signIndex,category="overall"){
     const previous=result[i-1],current=result[i];
     if(previous.endTime===current.startTime&&!visibleBoundary(current.sourceFortunes[0],category)&&signature(previous)===signature(current)){
       previous.endTime=current.endTime;previous.sourceFortunes.push(...current.sourceFortunes);
-      previous.editorialBridges.push(...current.editorialBridges);result.splice(i,1);i--;
+      previous.editorialBridges.push(...current.editorialBridges);carryMilestones(previous,...(current.periodAdvice.milestones??[]));result.splice(i,1);i--;
     }
   }
   return result;

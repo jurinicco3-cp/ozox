@@ -305,13 +305,15 @@ function invalid(change){
   assert.throws(()=>createInterpretationIndex(c),/意味文章設定/);
 }
 invalid(d=>delete d.integrations["growth-curiosity"]);
+invalid(d=>d.milestone_notes[0].basis.voc.hint+="未確認の変更");
+invalid(d=>d.milestone_notes[0].event_id="voc_end");
 invalid(d=>delete d.integrations["growth-curiosity"].applications.work.guidance);
 invalid(d=>d.single_overrides["sun_mercury:conjunction"].basis.hint+="改変");
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["contract"]);
 invalid(d=>d.single_overrides["sun_mercury:conjunction"].applications.work.quiet.actions=["interview"]);
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["reading","social_media_posting"]);
 const dates=[...new Set([...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
-let currentChecks=0,lifestyleChecks=0;
+let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
 const reviewExamples={};
 for(const day of dates){
@@ -351,6 +353,24 @@ for(const day of dates){
     const periods=presentationFortunes(schedule,sign,c),st=semanticStats[c];
     assert.equal(periods[0].startTime,schedule.startTime);assert.equal(periods.at(-1).endTime,schedule.endTime);
     assert.deepEqual(periods.flatMap(p=>p.sourceFortunes),schedule.blocks.map(b=>b[fields[c]][sign]));
+    if(day==="2026-12-22"&&sign===0){
+      const withNote=periods.filter(p=>p.periodAdvice.milestones?.length);
+      assert.equal(withNote.length,1,c+" reviewed solar ingress retained");
+      const period=withNote[0],note=period.periodAdvice.milestones[0];
+      assert.equal(period.startTime,"2026-12-21T17:26:16.160Z");
+      assert.equal(period.endTime,"2026-12-21T22:27:06.044Z");
+      assert.deepEqual(period.periodAdvice.stars,["月のボイドタイム"]);
+      assert.equal(note.exactTime,schedule.events.find(e=>e.type==="ingress"&&e.body==="sun").exactTime);
+      assert.equal(note.title,"太陽の山羊座入り");
+      assert.ok(period.sourceFortunes.some(f=>f.periodAdvice.stars.includes(note.title)));
+      assert.deepEqual(selectPresentedFortune(schedule,sign,Date.parse(note.exactTime),c).periodAdvice,period.periodAdvice);
+      // A meaningful new application or mismatched source must keep the
+      // original interval rather than silently being discarded.
+      const changed=structuredClone(schedule);
+      const target=changed.blocks.find(b=>b[fields[c]][sign].periodAdvice.milestoneCandidate)[fields[c]][sign].periodAdvice;
+      target.milestoneCandidate.base.hint+="別の過ごし方";
+      assert.ok(presentationFortunes(changed,sign,c).some(p=>p.periodAdvice.stars.includes(note.title)));
+    }
     for(const [i,p] of periods.entries()){
       st.shown++;
       if(i)assert.equal(periods[i-1].endTime,p.startTime);
@@ -361,15 +381,36 @@ for(const day of dates){
         assert.deepEqual(selectPresentedFortune(schedule,sign,t,c).periodAdvice,p.periodAdvice);currentChecks++;
       }
       for(const f of p.sourceFortunes){
-        assert.deepEqual(fixed(p.periodAdvice),fixed(f.periodAdvice),"no displayed semantic changes hidden");
-        assert.equal(p.periodAdvice.hint,f.periodAdvice.hint);
+        const note=p.periodAdvice.milestones?.find(m=>m.source_id===f.periodAdvice.milestoneCandidate?.source_id);
+        if(note){
+          const original=f.periodAdvice.milestoneCandidate;
+          assert.deepEqual(f.periodAdvice.influenceIds.slice().sort(),[note.source_id,...p.periodAdvice.influenceIds].sort());
+          assert.equal(note.meaning,original.meaning);assert.equal(note.guidance,original.guidance);
+          assert.equal(note.original_hint,original.original_hint);
+          assert.equal(note.exactTime,original.exactTime);
+          assert.ok(Date.parse(note.exactTime)>=Date.parse(f.startTime)&&Date.parse(note.exactTime)<Date.parse(f.endTime));
+          const candidate=f.allInfluences.find(x=>x.id===note.source_id);
+          assert.ok(requiredBoundary(candidate));assert.equal(note.exactTime,candidate.evidence.event.exactTime);
+          assert.equal(p.periodAdvice.hint,original.base.hint);
+          assert.equal(p.periodAdvice.guidance,original.base.guidance);
+          assert.deepEqual(p.periodAdvice.actions.map(x=>x.id),original.base.actions);
+          assert.deepEqual(p.periodAdvice.semanticTrace.required_conditions,f.periodAdvice.semanticTrace.required_conditions);
+          milestoneChecks++;
+        }else{
+          assert.deepEqual(fixed(p.periodAdvice),fixed(f.periodAdvice),"no displayed semantic changes hidden");
+          assert.equal(p.periodAdvice.hint,f.periodAdvice.hint);
+        }
+        for(const candidate of f.allInfluences.filter(requiredBoundary)){
+          assert.ok(p.periodAdvice.influenceIds.includes(candidate.id)||p.periodAdvice.milestones?.some(n=>n.source_id===candidate.id),"important boundary remains visible");
+        }
       }
     }
   }
 }
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");
 console.log("PASS: semantic single variants",singles,"reviewed combination variants",combinations,"synthetic single variants with no supported action",syntheticEmpty);
-console.log("PASS:",dates.length,"days; same-sky checks",lifestyleChecks,"current/timetable checks",currentChecks);
+assert.ok(milestoneChecks>=4);
+console.log("PASS:",dates.length,"days; same-sky checks",lifestyleChecks,"current/timetable checks",currentChecks,"milestones",milestoneChecks);
 console.log("Semantic display stats:",JSON.stringify(semanticStats));
 if(process.argv.includes("--sample"))console.log(JSON.stringify(reviewExamples,null,2));
 

@@ -111,7 +111,25 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     }
     overrides.set(id,v.applications);
   }
-  return {integrations,recipes,overrides,quietIds,blocked};
+  // A milestone may be presented as a note only after its original
+  // meaning and its redundant practical advice have been reviewed together.
+  const milestones=[],milestoneIds=new Set();
+  if(!Array.isArray(config.milestone_notes))fail("節目補足の形式");
+  for(const r of config.milestone_notes){
+    const base=profiles.get(r.base_id),event=profiles.get(r.event_id);
+    if(!text(r.id)||milestoneIds.has(r.id)||!base||!event||base===event||
+      !["ingress","station"].includes(event.placement.kind)||event.placement.body==="moon"||
+      event.attention.required||event.anchors.some(a=>a.priority==="condition")||!r.applications)fail("節目補足 "+r.id);
+    for(const profile of [base,event]){
+      const basis=r.basis?.[profile.id];
+      if(basis?.meaning!==profile.facets.explanation.text||basis.guidance!==profile.facets.tendency.text||
+        basis.hint!==profile.facets.application.text)fail("節目補足の元文変更 "+r.id);
+    }
+    for(const [category,a] of Object.entries(r.applications))if(!categories.includes(category)||
+      !text(a.base_hint)||!text(a.event_hint)||forbidden.test(a.base_hint+a.event_hint))fail("節目補足の応用 "+r.id+":"+category);
+    milestoneIds.add(r.id);milestones.push(r);
+  }
+  return {integrations,recipes,overrides,milestones,quietIds,blocked};
 }
 function sourceActions(profile,hint,category,quiet,index){
   return profile.action_candidates.filter(a=>index.actions.get(a.id)?.categories.includes(category)&&!index.semanticProse.blocked.has(a.id)&&
@@ -262,7 +280,28 @@ export function renderSemanticAdvice(fortune,plan,index){
     hint:[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
       ...contexts.map(({s,a})=>({source_id:s.id,facet_ids:a.facet_ids,application:a.trace}))],
     required_conditions:plan.required_conditions,omitted:plan.omitted};
+  let milestoneCandidate=null;
+  if(!integrated&&visible.length===2){
+    const individual=new Map([[primary.id,{guidance:primaryGuidance.text,app}],...contexts.map(({s,a})=>[s.id,{
+      guidance:contextGuidance.find(x=>x.s.id===s.id).g.text,app:a}])]);
+    for(const rule of index.semanticProse.milestones){
+      const reviewed=rule.applications[plan.category],base=visible.find(s=>s.interpretationId===rule.base_id),event=visible.find(s=>s.interpretationId===rule.event_id);
+      if(!reviewed||!base||!event||event.attention||event.condition_ids.length)continue;
+      const actual=event.candidate.evidence.event,basePart=individual.get(base.id),eventPart=individual.get(event.id);
+      if(!actual?.exactTime||basePart?.app.hint!==reviewed.base_hint||eventPart?.app.hint!==reviewed.event_hint)continue;
+      const baseMeaning=explanationGroups.find(g=>g.source_ids.length===1&&g.source_ids[0]===base.id)?.text;
+      const eventMeaning=explanationGroups.find(g=>g.source_ids.length===1&&g.source_ids[0]===event.id)?.text;
+      if(!baseMeaning||!eventMeaning)continue;
+      milestoneCandidate={rule_id:rule.id,source_id:event.id,interpretation_id:event.interpretationId,
+        exactTime:actual.exactTime,title:event.candidate.title,meaning:eventMeaning,guidance:eventPart.guidance,
+        original_hint:eventPart.app.hint,facet_ids:event.facet_ids,
+        base:{source_id:base.id,meaning:baseMeaning,guidance:basePart.guidance,hint:basePart.app.hint,
+          hint_label:base.attention||base.condition_ids.length?caution:positive,actions:basePart.app.actions}};
+      break;
+    }
+  }
   return {anchorId:plan.primary_id,ruleId:integrated?"semantic:"+plan.rule_id:"semantic:single",
     influenceIds:visible.map(s=>s.id),stars:visible.map(s=>s.candidate.title),meaning,guidance,hint,
-    hint_label:profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,actions,semanticTrace:trace};
+    hint_label:profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,actions,semanticTrace:trace,
+    ...(milestoneCandidate?{milestoneCandidate}:{})};
 }
