@@ -63,10 +63,6 @@ export function renderFortune(fortune,dayEnd){
 export function renderPeriod(fortune,dayEnd){
   const details=node("details","period"),summary=node("summary");
   const stars=node("span","summary-stars");stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
-  for(const milestone of fortune.periodAdvice.milestones??[]){
-    const label=node("span","summary-milestone"),time=node("time","milestone-time",clock(milestone.exactTime));time.dateTime=milestone.exactTime;
-    label.append(time,node("span","milestone-title",milestone.title));stars.append(label);
-  }
   summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),stars);
   details.append(summary,renderFortune(fortune,dayEnd));
   return details;

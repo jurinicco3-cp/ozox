@@ -224,14 +224,15 @@ currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
 assert.equal(els.currentSection.hidden,false);
-// The exact point event remains visible in the closed summary and the
-// opened card, and the current fortune uses that same combined card.
+// The summary only lists the main stars and time range. The exact point
+// event remains in the opened card, also used for the current fortune.
 currentTime=+new realDate("2026-12-22T05:49:00+09:00");await tick();await waitFor("2026-12-22");
 els.overallCategory.click();
-const notePeriod=periods().find(p=>p.children[0].textContent.includes("太陽の山羊座入り"));
+const notePeriod=periods().find(p=>p.children[0].textContent.includes("02:26〜07:27"));
 assert.ok(notePeriod);
-assert.match(notePeriod.children[0].textContent,/02:26〜07:27.*05:50.*太陽の山羊座入り/);
-const noteTime=notePeriod.children[0].querySelectorAll("time")[0];
+assert.equal(notePeriod.children[0].textContent,"02:26〜07:27月のボイドタイム");
+assert.equal(notePeriod.children[0].querySelectorAll("time").length,0);
+const noteTime=notePeriod.children[1].querySelectorAll("time")[0];
 assert.equal(noteTime.dateTime,"2026-12-21T20:50:14.182552Z");
 assert.match(notePeriod.children[1].textContent,/05:50.*太陽の山羊座入り.*目標と日々の取り組みを結びつける節目です/);
 assert.equal(els.currentTimeFortune.children[0].textContent,notePeriod.children[1].textContent);
