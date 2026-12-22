@@ -281,6 +281,22 @@ assert.equal(new Set(moonSpeech.map(a=>a.guidance)).size,4);
 assert.match(moonSpeech[0].guidance,/感じていることを素直に言葉に/);
 assert.deepEqual(moonSpeech[2].actions.map(a=>a.id),["coordination","meeting","report","materials"]);
 assert.deepEqual(moonSpeech[3].actions.map(a=>a.id),["household_ledger","budget","consultation"]);
+// Reviewed choices must fit the original placement, application and lifestyle.
+const expandedActions = (ids,category,quiet,expected) => {
+  const advice=synthesized(ids,category,quiet);
+  assert.deepEqual(advice.actions.map(a=>a.id),expected,ids.join("+")+" "+category+" "+quiet);
+  return advice;
+};
+expandedActions(["moon_uranus:sextile"],"overall",false,["reading","hobby","walk"]);
+expandedActions(["moon_uranus:sextile"],"overall",true,["reading","hobby"]);
+expandedActions(["moon_neptune:sextile"],"love",false,["conversation","line","affection"]);
+expandedActions(["moon_neptune:sextile"],"love",true,["reflection","self_expression"]);
+expandedActions(["moon_neptune:sextile"],"money",false,["budget","hobby","leisure"]);
+expandedActions(["moon_neptune:sextile"],"money",true,["reflection","research","budget"]);
+expandedActions(["moon_saturn:conjunction"],"money",false,["household_ledger","cashflow_review","fixed_cost_review"]);
+expandedActions(["voc"],"love",true,["planning","self_expression","personal_time"]);
+const changeOptions=expandedActions(["moon_uranus:conjunction","uranus_pluto:trine"],"overall",false,["tidying","redecorating"]);
+assert.equal(changeOptions.ruleId,"semantic:change-and-system");
 for(const category of categories){
   const combo=synthesized(["moon_mars:square","moon_saturn:sextile"],category,false);
   const swapped=synthesized(["moon_saturn:sextile","moon_mars:square"],category,true);
