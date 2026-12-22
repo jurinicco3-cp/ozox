@@ -1,0 +1,46 @@
+import fs from 'node:fs/promises';import assert from 'node:assert/strict';
+// Run from the repository root. The default period is the release-review range.
+await import('../engine/ephemeris-store.js');const {loadConfigs}=await import('../engine/config-loader.js');const {buildJsonSchedule}=await import('../engine/json-schedule-engine.js');const {presentationFortunes,selectPresentedFortune,minimumAdviceMinutes}=await import('../engine/timetable-fortune.js');const {semanticHintSupportsAction,semanticQuietAllowed}=await import('../engine/semantic-prose.js');const {quietActionIds,blockedActionIds}=await import('../engine/interpretation-data.js');const {requiredBoundary}=await import('../engine/period-advice.js');
+process.env.TZ='Asia/Tokyo';globalThis.location={href:'https://test.invalid/oz/index.html'};globalThis.fetch=async p=>new Response(await fs.readFile(p));const c=await loadConfigs('./config/');const store=EphemerisStore.create('./data/ephemeris/',async u=>new Response(await fs.readFile('.'+u.pathname.replace(/^\/oz/,''))));
+const start=process.argv[2]??'2026-12-22',end=process.argv[3]??'2027-02-28',file=process.argv[4];const stats={},issues={};let days=0;
+assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&start<=end&&start>='2026-01-02'&&end<='2027-12-31','日付範囲');
+const fields={overall:'timetable',love:'loveTimetable',work:'workTimetable',money:'moneyTimetable'};
+function record(kind,cat,date,sign,f,detail=''){const d=f.periodAdvice;const key=[kind,cat,d.ruleId,d.stars.join('・'),f.quiet??'mixed',detail].join(' / ');const row=issues[key]??={kind,cat,count:0,date,sign,start:f.startTime,end:f.endTime,stars:d.stars,guidance:d.guidance,hint:d.hint,actions:d.actions.map(x=>x.label)};row.count++;}
+for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00');x+=86400000){
+ const date=new Date(x+9*3600000).toISOString().slice(0,10),s=await buildJsonSchedule(store,new Date(x),new Date(x+86400000),c);days++;
+ for(const [cat,field] of Object.entries(fields)){
+  const st=stats[cat]??={raw:0,shown:0,empty:0,one:0,multiple:0,short:0,shortImportant:0,long:0,milestones:0,checks:0};
+  for(const b of s.blocks)for(const [sign,f] of b[field].entries()){
+   const d=f.periodAdvice;st.raw++;
+   assert.ok(d.guidance&&d.meaning&&d.hint&&d.guidance!==d.hint,date+' '+cat);assert.ok(d.actions.length<=4);
+   for(const a of d.actions){
+    assert.ok(a.categories.includes(cat)&&!blockedActionIds.has(a.id)&&semanticHintSupportsAction(d.hint,a.id),date+' '+cat+' '+a.id);
+    if(f.quiet)assert.ok(semanticQuietAllowed(a.id,cat,quietActionIds),date+' quiet '+cat+' '+a.id);
+   }
+   if(d.actions.length===0){st.empty++;record('empty_raw',cat,date,sign,f);}
+   else if(d.actions.length===1)st.one++;else st.multiple++;
+  }
+  for(let sign=0;sign<12;sign++){
+   const pp=presentationFortunes(s,sign,cat);assert.equal(pp[0].startTime,s.startTime);assert.equal(pp.at(-1).endTime,s.endTime);
+   assert.deepEqual(pp.flatMap(p=>p.sourceFortunes),s.blocks.map(b=>b[field][sign]));
+   for(let i=0;i<pp.length;i++){
+    const f=pp[i],d=f.periodAdvice,len=(Date.parse(f.endTime)-Date.parse(f.startTime))/60000;st.shown++;
+    assert.ok(len>0);
+    if(i)assert.equal(pp[i-1].endTime,f.startTime);
+    if(len<minimumAdviceMinutes){st.short++;if(f.sourceFortunes.some(z=>z.allInfluences.some(requiredBoundary)))st.shortImportant++;else record('short_nonmilestone',cat,date,sign,f);}
+    if(len>=720)st.long++;
+    if(d.milestones?.length)st.milestones+=d.milestones.length;
+    for(const raw of f.sourceFortunes)for(const event of raw.allInfluences.filter(requiredBoundary)){
+     assert.ok(d.influenceIds.includes(event.id)||d.milestones?.some(n=>n.source_id===event.id),date+' '+cat+' important boundary');
+    }
+    for(const t of [Date.parse(f.startTime),Date.parse(f.endTime)-1]){assert.deepEqual(selectPresentedFortune(s,sign,t,cat).periodAdvice,d,date+' '+cat+' '+sign);st.checks++;}
+   }
+  }
+ }
+ if(days===1||days%20===0){console.log(date,days,JSON.stringify(Object.fromEntries(Object.entries(stats).map(([k,v])=>[k,{raw:v.raw,empty:v.empty,shown:v.shown}]))));if(file)await fs.writeFile(file,JSON.stringify({days,stats,issues},null,2));}
+}
+if(file)await fs.writeFile(file,JSON.stringify({days,stats,issues},null,2));const empty=Object.entries(issues).filter(([k])=>k.startsWith('empty_raw')).sort((a,b)=>b[1].count-a[1].count);
+console.log('Coverage:',days,JSON.stringify(stats));
+console.log('Action gaps:',empty.map(([k,v])=>[k,v.count,v.date,v.hint]));
+if(start==='2026-12-22'&&end==='2027-02-28')assert.equal(empty.length,0,'Reviewed release range must have supported actions');
+console.log('PASS: coverage, supported action cues, day/night restrictions, intervals and current/timetable identity');

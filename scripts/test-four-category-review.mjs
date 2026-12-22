@@ -308,6 +308,20 @@ expandedActions(["sun_mars:trine"],"love",false,["line","approach","planning"]);
 expandedActions(["sun_mars:trine"],"love",true,["planning","self_expression"]);
 expandedActions(["sun_mercury:conjunction"],"love",false,["conversation","line","self_expression"]);
 expandedActions(["sun_mercury:conjunction"],"love",true,["self_expression"]);
+// Final review: a source-backed concrete application where the original
+// wording did not expose a category-appropriate action.
+for(const quiet of [false,true]){
+  expandedActions(["venus_saturn:square"],"overall",quiet,["hobby","planning"]);
+  expandedActions(["sun_uranus:square"],"overall",quiet,["planning","ideation"]);
+  expandedActions(["ingress:venus:sagittarius"],"work",quiet,["research","study"]);
+  expandedActions(["station:mercury:retrograde"],"overall",quiet,["reflection","checking"]);
+  const moonVenus=expandedActions(["moon_venus:square"],"love",quiet,quiet?["personal_time","planning"]:["discussion","personal_time","planning"]);
+  assert.match(moonVenus.guidance,/相手に合わせたい気持ち/);
+}
+expandedActions(["venus_pluto:sextile"],"overall",false,["tidying","decluttering"]);
+expandedActions(["venus_pluto:sextile"],"overall",true,["tidying"]);
+expandedActions(["venus_pluto:sextile"],"love",false,["reflection","discussion","planning"]);
+expandedActions(["venus_pluto:sextile"],"love",true,["reflection","planning"]);
 const changeOptions=expandedActions(["moon_uranus:conjunction","uranus_pluto:trine"],"overall",false,["tidying","redecorating"]);
 assert.equal(changeOptions.ruleId,"semantic:change-and-system");
 for(const category of categories){
