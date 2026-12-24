@@ -26,6 +26,11 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
     });
     const ids=members.map(p=>p.id);
     if(!uniqueList(ids))fail("解釈重複 "+r.id);
+    // VOC can be paired only with an explicitly reviewed, non-lunar aspect.
+    // Neither a background planet nor an exact milestone is inferred here.
+    if(ids.includes("voc")&&(r.mode!=="adjust"||members.length!==2||
+      members.filter(p=>p.id!=="voc").some(p=>p.placement.kind!=="aspect"||
+        p.placement.bodies.includes("moon")||p.attention.required||p.anchors.some(a=>a.priority==="condition"))))fail("VOCの組み合わせ "+r.id);
     const caution=members.some(p=>p.attention.required||p.anchors.some(a=>a.priority==="condition"));
     if((caution&&!["adjust","separate"].includes(r.mode))||(!caution&&r.mode==="adjust"))fail("注意条件 "+r.id);
     if(r.mode!=="common"&&r.shared_concepts.length)fail("共通概念は共通ルールのみ "+r.id);

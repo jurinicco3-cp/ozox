@@ -12,6 +12,12 @@ for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00
   const st=stats[cat]??={raw:0,shown:0,empty:0,one:0,multiple:0,short:0,shortImportant:0,long:0,milestones:0,checks:0};
   for(const b of s.blocks)for(const [sign,f] of b[field].entries()){
    const d=f.periodAdvice;st.raw++;
+   if(d.caution_hint){
+    assert.equal(d.hint_label,"星の力を活かすヒント");
+    assert.ok(d.caution_hint!==d.hint&&d.semanticTrace.caution.text===d.caution_hint);
+    assert.deepEqual(d.semanticTrace.caution.condition_ids,d.semanticTrace.required_conditions);
+    assert.ok(d.semanticTrace.required_conditions.length>0);
+   }
    assert.ok(d.guidance&&d.meaning&&d.hint&&d.guidance!==d.hint,date+' '+cat);assert.ok(d.actions.length<=4);
    for(const a of d.actions){
     assert.ok(a.categories.includes(cat)&&!blockedActionIds.has(a.id)&&semanticHintSupportsAction(d.hint,a.id),date+' '+cat+' '+a.id);

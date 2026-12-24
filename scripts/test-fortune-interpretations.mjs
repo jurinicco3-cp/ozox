@@ -86,7 +86,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,49);
+assert.equal(relationIndex.rules.size,53);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -140,6 +140,11 @@ assert.equal(context.mode,"common");
 assert.equal(context.sources.find(s=>s.id===voc.id).role,"context");
 assert.ok(context.required_conditions.some(x=>x.source_id===voc.id));
 assert.equal(plan([voc,sj,msag]).mode,"single");
+const express=cand("sun_mercury:conjunction");
+assert.equal(plan([voc,express],"work").rule_id,"voc-express-thoughts");
+assert.equal(plan([voc,{...express,categoryRelevance:{work:0}}],"work").rule_id,null);
+assert.equal(plan([voc,express,cand("ingress:sun:capricorn")],"work").rule_id,null);
+assert.equal(plan([express,voc],"work").rule_id,null);
 const ingress=cand("ingress:moon:aries");
 const vocEnd=cand("voc_end",{linkedTo:ingress.id});
 const transition=plan([ingress,vocEnd,cand("residence:moon:aries",{linkedTo:ingress.id})]);
@@ -168,7 +173,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 49 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 53 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
@@ -435,6 +440,12 @@ assert.equal(card.children.length,2,"one advice section per time block");
 const section=card.children[1];
 assert.deepEqual(section.children.filter(n=>n.className==="fortune-label").map(n=>n.textContent),
  ["運勢と過ごし方",first.periodAdvice.hint_label,"おすすめの行動"]);
+const splitCard=renderFortune({...first,periodAdvice:{...first.periodAdvice,hint_label:"星の力を活かすヒント",hint:"考えをまとめてみましょう。",caution_hint:"条件を確認しましょう。"}},schedule.endTime);
+const splitSection=splitCard.children[1];
+assert.deepEqual(splitSection.children.filter(n=>n.className==="fortune-label").map(n=>n.textContent),
+ ["運勢と過ごし方","星の力を活かすヒント","星と上手に付き合うヒント","おすすめの行動"]);
+assert.deepEqual(splitSection.children.filter(n=>n.className==="fortune-hint").map(n=>n.textContent),
+ ["考えをまとめてみましょう。","条件を確認しましょう。"]);
 assert.equal(section.children.filter(n=>n.className==="fortune-guidance").length,1);
 assert.equal(section.children.filter(n=>n.className==="action-list").length,1);
 assert.equal(section.children.find(n=>n.className==="star-title").textContent,first.periodAdvice.stars.join("・"));

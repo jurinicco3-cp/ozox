@@ -67,12 +67,18 @@ const norm=s=>s.replace(/するのもおすすめです。/g,"してみましょ
 export function compileSemanticProse(config,profiles,integration,actions,blocked,quietIds){
   if(![1,2].includes(config?.schema_version)||!config.integrations||!Array.isArray(config.single_recipes)||!config.single_overrides)fail("形式");
   const categories=["overall","love","work","money"];
-  const checkApplication=(a,category,label,allowReviewedVariants=false)=>{
+  const checkApplication=(a,category,label,allowReviewedVariants=false,cautionPolicy="none")=>{
     for(const key of ["guidance","focus"])if(a?.[key]!==undefined&&(!text(a[key])||forbidden.test(a[key])))fail(label+" "+key);
     // A reviewed lifestyle-specific bundle contains a purpose and guidance
     // alongside the hint and actions in BOTH variants. Unreviewed records
     // retain the original common guidance until individually reviewed.
     const variants=[a?.day,a?.quiet];
+    // Two headings are permitted only for a reviewed adjustment. The
+    // condition is deliberately the same in daytime and quiet time.
+    if(variants.some(v=>v?.caution!==undefined)||cautionPolicy==="required"){
+      if(cautionPolicy==="none"||variants.some(v=>!text(v?.caution)||forbidden.test(v.caution)||v.caution===v.hint)||
+        a.day.caution!==a.quiet.caution)fail(label+" 独立した注意");
+    }
     const reviewed=variants.some(p=>p?.purpose!==undefined||p?.guidance!==undefined);
     if(reviewed&&(!allowReviewedVariants||config.schema_version!==2||variants.some(p=>
       !text(p?.purpose)||!text(p?.guidance)||forbidden.test(p.purpose+p.guidance)||p.guidance===p.hint)))fail(label+" 昼夜別の過ごし方・目的");
@@ -90,7 +96,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(!text(p?.guidance)||forbidden.test(p.guidance)||!p.applications||
       Object.keys(p.applications).sort().join()!==rule.categories.slice().sort().join())fail("統合文章 "+rule.id);
     for(const category of rule.categories){
-      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust");
+      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust",rule.member_ids.includes("voc")?"required":rule.mode==="adjust"?"optional":"none");
       if(category!=="overall"&&!text(p.applications[category].guidance))fail(rule.id+" カテゴリー別傾向 "+category);
     }
     integrations.set(rule.id,p);
@@ -297,7 +303,10 @@ export function renderSemanticAdvice(fortune,plan,index){
     singleGuidance(primary.profile,plan.category,index,app,variant);
   const contextGuidance=contexts.map(({s,a})=>({s,g:singleGuidance(s.profile,plan.category,index,a,variant)}));
   const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
-  const hint=join([app.hint,...contexts.map(({a})=>"また、"+a.hint)]);
+  const separated=!!app.caution;
+  const contextIsCaution=({s})=>s.attention||s.condition_ids.length>0;
+  const hint=join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)).map(({a})=>"また、"+a.hint)]);
+  const cautionHint=separated?join([app.caution,...contexts.filter(contextIsCaution).map(({a})=>"また、"+a.hint)]):null;
   const actions=app.actions.map(id=>makeAction(id,active,index,plan.category));
   // The UI may intentionally have zero tags when no supported action fits.
   const trace={mode:plan.mode,rule_id:plan.rule_id,
@@ -307,7 +316,9 @@ export function renderSemanticAdvice(fortune,plan,index){
     tendency:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.tendency.id],anchor_ids:s.profile.anchors.filter(a=>a.priority==="primary").map(a=>a.id)})),
     hint:[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
       ...contexts.map(({s,a})=>({source_id:s.id,facet_ids:a.facet_ids,application:a.trace}))],
-    required_conditions:plan.required_conditions,omitted:plan.omitted};
+    required_conditions:plan.required_conditions,omitted:plan.omitted,
+    ...(separated?{caution:{source_ids:uniq(plan.required_conditions.map(c=>c.source_id)),
+      condition_ids:plan.required_conditions,rule_id:plan.rule_id,text:cautionHint}}:{})};
   let milestoneCandidate=null;
   if(!integrated&&visible.length===2){
     const individual=new Map([[primary.id,{guidance:primaryGuidance.text,app}],...contexts.map(({s,a})=>[s.id,{
@@ -330,6 +341,7 @@ export function renderSemanticAdvice(fortune,plan,index){
   }
   return {anchorId:plan.primary_id,ruleId:integrated?"semantic:"+plan.rule_id:"semantic:single",
     influenceIds:visible.map(s=>s.id),stars:visible.map(s=>s.candidate.title),meaning,guidance,hint,
-    hint_label:profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,actions,semanticTrace:trace,
+    hint_label:!separated&&profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,
+    ...(separated?{caution_hint:cautionHint}:{}),actions,semanticTrace:trace,
     ...(milestoneCandidate?{milestoneCandidate}:{})};
 }

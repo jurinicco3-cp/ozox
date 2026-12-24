@@ -1675,6 +1675,151 @@
           "anchors": []
         }
       ]
+    },
+    {
+      "id": "voc-express-thoughts",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "考えを言葉にして意見をまとめる力を、思い込みや確認不足に気をつけながら活かす。書く・話すことを止めず、伝える内容と受け取り方を確認する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voc-friendly-exchange",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "relationships",
+      "reason": "会話から生まれる楽しみやつながり、互いの興味を知ることを活かす。連絡を禁止せず、相手の言葉・約束を確認する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_venus:sextile",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、愛情や喜びを象徴する金星が調和する配置です。",
+            "guidance": "言葉を交わすことが、新しい楽しみや人とのつながりにつながりそうです。",
+            "hint": "相手が興味を持っていることを知ったり、自分の好きなものを紹介したりする機会にしてみましょう。"
+          },
+          "anchors": [
+            "connection"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "voc-steady-action",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "意志と行動がかみ合い目の前の作業に力を注げる意味を保つ。確認を踏まえ、着実に作業を進める。行動の禁止にしない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "sun_mars:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "自分の意志と行動がかみ合い、目の前のことに力を注ぎやすくなりそうです。",
+            "hint": "進めたい作業にまとまった時間を使ってみましょう。無理のない範囲で少し難しいことに取り組むのもよさそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "voc-care-and-trust",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "responsibility",
+      "reason": "大切なものや信頼を育てる積み重ねを活かし、事実や条件の確認を添える。生活の手入れ・関係・仕事・家計をそれぞれ扱う。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_saturn:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "じっくり時間をかけて、大切なものや信頼関係を育てやすくなりそうです。",
+            "hint": "手入れや家計の整理、相手への思いやりなど、日頃の積み重ねを大切にしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
     }
   ]
 }

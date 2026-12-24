@@ -24,24 +24,34 @@ export function buildSemanticPlan(fortune,category,index){
   const applicable=rules.filter(r=>r.categories.includes(category));
   const selectedIds=new Set(fortune.periodAdvice.influenceIds);
   const eligible=[];
-  if(!primary.linkedTo&&!requiredContext(primary)&&strong(primary)){
+  const vocPrimary=primary.type==="voc";
+  // During a distinct milestone, retain its separately reviewed presentation.
+  const vocPairAllowed=vocPrimary&&!all.some(c=>c.id!==primary.id&&requiredContext(c));
+  if(!primary.linkedTo&&(!requiredContext(primary)||vocPairAllowed)&&strong(primary)){
     for(const r of applicable){
       if(r.mode==="separate")continue;
       const members=r.member_ids.map(id=>active.get(id));
-      if(members.some(c=>!c||!strong(c)||requiredContext(c)))continue;
+      if(members.some(c=>!c||!strong(c)||(requiredContext(c)&&!(vocPairAllowed&&c.id===primary.id))))continue;
+      if(vocPrimary&&(!r.member_ids.includes("voc")||members.some(c=>c!==primary&&
+        (c.type!=="aspect"||c.evidence.bodies.includes("moon")))))continue;
       if(members.some((c,i)=>members.slice(i+1).some(d=>!compatibleTime(c,d))))continue;
       // A reviewed decision to keep two meanings separate cannot be bypassed
       // via a third member. All integrations must be explicitly reviewed.
       if(members.some(c=>(index.semanticIntegration.byProfile.get(c.interpretationId)??[]).some(s=>
         s.mode==="separate"&&s.categories.includes(category)&&s.member_ids.every(id=>r.member_ids.includes(id)))))continue;
-      eligible.push({rule:r,members,legacyOverlap:members.filter(c=>selectedIds.has(c.id)).length});
+      // For VOC alone, select one relevant, reviewed companion; use the
+      // existing sign/category relevance and continuous strength, not a luck score.
+      const companion=members.find(c=>c!==primary);
+      const relevance=vocPrimary?(companion.categoryRelevance?.[category]??1)*companion.continuityStrength:0;
+      if(vocPrimary&&relevance<=0)continue;
+      eligible.push({rule:r,members,relevance,legacyOverlap:members.filter(c=>selectedIds.has(c.id)).length});
     }
   }
   // Prioritize an explicit adjustment of conflicting tendencies, then an
   // explicitly reviewed fuller combination, then the existing selection.
   // Never transitively merge separate pair rules.
   eligible.sort((a,b)=>(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
-    b.members.length-a.members.length||b.legacyOverlap-a.legacyOverlap||byId(a.rule,b.rule));
+    b.members.length-a.members.length||b.relevance-a.relevance||b.legacyOverlap-a.legacyOverlap||byId(a.rule,b.rule));
   const chosen=eligible[0];
   const sources=[source(primary,index,"primary"),...(chosen?.members??[]).filter(c=>c.id!==primary.id).map(c=>source(c,index,"integrated"))];
   const included=new Set(sources.map(s=>s.id));

@@ -258,7 +258,7 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
 // selected important event. Raw fortunes and timestamps remain available.
 export const minimumAdviceMinutes=10;
 const signature=f=>JSON.stringify([f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,
-  f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.actions.map(a=>[a.id,a.label])]);
+  f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.caution_hint??null,f.periodAdvice.actions.map(a=>[a.id,a.label])]);
 const periodDuration=f=>(ms(f.endTime)-ms(f.startTime))/60000;
 const visibleBoundary=(f,category)=>f.allInfluences.some(c=>requiredBoundary(c)&&(category==="overall"||f.periodAdvice.influenceIds.includes(c.id)));
 function supportsNeighbour(short,neighbour,edge){
@@ -298,7 +298,7 @@ function milestoneBridge(previous,middle,following){
   if(!note)return null;
   const base=note.base,a=previous.periodAdvice,b=following.periodAdvice;
   if(a.influenceIds.length!==1||b.influenceIds.length!==1||a.influenceIds[0]!==base.source_id||b.influenceIds[0]!==base.source_id||
-     ![a,b].every(p=>p.meaning===base.meaning&&p.guidance===base.guidance&&p.hint===base.hint&&p.hint_label===base.hint_label&&
+     ![a,b].every(p=>p.meaning===base.meaning&&p.guidance===base.guidance&&p.hint===base.hint&&p.hint_label===base.hint_label&&!p.caution_hint&&
        JSON.stringify(p.actions.map(x=>x.id))===JSON.stringify(base.actions)))return null;
   if(raw.periodAdvice.influenceIds.length!==2||!raw.periodAdvice.influenceIds.includes(base.source_id)||
      !raw.periodAdvice.influenceIds.includes(note.source_id)||raw.periodAdvice.semanticTrace.required_conditions.some(c=>c.source_id!==base.source_id))return null;

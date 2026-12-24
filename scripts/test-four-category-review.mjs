@@ -26,7 +26,7 @@ const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(awai
 const fields={overall:"timetable",love:"loveTimetable",money:"moneyTimetable",work:"workTimetable"};
 const days=[...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15"];
 const signature=p=>JSON.stringify([p.periodAdvice.stars,p.periodAdvice.meaning,p.periodAdvice.guidance,
-  p.periodAdvice.hint_label,p.periodAdvice.hint,p.periodAdvice.actions.map(a=>[a.id,a.label])]);
+  p.periodAdvice.hint_label,p.periodAdvice.hint,p.periodAdvice.caution_hint??null,p.periodAdvice.actions.map(a=>[a.id,a.label])]);
 const duration=p=>(Date.parse(p.endTime)-Date.parse(p.startTime))/60000;
 const selectedBoundary=(p,c)=>p.allInfluences.some(x=>requiredBoundary(x)&&(c==="overall"||p.periodAdvice.influenceIds.includes(x.id)));
 const stats=Object.fromEntries(Object.keys(fields).map(c=>[c,{raw:0,shown:0,bridges:0,short:0,shortImportant:0,mixed:0}]));
@@ -73,7 +73,7 @@ for(const day of days){
         assert.equal(rule.mode,plan.mode);
         assert.ok(rule.categories.includes(category));
         assert.deepEqual(integrated.map(c=>c.interpretationId).sort(),rule.member_ids.slice().sort());
-        assert.ok(integrated.every(c=>!requiredContext(c)&&!c.linkedTo&&(c.type!=="aspect"||c.continuityStrength>=lunarThemeMinimum)));
+        assert.ok(integrated.every(c=>(!requiredContext(c)||c.type==="voc"&&plan.sources[0].id===c.id&&rule.member_ids.includes("voc"))&&!c.linkedTo&&(c.type!=="aspect"||c.continuityStrength>=lunarThemeMinimum)));
         assert.ok(integrated.every((c,i)=>integrated.slice(i+1).every(d=>compatibleTime(c,d))));
         if(rule.id==="growth-curiosity"||rule.id==="learning-in-daily-practice")growthChecks++;
       }else assert.equal(integrated.length,1);
@@ -169,7 +169,7 @@ const lifestyleSpecific=g=>["reviewed_variant","reviewed_integration_variant"].i
 function assertSameSky(a,b,label){
   // Sky, meaning and cautions never depend on lifestyle. Only explicitly
   // reviewed bundles may vary the guidance, along with the hint/actions.
-  assert.deepEqual([a.stars,a.meaning,a.ruleId,a.hint_label],[b.stars,b.meaning,b.ruleId,b.hint_label],label);
+  assert.deepEqual([a.stars,a.meaning,a.ruleId,a.hint_label,a.caution_hint],[b.stars,b.meaning,b.ruleId,b.hint_label,b.caution_hint],label);
   const ag=a.semanticTrace.rendered_tendency,bg=b.semanticTrace.rendered_tendency;
   assert.equal(ag.length,bg.length,label);
   for(let i=0;i<ag.length;i++){
@@ -187,7 +187,7 @@ function verify(f,plan,advice,category){
   const actual=new Map(f.allInfluences.map(c=>[c.id,c]));
   assert.ok(advice.semanticTrace&&advice.meaning&&advice.guidance&&advice.hint);
   assert.notEqual(advice.guidance,advice.hint);
-  assert.ok(!words.test(advice.meaning+advice.guidance+advice.hint));
+  assert.ok(!words.test(advice.meaning+advice.guidance+advice.hint+(advice.caution_hint??"")));
   assert.equal(advice.anchorId,plan.primary_id);
   assert.deepEqual([...advice.influenceIds].sort(),plan.sources.map(s=>s.id).sort());
   assert.deepEqual(advice.stars,advice.influenceIds.map(id=>actual.get(id).title));
@@ -252,7 +252,14 @@ function verify(f,plan,advice,category){
     assert.equal(tendencies[0].text,bundle.guidance??rule.applications[category].guidance??rule.guidance);
     if(bundle.guidance!==undefined){assert.equal(tendencies[0].kind,"reviewed_integration_variant");assert.equal(tendencies[0].variant,variant);assert.equal(tendencies[0].purpose,bundle.purpose);assert.ok(advice.hint.includes(bundle.hint));assert.deepEqual(advice.actions.map(a=>a.id),bundle.actions);}
   }
-  if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
+  if(advice.caution_hint){
+    assert.equal(advice.hint_label,"星の力を活かすヒント");
+    assert.ok(plan.rule_id&&plan.required_conditions.length&&advice.hint!==advice.caution_hint);
+    assert.equal(advice.semanticTrace.caution.text,advice.caution_hint);
+    assert.deepEqual(advice.semanticTrace.caution.condition_ids,plan.required_conditions);
+    assert.deepEqual(advice.semanticTrace.caution.source_ids,[...new Set(plan.required_conditions.map(c=>c.source_id))]);
+    assert.equal(advice.caution_hint,configs.semanticProse.integrations[plan.rule_id].applications[category][f.quiet?"quiet":"day"].caution);
+  }else if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
   assert.ok(advice.actions.length<=4);
   for(const a of advice.actions){
     seenActions.add(a.id);
@@ -294,6 +301,19 @@ for(const r of index.semanticIntegration.rules.values())for(const category of r.
   assertSameSky(day,night,r.id+" "+category);
   assert.equal(day.ruleId,r.mode==="separate"?"semantic:single":"semantic:"+r.id);
   combinations+=2;
+}
+const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
+assert.equal(vocPairs.length,4);
+for(const rule of vocPairs)for(const c of rule.categories){
+  const a=synthesized(rule.member_ids,c,false),b=synthesized(rule.member_ids,c,true);
+  assert.ok(a.caution_hint&&a.caution_hint===b.caution_hint);
+  assert.equal(a.hint_label,"星の力を活かすヒント");
+  assert.match(a.caution_hint,/確認|確かめ/);
+  assert.ok(a.stars.includes("voc"));
+  const f=fortune(rule.member_ids,false);f.allInfluences[1].continuityStrength=0.39;
+  assert.equal(buildSemanticPlan(f,c,index).rule_id,null);
+  f.allInfluences[1].continuityStrength=0.9;f.allInfluences[1].evidence.interval={startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T05:00:00Z"};
+  assert.equal(buildSemanticPlan(f,c,index).rule_id,null);
 }
 const shared=synthesized(["moon_jupiter:trine","sun_jupiter:trine"],"overall",false);
 assert.equal(shared.semanticTrace.explanation_groups.length,1);
@@ -399,7 +419,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,103);
+assert.equal(applicationsForReview.length,109);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,35);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -417,6 +437,10 @@ function invalid(change){
   assert.throws(()=>createInterpretationIndex(c),/意味文章設定/);
 }
 invalid(d=>delete d.integrations["growth-curiosity"]);
+invalid(d=>delete d.integrations["voc-express-thoughts"].applications.work.quiet.caution);
+invalid(d=>d.integrations["voc-express-thoughts"].applications.work.day.caution="");
+invalid(d=>d.integrations["voc-express-thoughts"].applications.work.quiet.caution+="別の注意");
+invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.caution="不要な注意");
 invalid(d=>d.milestone_notes[0].basis.voc.hint+="未確認の変更");
 invalid(d=>d.milestone_notes[0].event_id="voc_end");
 invalid(d=>delete d.integrations["growth-curiosity"].applications.work.guidance);
