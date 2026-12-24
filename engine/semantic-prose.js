@@ -95,8 +95,16 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(rule.mode==="separate"){if(p)fail("別扱いの文章 "+rule.id);continue;}
     if(!text(p?.guidance)||forbidden.test(p.guidance)||!p.applications||
       Object.keys(p.applications).sort().join()!==rule.categories.slice().sort().join())fail("統合文章 "+rule.id);
+    // VOC is always shown with separate practical advice and caution.
+    // Every other adjustment must now carry an explicit, reviewed choice:
+    // keep the source-backed guidance together, or separate a distinct caution.
+    const vocRule=rule.member_ids.includes("voc");
+    const nonVocAdjustment=rule.mode==="adjust"&&!vocRule;
+    if(nonVocAdjustment?!["split","combined"].includes(p.caution_policy):p.caution_policy!==undefined)
+      fail(rule.id+" 注意点の表示方針");
+    const cautionPolicy=vocRule||p.caution_policy==="split"?"required":"none";
     for(const category of rule.categories){
-      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust",rule.member_ids.includes("voc")?"required":rule.mode==="adjust"?"optional":"none");
+      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust",cautionPolicy);
       if(category!=="overall"&&!text(p.applications[category].guidance))fail(rule.id+" カテゴリー別傾向 "+category);
     }
     integrations.set(rule.id,p);

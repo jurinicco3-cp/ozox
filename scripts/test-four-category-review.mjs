@@ -250,6 +250,9 @@ function verify(f,plan,advice,category){
   if(plan.rule_id){
     const rule=configs.semanticProse.integrations[plan.rule_id],variant=f.quiet?"quiet":"day",bundle=rule.applications[category][variant];
     assert.equal(tendencies[0].text,bundle.guidance??rule.applications[category].guidance??rule.guidance);
+    assert.ok(advice.hint.startsWith(bundle.hint));
+    assert.deepEqual(advice.actions.map(a=>a.id),bundle.actions);
+    assert.equal(!!advice.caution_hint,!!bundle.caution,"reviewed presentation policy");
     if(bundle.guidance!==undefined){assert.equal(tendencies[0].kind,"reviewed_integration_variant");assert.equal(tendencies[0].variant,variant);assert.equal(tendencies[0].purpose,bundle.purpose);assert.ok(advice.hint.includes(bundle.hint));assert.deepEqual(advice.actions.map(a=>a.id),bundle.actions);}
   }
   if(advice.caution_hint){
@@ -310,6 +313,36 @@ const vocContext=synthesized(["sun_jupiter:trine","voc"],"overall",false);
 assert.match(vocContext.hint,/セルフケア/);
 assert.match(vocContext.hint,/契約は条件をよく確認/);
 assert.equal(vocContext.hint_label,"星と上手に付き合うヒント");
+// All non-VOC adjustments were explicitly reviewed. A combined hint
+// remains appropriate when the original sources do not have a distinct caution.
+const otherAdjustments=[...index.semanticIntegration.rules.values()].filter(r=>r.mode==="adjust"&&!r.member_ids.includes("voc"));
+let splitAdjustmentApplications=0,combinedAdjustmentApplications=0;
+assert.equal(otherAdjustments.length,11);
+for(const r of otherAdjustments){
+  const cfg=configs.semanticProse.integrations[r.id];
+  for(const c of r.categories){
+    const a=synthesized(r.member_ids,c,false),b=synthesized(r.member_ids,c,true);
+    const reversed=synthesized(r.member_ids.slice().reverse(),c,true);
+    assertSameSky(a,b,r.id+" "+c+" day/night");
+    assert.deepEqual(fixed(a),fixed(reversed),r.id+" "+c+" reverse anchor display");
+    assert.deepEqual(a.actions.map(x=>x.id),reversed.actions.map(x=>x.id));
+    assert.equal(a.hint,b.hint);
+    assert.equal(a.hint,reversed.hint);
+    if(cfg.caution_policy==="split"){
+      splitAdjustmentApplications++;
+      assert.ok(a.caution_hint&&a.caution_hint===b.caution_hint);
+      assert.equal(a.hint_label,"星の力を活かすヒント");
+    }else{
+      combinedAdjustmentApplications++;
+      assert.equal(r.id,"life-method-change");
+      assert.equal(cfg.caution_policy,"combined");
+      assert.ok(!a.caution_hint);
+      assert.equal(a.hint_label,"星と上手に付き合うヒント");
+    }
+  }
+}
+assert.equal(splitAdjustmentApplications,25);
+assert.equal(combinedAdjustmentApplications,3);
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
 assert.equal(vocPairs.length,6);
 for(const c of categories){
@@ -403,7 +436,7 @@ const expression=synthesized(["mercury_jupiter:trine","sun_mercury:conjunction"]
 assert.match(expression.guidance,/情報をつなげ/);assert.match(expression.guidance,/意見を言葉に/);
 assert.ok(expression.actions.some(a=>a.id==="interview_preparation"));
 const change=synthesized(["sun_uranus:square","residence:mars:aquarius"],"work",false);
-assert.match(change.guidance,/窮屈/);assert.match(change.guidance,/新しい方法/);assert.match(change.hint,/安全/);
+assert.match(change.guidance,/窮屈/);assert.match(change.guidance,/新しい方法/);assert.match(change.caution_hint,/安全/);assert.match(change.hint,/改善/);
 const separate=synthesized(["moon_mercury:square","uranus_neptune:sextile"],"overall",false);
 assert.equal(separate.influenceIds.length,1);assert.match(separate.hint,/読み返/);
 const inter=synthesized(["sun_mercury:conjunction"],"work",false);
@@ -452,6 +485,12 @@ function invalid(change){
   assert.throws(()=>createInterpretationIndex(c),/意味文章設定/);
 }
 invalid(d=>delete d.integrations["growth-curiosity"]);
+invalid(d=>delete d.integrations["initiative-responsibility-pressure"].caution_policy);
+invalid(d=>d.integrations["initiative-responsibility-pressure"].caution_policy="unknown");
+invalid(d=>delete d.integrations["initiative-responsibility-pressure"].applications.overall.quiet.caution);
+invalid(d=>d.integrations["initiative-responsibility-pressure"].applications.overall.quiet.caution+="別の注意");
+invalid(d=>d.integrations["life-method-change"].applications.money.day.caution="不要な注意");
+invalid(d=>d.integrations["growth-curiosity"].caution_policy="split");
 invalid(d=>delete d.single_overrides.voc.applications.overall.quiet.caution);
 invalid(d=>d.single_overrides.voc.applications.overall.quiet.caution+="別の注意");
 invalid(d=>delete d.integrations["voc-express-thoughts"].applications.work.quiet.caution);
@@ -468,7 +507,11 @@ invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=[
 invalid(d=>delete d.single_overrides["moon_venus:trine"].applications.love.quiet.guidance);
 invalid(d=>delete d.single_overrides["moon_venus:trine"].applications.love.day.purpose);
 invalid(d=>d.single_overrides["moon_venus:trine"].applications.love.quiet.guidance=d.single_overrides["moon_venus:trine"].applications.love.quiet.hint);
-const dates=[...new Set([...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
+// Actual occurrences of all 28 reviewed non-VOC applications, sampled
+// from the 2026–2027 ephemeris (not just synthetic simultaneous placements).
+const adjustmentDates=["2027-10-22","2026-02-15","2026-12-24","2026-06-06","2026-09-20","2027-10-19","2027-04-15","2027-09-15"];
+const seenAdjustmentApplications=new Set();
+const dates=[...new Set([...adjustmentDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
 const reviewExamples={};
@@ -561,6 +604,12 @@ for(const day of dates){
       assert.ok(presentationFortunes(changedCaution,sign,c).some(p=>p.periodAdvice.stars.includes(note.title)));
     }
     for(const [i,p] of periods.entries()){
+      const shownRule=p.periodAdvice.semanticTrace.rule_id;
+      const policy=configs.semanticProse.integrations[shownRule]?.caution_policy;
+      if(policy){
+        assert.equal(!!p.periodAdvice.caution_hint,policy==="split",day+" "+shownRule+" "+c);
+        seenAdjustmentApplications.add(shownRule+"|"+c);
+      }
       st.shown++;
       if(i)assert.equal(periods[i-1].endTime,p.startTime);
       if(Date.parse(p.endTime)-Date.parse(p.startTime)<minimumAdviceMinutes*60000){
@@ -597,6 +646,8 @@ for(const day of dates){
     }
   }
 }
+assert.deepEqual(seenAdjustmentApplications,new Set(otherAdjustments.flatMap(r=>r.categories.map(c=>r.id+"|"+c))),"all reviewed adjustment applications appear in real displayed schedules");
+console.log("PASS: all "+seenAdjustmentApplications.size+" non-VOC adjustment applications appear in actual dates");
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");
 console.log("PASS: semantic single variants",singles,"reviewed combination variants",combinations,"synthetic single variants with no supported action",syntheticEmpty);
 assert.ok(milestoneChecks>=4);

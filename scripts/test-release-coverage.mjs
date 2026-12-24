@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';import assert from 'node:assert/strict';
 // Run from the repository root. The default period is the release-review range.
 await import('../engine/ephemeris-store.js');const {loadConfigs}=await import('../engine/config-loader.js');const {buildJsonSchedule}=await import('../engine/json-schedule-engine.js');const {presentationFortunes,selectPresentedFortune,minimumAdviceMinutes}=await import('../engine/timetable-fortune.js');const {semanticHintSupportsAction,semanticQuietAllowed}=await import('../engine/semantic-prose.js');const {quietActionIds,blockedActionIds}=await import('../engine/interpretation-data.js');const {requiredBoundary}=await import('../engine/period-advice.js');
 process.env.TZ='Asia/Tokyo';globalThis.location={href:'https://test.invalid/oz/index.html'};globalThis.fetch=async p=>new Response(await fs.readFile(p));const c=await loadConfigs('./config/');const store=EphemerisStore.create('./data/ephemeris/',async u=>new Response(await fs.readFile('.'+u.pathname.replace(/^\/oz/,''))));
-const start=process.argv[2]??'2026-12-22',end=process.argv[3]??'2027-02-28',file=process.argv[4];const stats={},issues={},vocDisplay={};let days=0;
+const start=process.argv[2]??'2026-12-22',end=process.argv[3]??'2027-02-28',file=process.argv[4];const stats={},issues={},vocDisplay={},adjustDisplay={};let days=0;
 assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&start<=end&&start>='2026-01-02'&&end<='2027-12-31','日付範囲');
 const fields={overall:'timetable',love:'loveTimetable',work:'workTimetable',money:'moneyTimetable'};
 function record(kind,cat,date,sign,f,detail=''){const d=f.periodAdvice;const key=[kind,cat,d.ruleId,d.stars.join('・'),f.quiet??'mixed',detail].join(' / ');const row=issues[key]??={kind,cat,count:0,date,sign,start:f.startTime,end:f.endTime,stars:d.stars,guidance:d.guidance,hint:d.hint,actions:d.actions.map(x=>x.label)};row.count++;}
@@ -14,6 +14,8 @@ for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00
    const d=f.periodAdvice;st.raw++;
    const primary=f.allInfluences.find(c=>c.id===d.anchorId);
    if(primary?.type==='voc')assert.ok(d.caution_hint,date+' '+cat+' primary VOC requires both hints');
+   const policy=c.semanticProse.integrations[d.semanticTrace?.rule_id]?.caution_policy;
+   if(policy)assert.equal(!!d.caution_hint,policy==='split',date+' '+cat+' adjustment presentation policy');
    if(d.caution_hint){
     assert.equal(d.hint_label,"星の力を活かすヒント");
     assert.ok(d.caution_hint!==d.hint&&d.semanticTrace.caution.text===d.caution_hint);
@@ -34,6 +36,10 @@ for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00
    for(let i=0;i<pp.length;i++){
     const f=pp[i],d=f.periodAdvice,len=(Date.parse(f.endTime)-Date.parse(f.startTime))/60000;st.shown++;
     assert.ok(len>0);
+    if(c.semanticProse.integrations[d.semanticTrace?.rule_id]?.caution_policy){
+     const k=[cat,d.ruleId,d.caution_hint?'split':'single-heading'].join(' / ');
+     adjustDisplay[k]=(adjustDisplay[k]??0)+1;
+    }
     if(d.stars.includes('月のボイドタイム')){
      const k=[cat,d.ruleId,d.caution_hint?'split':'single-heading'].join(' / ');
      vocDisplay[k]=(vocDisplay[k]??0)+1;
@@ -54,6 +60,7 @@ for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00
 if(file)await fs.writeFile(file,JSON.stringify({days,stats,issues},null,2));const empty=Object.entries(issues).filter(([k])=>k.startsWith('empty_raw')).sort((a,b)=>b[1].count-a[1].count);
 console.log('Coverage:',days,JSON.stringify(stats));
 console.log('VOC display:',JSON.stringify(vocDisplay));
+console.log('Non-VOC adjust display:',JSON.stringify(adjustDisplay));
 console.log('Action gaps:',empty.map(([k,v])=>[k,v.count,v.date,v.hint]));
 if(start==='2026-12-22'&&end==='2027-02-28'){
  assert.equal(empty.length,0,'Reviewed release range must have supported actions');
