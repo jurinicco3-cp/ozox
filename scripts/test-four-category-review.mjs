@@ -237,6 +237,7 @@ function verify(f,plan,advice,category){
         const variant=f.quiet?"quiet":"day",bundle=configs.semanticProse.single_overrides[s.interpretationId].applications[category][variant];
         assert.equal(g.variant,variant);assert.equal(g.purpose,bundle.purpose);assert.equal(g.text,bundle.guidance);
         assert.ok(advice.hint.includes(bundle.hint));
+        if(s.role!=="context"&&!plan.rule_id)assert.deepEqual(advice.actions.map(a=>a.id),bundle.actions);
       }else if(g.kind==="reviewed_category")assert.equal(g.text,reviewed);
       else if(g.kind==="source_with_category_focus"){
         const recipe=configs.semanticProse.single_recipes.find(r=>r.id===g.recipe_id);
@@ -249,7 +250,7 @@ function verify(f,plan,advice,category){
   if(plan.rule_id){
     const rule=configs.semanticProse.integrations[plan.rule_id],variant=f.quiet?"quiet":"day",bundle=rule.applications[category][variant];
     assert.equal(tendencies[0].text,bundle.guidance??rule.applications[category].guidance??rule.guidance);
-    if(bundle.guidance!==undefined){assert.equal(tendencies[0].kind,"reviewed_integration_variant");assert.equal(tendencies[0].variant,variant);assert.equal(tendencies[0].purpose,bundle.purpose);assert.ok(advice.hint.includes(bundle.hint));}
+    if(bundle.guidance!==undefined){assert.equal(tendencies[0].kind,"reviewed_integration_variant");assert.equal(tendencies[0].variant,variant);assert.equal(tendencies[0].purpose,bundle.purpose);assert.ok(advice.hint.includes(bundle.hint));assert.deepEqual(advice.actions.map(a=>a.id),bundle.actions);}
   }
   if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
   assert.ok(advice.actions.length<=4);
@@ -385,6 +386,21 @@ assert.match(mvNight.guidance,/つながりに心が和み/);
 assert.deepEqual(mvNight.actions.map(a=>a.id),["reflection","planning"]);
 assert.deepEqual(mvDay.actions.map(a=>a.id),["date","meal","conversation"]);
 assert.doesNotMatch(mvNight.hint,/一人で/);
+// Review manifest covers every configuration with a different day/quiet
+// hint or action list. Fixed snapshot counts document this review stage;
+// extending the dictionary requires extending the review record as well.
+const applicationsForReview=[];
+for(const [kind,table] of [["統合",configs.semanticProse.integrations],["個別",configs.semanticProse.single_overrides],["応用",Object.fromEntries(configs.semanticProse.single_recipes.map(r=>[r.id,r]))]]){
+  for(const [id,entry] of Object.entries(table))for(const [category,a] of Object.entries(entry.applications)){
+    if(a.day.hint!==a.quiet.hint||JSON.stringify(a.day.actions)!==JSON.stringify(a.quiet.actions))applicationsForReview.push({kind,id,category,reviewedVariants:a.day.guidance!==undefined});
+  }
+}
+const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money:"金運"};
+const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
+const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
+assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
+assert.equal(applicationsForReview.length,103);
+assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,35);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
 // a pair-wide category tendency: all use the source placement wording.
