@@ -120,7 +120,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
       !v.applications||!Object.keys(v.applications).length)fail("個別応用の元文変更 "+id);
     for(const [category,a] of Object.entries(v.applications)){
       if(!categories.includes(category))fail("カテゴリー "+category);
-      checkApplication(a,category,id+":"+category,!p.attention.required&&!p.anchors.some(x=>x.priority==="condition"));
+      checkApplication(a,category,id+":"+category,!p.attention.required&&!p.anchors.some(x=>x.priority==="condition"),id==="voc"?"required":"none");
     }
     overrides.set(id,v.applications);
   }
@@ -139,7 +139,8 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
         basis.hint!==profile.facets.application.text)fail("節目補足の元文変更 "+r.id);
     }
     for(const [category,a] of Object.entries(r.applications))if(!categories.includes(category)||
-      !text(a.base_hint)||!text(a.event_hint)||forbidden.test(a.base_hint+a.event_hint))fail("節目補足の応用 "+r.id+":"+category);
+      !text(a.base_hint)||!text(a.event_hint)||forbidden.test(a.base_hint+a.event_hint)||
+      (base.id==="voc"&&(!text(a.base_caution)||forbidden.test(a.base_caution))))fail("節目補足の応用 "+r.id+":"+category);
     milestoneIds.add(r.id);milestones.push(r);
   }
   return {integrations,recipes,overrides,milestones,quietIds,blocked};
@@ -305,8 +306,9 @@ export function renderSemanticAdvice(fortune,plan,index){
   const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
   const separated=!!app.caution;
   const contextIsCaution=({s})=>s.attention||s.condition_ids.length>0;
-  const hint=join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)).map(({a})=>"また、"+a.hint)]);
-  const cautionHint=separated?join([app.caution,...contexts.filter(contextIsCaution).map(({a})=>"また、"+a.hint)]):null;
+  const hint=join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)||c.a.caution)
+    .map(({a})=>"また、"+(separated?a.hint:join([a.hint,a.caution])))]);
+  const cautionHint=separated?join([app.caution,...contexts.filter(contextIsCaution).map(({a})=>"また、"+(a.caution??a.hint))]):null;
   const actions=app.actions.map(id=>makeAction(id,active,index,plan.category));
   // The UI may intentionally have zero tags when no supported action fits.
   const trace={mode:plan.mode,rule_id:plan.rule_id,
@@ -327,7 +329,7 @@ export function renderSemanticAdvice(fortune,plan,index){
       const reviewed=rule.applications[plan.category],base=visible.find(s=>s.interpretationId===rule.base_id),event=visible.find(s=>s.interpretationId===rule.event_id);
       if(!reviewed||!base||!event||event.attention||event.condition_ids.length)continue;
       const actual=event.candidate.evidence.event,basePart=individual.get(base.id),eventPart=individual.get(event.id);
-      if(!actual?.exactTime||basePart?.app.hint!==reviewed.base_hint||eventPart?.app.hint!==reviewed.event_hint)continue;
+      if(!actual?.exactTime||basePart?.app.hint!==reviewed.base_hint||(basePart?.app.caution??null)!==(reviewed.base_caution??null)||eventPart?.app.hint!==reviewed.event_hint)continue;
       const baseMeaning=explanationGroups.find(g=>g.source_ids.length===1&&g.source_ids[0]===base.id)?.text;
       const eventMeaning=explanationGroups.find(g=>g.source_ids.length===1&&g.source_ids[0]===event.id)?.text;
       if(!baseMeaning||!eventMeaning)continue;
@@ -335,7 +337,7 @@ export function renderSemanticAdvice(fortune,plan,index){
         exactTime:actual.exactTime,title:event.candidate.title,meaning:eventMeaning,guidance:eventPart.guidance,
         original_hint:eventPart.app.hint,facet_ids:event.facet_ids,
         base:{source_id:base.id,meaning:baseMeaning,guidance:basePart.guidance,hint:basePart.app.hint,
-          hint_label:base.attention||base.condition_ids.length?caution:positive,actions:basePart.app.actions}};
+          hint_label:!basePart.app.caution&&(base.attention||base.condition_ids.length)?caution:positive,caution_hint:basePart.app.caution??null,actions:basePart.app.actions}};
       break;
     }
   }

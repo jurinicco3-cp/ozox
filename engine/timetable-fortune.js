@@ -298,7 +298,7 @@ function milestoneBridge(previous,middle,following){
   if(!note)return null;
   const base=note.base,a=previous.periodAdvice,b=following.periodAdvice;
   if(a.influenceIds.length!==1||b.influenceIds.length!==1||a.influenceIds[0]!==base.source_id||b.influenceIds[0]!==base.source_id||
-     ![a,b].every(p=>p.meaning===base.meaning&&p.guidance===base.guidance&&p.hint===base.hint&&p.hint_label===base.hint_label&&!p.caution_hint&&
+     ![a,b].every(p=>p.meaning===base.meaning&&p.guidance===base.guidance&&p.hint===base.hint&&p.hint_label===base.hint_label&&(p.caution_hint??null)===(base.caution_hint??null)&&
        JSON.stringify(p.actions.map(x=>x.id))===JSON.stringify(base.actions)))return null;
   if(raw.periodAdvice.influenceIds.length!==2||!raw.periodAdvice.influenceIds.includes(base.source_id)||
      !raw.periodAdvice.influenceIds.includes(note.source_id)||raw.periodAdvice.semanticTrace.required_conditions.some(c=>c.source_id!==base.source_id))return null;
