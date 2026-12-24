@@ -165,6 +165,22 @@ const categories=["overall","love","work","money"],fields={overall:"timetable",l
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 const words=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
 const fixed=a=>[a.stars,a.meaning,a.guidance,a.ruleId,a.hint_label];
+const lifestyleSpecific=g=>["reviewed_variant","reviewed_integration_variant"].includes(g.kind);
+function assertSameSky(a,b,label){
+  // Sky, meaning and cautions never depend on lifestyle. Only explicitly
+  // reviewed bundles may vary the guidance, along with the hint/actions.
+  assert.deepEqual([a.stars,a.meaning,a.ruleId,a.hint_label],[b.stars,b.meaning,b.ruleId,b.hint_label],label);
+  const ag=a.semanticTrace.rendered_tendency,bg=b.semanticTrace.rendered_tendency;
+  assert.equal(ag.length,bg.length,label);
+  for(let i=0;i<ag.length;i++){
+    assert.deepEqual(ag[i].source_ids,bg[i].source_ids,label);
+    assert.equal(ag[i].kind,bg[i].kind,label);
+    if(lifestyleSpecific(ag[i])){
+      assert.notEqual(ag[i].variant,bg[i].variant,label);
+      assert.ok(ag[i].purpose&&bg[i].purpose,label);
+    }else assert.equal(ag[i].text,bg[i].text,label);
+  }
+}
 const seenActions=new Set();
 const semanticStats=Object.fromEntries(categories.map(c=>[c,{raw:0,shown:0,empty:0,short:0,shortImportant:0,context:0,sourceOnly:0,quietFallback:0,integrated:0,maxHint:0,actions:0,multipleActions:0,categoryGuidance:0,mergedExplanations:0}]));
 function verify(f,plan,advice,category){
@@ -217,7 +233,11 @@ function verify(f,plan,advice,category){
     if(s.role==="context"||!plan.rule_id){
       const g=tendencies.find(g=>g.source_ids.includes(s.id));
       const reviewed=configs.semanticProse.single_overrides[s.interpretationId]?.applications[category]?.guidance;
-      if(g.kind==="reviewed_category")assert.equal(g.text,reviewed);
+      if(g.kind==="reviewed_variant"){
+        const variant=f.quiet?"quiet":"day",bundle=configs.semanticProse.single_overrides[s.interpretationId].applications[category][variant];
+        assert.equal(g.variant,variant);assert.equal(g.purpose,bundle.purpose);assert.equal(g.text,bundle.guidance);
+        assert.ok(advice.hint.includes(bundle.hint));
+      }else if(g.kind==="reviewed_category")assert.equal(g.text,reviewed);
       else if(g.kind==="source_with_category_focus"){
         const recipe=configs.semanticProse.single_recipes.find(r=>r.id===g.recipe_id);
         assert.ok(recipe.cues.includes(g.quote)&&p.facets.application.text.includes(g.quote));
@@ -226,7 +246,11 @@ function verify(f,plan,advice,category){
       }else assert.equal(g.text,p.facets.tendency.text);
     }
   }
-  if(plan.rule_id){const rule=configs.semanticProse.integrations[plan.rule_id];assert.equal(tendencies[0].text,rule.applications[category].guidance??rule.guidance);}
+  if(plan.rule_id){
+    const rule=configs.semanticProse.integrations[plan.rule_id],variant=f.quiet?"quiet":"day",bundle=rule.applications[category][variant];
+    assert.equal(tendencies[0].text,bundle.guidance??rule.applications[category].guidance??rule.guidance);
+    if(bundle.guidance!==undefined){assert.equal(tendencies[0].kind,"reviewed_integration_variant");assert.equal(tendencies[0].variant,variant);assert.equal(tendencies[0].purpose,bundle.purpose);assert.ok(advice.hint.includes(bundle.hint));}
+  }
   if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
   assert.ok(advice.actions.length<=4);
   for(const a of advice.actions){
@@ -258,7 +282,7 @@ function synthesized(ids,category,quiet){
 let singles=0,syntheticEmpty=0;
 for(const id of index.semanticProfiles.keys())for(const category of categories){
   const day=synthesized([id],category,false),night=synthesized([id],category,true);
-  assert.deepEqual(fixed(day),fixed(night),id+" "+category+" same sky");
+  assertSameSky(day,night,id+" "+category+" same sky");
   singles+=2;syntheticEmpty+=Number(!day.actions.length)+Number(!night.actions.length);
 }
 // Every reviewed combination, not just the combinations that occur in a
@@ -266,7 +290,7 @@ for(const id of index.semanticProfiles.keys())for(const category of categories){
 let combinations=0;
 for(const r of index.semanticIntegration.rules.values())for(const category of r.categories){
   const day=synthesized(r.member_ids,category,false),night=synthesized(r.member_ids,category,true);
-  assert.deepEqual(fixed(day),fixed(night),r.id+" "+category);
+  assertSameSky(day,night,r.id+" "+category);
   assert.equal(day.ruleId,r.mode==="separate"?"semantic:single":"semantic:"+r.id);
   combinations+=2;
 }
@@ -352,6 +376,15 @@ const interNight=synthesized(["sun_mercury:conjunction"],"work",true);
 assert.deepEqual(interNight.actions.map(a=>a.id),["interview_preparation"]);
 const first=synthesized(["mercury_venus:sextile"],"love",false),firstNight=synthesized(["mercury_venus:sextile"],"love",true);
 assert.ok(first.actions.some(a=>a.id==="first_meeting"));assert.ok(!firstNight.actions.some(a=>a.id==="first_meeting"));
+// User-reported Moon/Venus trine: choosing the quiet bundle also chooses
+// its guidance, so the reader is not told to both meet people and be alone.
+const mvDay=synthesized(["moon_venus:trine"],"love",false),mvNight=synthesized(["moon_venus:trine"],"love",true);
+assertSameSky(mvDay,mvNight,"Moon/Venus lifestyle bundle");
+assert.notEqual(mvDay.guidance,mvNight.guidance);
+assert.match(mvNight.guidance,/つながりに心が和み/);
+assert.deepEqual(mvNight.actions.map(a=>a.id),["reflection","planning"]);
+assert.deepEqual(mvDay.actions.map(a=>a.id),["date","meal","conversation"]);
+assert.doesNotMatch(mvNight.hint,/一人で/);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
 // a pair-wide category tendency: all use the source placement wording.
@@ -375,6 +408,9 @@ invalid(d=>d.single_overrides["sun_mercury:conjunction"].basis.hint+="改変");
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["contract"]);
 invalid(d=>d.single_overrides["sun_mercury:conjunction"].applications.work.quiet.actions=["interview"]);
 invalid(d=>d.integrations["growth-curiosity"].applications.overall.day.actions=["reading","social_media_posting"]);
+invalid(d=>delete d.single_overrides["moon_venus:trine"].applications.love.quiet.guidance);
+invalid(d=>delete d.single_overrides["moon_venus:trine"].applications.love.day.purpose);
+invalid(d=>d.single_overrides["moon_venus:trine"].applications.love.quiet.guidance=d.single_overrides["moon_venus:trine"].applications.love.quiet.hint);
 const dates=[...new Set([...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
@@ -408,7 +444,8 @@ for(const day of dates){
       const alternate=c==="overall"?alt[sign]:c==="love"?buildLoveFortune(alt[sign],block,index,love):c==="work"?buildWorkFortune(alt[sign],block,index,work):buildMoneyFortune(alt[sign],block,index,money);
       const alternatePlan=buildSemanticPlan(alternate,c,index);
       const alternateAdvice=renderSemanticAdvice(alternate,alternatePlan,index);
-      assert.deepEqual(fixed(ad),fixed(alternateAdvice),day+" "+c+" "+sign+" same sky");
+      verify(alternate,alternatePlan,alternateAdvice,c);
+      assertSameSky(ad,alternateAdvice,day+" "+c+" "+sign+" same sky");
       lifestyleChecks++;
       if(plan.rule_id&&!reviewExamples[plan.rule_id+":"+c])reviewExamples[plan.rule_id+":"+c]={day,sign,stars:ad.stars,guidance:ad.guidance,hint:ad.hint,actions:ad.actions.map(a=>a.label)};
     }

@@ -65,10 +65,17 @@ export const semanticHintSupportsAction=(hint,id)=>!!actionCues[id]?.test(hint);
 const forbidden=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
 const norm=s=>s.replace(/するのもおすすめです。/g,"してみましょう。").replace(/のもおすすめです。/g,"のもよさそうです。");
 export function compileSemanticProse(config,profiles,integration,actions,blocked,quietIds){
-  if(config?.schema_version!==1||!config.integrations||!Array.isArray(config.single_recipes)||!config.single_overrides)fail("形式");
+  if(![1,2].includes(config?.schema_version)||!config.integrations||!Array.isArray(config.single_recipes)||!config.single_overrides)fail("形式");
   const categories=["overall","love","work","money"];
-  const checkApplication=(a,category,label)=>{
+  const checkApplication=(a,category,label,allowReviewedVariants=false)=>{
     for(const key of ["guidance","focus"])if(a?.[key]!==undefined&&(!text(a[key])||forbidden.test(a[key])))fail(label+" "+key);
+    // A reviewed lifestyle-specific bundle contains a purpose and guidance
+    // alongside the hint and actions in BOTH variants. Unreviewed records
+    // retain the original common guidance until individually reviewed.
+    const variants=[a?.day,a?.quiet];
+    const reviewed=variants.some(p=>p?.purpose!==undefined||p?.guidance!==undefined);
+    if(reviewed&&(!allowReviewedVariants||config.schema_version!==2||variants.some(p=>
+      !text(p?.purpose)||!text(p?.guidance)||forbidden.test(p.purpose+p.guidance)||p.guidance===p.hint)))fail(label+" 昼夜別の過ごし方・目的");
     for(const key of ["day","quiet"]){
       const p=a?.[key];
       if(!text(p?.hint)||forbidden.test(p.hint)||!Array.isArray(p.actions)||!p.actions.length||uniq(p.actions).length!==p.actions.length||p.actions.length>4)fail(label+" "+key+" 文章・行動");
@@ -83,7 +90,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(!text(p?.guidance)||forbidden.test(p.guidance)||!p.applications||
       Object.keys(p.applications).sort().join()!==rule.categories.slice().sort().join())fail("統合文章 "+rule.id);
     for(const category of rule.categories){
-      checkApplication(p.applications[category],category,rule.id+":"+category);
+      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust");
       if(category!=="overall"&&!text(p.applications[category].guidance))fail(rule.id+" カテゴリー別傾向 "+category);
     }
     integrations.set(rule.id,p);
@@ -107,7 +114,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
       !v.applications||!Object.keys(v.applications).length)fail("個別応用の元文変更 "+id);
     for(const [category,a] of Object.entries(v.applications)){
       if(!categories.includes(category))fail("カテゴリー "+category);
-      checkApplication(a,category,id+":"+category);
+      checkApplication(a,category,id+":"+category,!p.attention.required&&!p.anchors.some(x=>x.priority==="condition"));
     }
     overrides.set(id,v.applications);
   }
@@ -257,8 +264,9 @@ function compactExplanations(visible){
   }
   return groups;
 }
-function singleGuidance(profile,category,index){
+function singleGuidance(profile,category,index,application,variant){
   const original=profile.facets.tendency.text;
+  if(application.guidance!==undefined)return {text:application.guidance,kind:"reviewed_variant",variant,purpose:application.purpose};
   const override=index.semanticProse.overrides.get(profile.id)?.[category]?.guidance;
   if(override)return {text:override,kind:"reviewed_category"};
   // An application purpose can contextualize but must never replace the
@@ -278,13 +286,17 @@ export function renderSemanticAdvice(fortune,plan,index){
   const visible=[...ordered,...context];
   const explanationGroups=compactExplanations(visible);
   const meaning=join(explanationGroups.map(g=>g.text));
-  const primaryGuidance=integrated?{text:integrated.applications[plan.category].guidance??integrated.guidance,kind:"reviewed_integration",rule_id:plan.rule_id}:singleGuidance(primary.profile,plan.category,index);
-  const contextGuidance=context.map(s=>({s,g:singleGuidance(s.profile,plan.category,index)}));
-  const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
-  const app=integrated?integrated.applications[plan.category][fortune.quiet?"quiet":"day"]:singleApplication(primary.profile,plan.category,fortune.quiet,index);
+  const variant=fortune.quiet?"quiet":"day";
+  const app=integrated?integrated.applications[plan.category][variant]:singleApplication(primary.profile,plan.category,fortune.quiet,index);
   // Independent context gets its own sourced hint. Don't pretend optional
   // context is part of the reviewed combination or add unrelated tags.
   const contexts=context.map(s=>({s,a:singleApplication(s.profile,plan.category,fortune.quiet,index)}));
+  const primaryGuidance=integrated?(app.guidance!==undefined?
+    {text:app.guidance,kind:"reviewed_integration_variant",variant,purpose:app.purpose,rule_id:plan.rule_id}:
+    {text:integrated.applications[plan.category].guidance??integrated.guidance,kind:"reviewed_integration",rule_id:plan.rule_id}):
+    singleGuidance(primary.profile,plan.category,index,app,variant);
+  const contextGuidance=contexts.map(({s,a})=>({s,g:singleGuidance(s.profile,plan.category,index,a,variant)}));
+  const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
   const hint=join([app.hint,...contexts.map(({a})=>"また、"+a.hint)]);
   const actions=app.actions.map(id=>makeAction(id,active,index,plan.category));
   // The UI may intentionally have zero tags when no supported action fits.
