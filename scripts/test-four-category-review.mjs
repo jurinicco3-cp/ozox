@@ -374,7 +374,7 @@ assert.equal(vocContext.hint_label,"星と上手に付き合うヒント");
 // remains appropriate when the original sources do not have a distinct caution.
 const otherAdjustments=[...index.semanticIntegration.rules.values()].filter(r=>r.mode==="adjust"&&!r.member_ids.includes("voc"));
 let splitAdjustmentApplications=0,combinedAdjustmentApplications=0;
-assert.equal(otherAdjustments.length,22);
+assert.equal(otherAdjustments.length,23);
 for(const r of otherAdjustments){
   const cfg=configs.semanticProse.integrations[r.id];
   for(const c of r.categories){
@@ -404,7 +404,7 @@ for(const r of otherAdjustments){
     }
   }
 }
-assert.equal(splitAdjustmentApplications,57);
+assert.equal(splitAdjustmentApplications,61);
 assert.equal(combinedAdjustmentApplications,3);
 // Confirmed Scorpio Moon + Pluto square: strong features remain visible;
  // positive suggestions and independent caution both survive day/night.
@@ -475,6 +475,76 @@ assert.deepEqual(synthesized(aquariusPlutoIds,"overall",false).actions.map(a=>a.
 assert.deepEqual(synthesized(aquariusPlutoIds,"overall",true).actions.map(a=>a.id),["reflection","ideation"]);
 assert.deepEqual(synthesized(aquariusPlutoIds,"love",false).actions.map(a=>a.id),["reflection","discussion"]);
 assert.deepEqual(synthesized(aquariusPlutoIds,"love",true).actions.map(a=>a.id),["reflection","self_expression"]);
+// Approved Virgo Moon + Mars conjunction, with only the residence condition.
+const virgoMarsIds=["moon_mars:conjunction","residence:moon:virgo"];
+const virgoMarsExpected={
+  "overall": {
+    "guidance": "身の回りの乱れや不便に気づき、すぐに改善したくなる時間です。小さなことまで気になり、すべてを完璧に整えたくなるかもしれません。",
+    "day": "気になっていた場所の片づけや、後回しにしていた家事を進めてみましょう。",
+    "dayActions": [
+      "tidying",
+      "housework"
+    ],
+    "caution": "今必要なことから取り組み、できたことにも目を向けましょう。",
+    "quiet": "短時間でできる身の回りの片づけから進めてみましょう。",
+    "quietActions": [
+      "tidying"
+    ]
+  },
+  "love": {
+    "guidance": "相手の小さな変化に気づき、自分から力になりたい気持ちが高まる時間です。一方で、相手の言動で気になるところがあると、すぐに指摘したくなるかもしれません。",
+    "day": "相手が喜ぶことを考えたり、困っていることがあれば話を聞いて手伝いを申し出たりしてみましょう。",
+    "dayActions": [
+      "conversation"
+    ],
+    "caution": "アドバイスをする前に、相手がそれを求めているか確かめましょう。",
+    "quiet": "相手が喜びそうなことや、次に会ったときに手伝えそうなことを書き留めておきましょう。",
+    "quietActions": [
+      "self_expression"
+    ]
+  },
+  "money": {
+    "guidance": "細かな出費にも目が向き、見つけた無駄をすぐに減らしたくなる時間です。節約に熱が入り、必要な出費まで減らそうとすることもありそうです。",
+    "day": "家計簿や支払い明細を見直し、使っていないサービスや無駄な支出がないか確認してみましょう。",
+    "dayActions": [
+      "household_ledger",
+      "checking"
+    ],
+    "caution": "節約することだけを目標にせず、生活に必要なものや楽しみも大切にしましょう。",
+    "quiet": "家計簿や支払い明細を見直し、使っていないサービスや無駄な支出がないか確認してみましょう。",
+    "quietActions": [
+      "household_ledger",
+      "checking"
+    ]
+  },
+  "work": {
+    "guidance": "仕事のミスや改善点に気づき、すぐに修正したくなる時間です。細かな部分まで完璧に仕上げようとして、ほかの仕事に手が回らなくなることもありそうです。",
+    "day": "手間がかかっている作業の手順を見直したり、後回しにしていた修正作業を進めたりしてみましょう。",
+    "dayActions": [
+      "process_improvement",
+      "task"
+    ],
+    "caution": "作業の目的と期限を確認し、どこまで仕上げれば十分かを決めましょう。",
+    "quiet": "手間がかかっている作業の手順を見直し、次に修正したい箇所を確認してみましょう。",
+    "quietActions": [
+      "process_improvement",
+      "checking"
+    ]
+  }
+};
+for(const c of categories){
+  const a=synthesized(virgoMarsIds,c,false),b=synthesized(virgoMarsIds,c,true),expected=virgoMarsExpected[c];
+  assertSameSky(a,b,c+" Virgo Moon + Mars");
+  assert.equal(a.ruleId,"semantic:virgo-moon-mars-improvement");
+  assert.equal(a.guidance,expected.guidance);
+  assert.equal(a.hint,expected.day);
+  assert.equal(b.hint,expected.quiet);
+  assert.equal(a.caution_hint,expected.caution);
+  assert.equal(a.semanticTrace.required_conditions.length,1);
+  assert.equal(a.semanticTrace.required_conditions[0].facet_or_anchor_id,"residence:moon:virgo#emotional-excess");
+  assert.deepEqual(a.actions.map(x=>x.id),expected.dayActions);
+  assert.deepEqual(b.actions.map(x=>x.id),expected.quietActions);
+}
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
 assert.equal(vocPairs.length,7);
 for(const c of categories){
@@ -599,7 +669,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,148);
+assert.equal(applicationsForReview.length,151);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,34);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -648,7 +718,7 @@ invalid(d=>d.single_overrides["moon_venus:trine"].applications.love.quiet.guidan
 // from the 2026–2027 ephemeris (not just synthetic simultaneous placements).
 const adjustmentDates=["2027-10-22","2026-02-15","2026-12-24","2026-06-06","2026-09-20","2027-10-19","2027-04-15","2027-09-15"];
 const seenAdjustmentApplications=new Set(),seenFallbackApplications=new Set();
-const newFallbackDates=["2027-01-02","2026-12-29","2026-12-31","2027-01-09","2027-01-15","2027-01-20","2027-02-07","2026-12-27","2027-01-07","2027-01-27","2027-02-11","2027-02-13"];
+const newFallbackDates=["2026-12-28","2027-01-25","2027-02-21","2027-01-02","2026-12-29","2026-12-31","2027-01-09","2027-01-15","2027-01-20","2027-02-07","2026-12-27","2027-01-07","2027-01-27","2027-02-11","2027-02-13"];
 const dates=[...new Set([...adjustmentDates,...newFallbackDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
@@ -788,7 +858,7 @@ for(const day of dates){
 assert.deepEqual(seenAdjustmentApplications,new Set(otherAdjustments.flatMap(r=>r.categories.map(c=>r.id+"|"+c))),"all reviewed adjustment applications appear in real displayed schedules");
 console.log("PASS: all "+seenAdjustmentApplications.size+" non-VOC adjustment applications appear in actual dates");
 const fallbackApplications=new Set([...index.semanticIntegration.rules.values()].flatMap(r=>r.fallback_categories.map(c=>r.id+"|"+c)));
-assert.equal(fallbackApplications.size,37);
+assert.equal(fallbackApplications.size,41);
 assert.deepEqual(seenFallbackApplications,fallbackApplications,"all new fallback applications appear on actual sampled dates");
 console.log("PASS: all "+seenFallbackApplications.size+" new fallback applications appear in actual dates");
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");
