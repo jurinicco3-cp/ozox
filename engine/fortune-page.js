@@ -96,12 +96,9 @@ export function renderPeriod(fortune,dayEnd){
   const brief=fortune.shortPeriod,details=node("details",brief?"period period-short period-"+brief.kind:"period"),summary=node("summary");
   const stars=node("span","summary-stars");
   if(fortune.importantEvents?.length)stars.append(importantTag());
-  if(brief?.events.length){
-    stars.append(renderShortEvents(brief.events,"summary-events"));
-    const pointSources=new Set(brief.events.map(e=>e.source_id));
-    const rest=fortune.periodAdvice.stars.filter((_,i)=>!pointSources.has(fortune.periodAdvice.influenceIds[i]));
-    if(rest.length)stars.append(node("span","summary-primary",rest.join("・")));
-  }else stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
+  // The closed row is a glanceable schedule: one range, the status tag
+  // and the selected stars. Actual point times belong in the open card.
+  stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
   summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),stars);
   details.append(summary,renderFortune(fortune,dayEnd));
   return details;

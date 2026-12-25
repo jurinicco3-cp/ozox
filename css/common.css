@@ -185,7 +185,7 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .important-tag { display:inline-block; vertical-align:baseline; margin-inline-end:6px; padding:2px 10px; font-size:12px; font-family:var(--sans); font-weight:600; border-radius:100px; line-height:1.65; background:#eee2ca; color:var(--ink-strong); white-space:nowrap; }
 .important-caption { margin:0 0 5px; }
 .short-caption .important-tag { margin-inline-start:8px; }
-.short-events, .summary-events { display:flex; flex-direction:column; gap:2px; }
+.short-events { display:flex; flex-direction:column; gap:2px; }
 .short-event { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; }
 .short-event-time { font-family:Georgia,var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .short-event-title { min-width:0; overflow-wrap:anywhere; }

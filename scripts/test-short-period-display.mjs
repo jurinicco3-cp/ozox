@@ -62,10 +62,11 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       assert.equal(badges(card).length>0,expected.length>0);
       if(expected.length){stats.important++;if(!short)stats.importantLong++;}
       assert.ok(!summary.textContent.includes("短い補足")&&!card.textContent.includes("短い補足"));
+      assert.equal(summary.textContent,formatRange(p,s.endTime)+(expected.length?"重要":"")+d.stars.join("・"));
+      assert.equal(summary.find("time").length,0,"point instants are only in the expanded details");
       if(!short){
         stats.regular++;
         assert.equal(ui.className,"period");
-        assert.equal(summary.textContent,formatRange(p,s.endTime)+(expected.length?"重要":"")+d.stars.join("・"));
         continue;
       }
       const important=p.sourceFortunes.some(f=>f.allInfluences.some(requiredBoundary));
@@ -80,8 +81,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       else assert.equal(summary.textContent,formatRange(p,s.endTime)+d.stars.join("・"));
       assert.match(card.textContent,/星の動き/);
       for(const e of p.shortPeriod.events){
-        assert.ok(summary.textContent.includes(e.title));
-        assert.ok(summary.find("time").some(el=>el.dateTime===e.exactTime));
+        assert.ok(card.textContent.includes(e.title));
         assert.ok(card.find("time").some(el=>el.dateTime===e.exactTime));
       }
       assert.ok(card.textContent.includes(d.meaning)&&card.textContent.includes(d.guidance)&&card.textContent.includes(d.hint));
@@ -100,8 +100,9 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       }
       if(category==="overall"&&sign===0&&formatRange(p,s.endTime)==="07:12〜07:15"&&a.getDate()===28&&a.getMonth()===11){
         assert.equal(p.shortPeriod.kind,"transition");
-        assert.match(summary.textContent,/07:12:50月の乙女座入り・月のボイドタイム終了/);
-        assert.equal(summary.find("time").length,1);exampleTransition=true;
+        assert.equal(summary.textContent,"07:12〜07:15重要月の乙女座入り・月のボイドタイム終了");
+        assert.match(card.textContent,/07:12:50月の乙女座入り・月のボイドタイム終了/);
+        assert.equal(card.find("time").filter(el=>el.dateTime==="2026-12-27T22:12:50.843939Z").length,1);exampleTransition=true;
       }
     }
   }
