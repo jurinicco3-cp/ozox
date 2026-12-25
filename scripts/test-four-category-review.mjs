@@ -169,7 +169,7 @@ const lifestyleSpecific=g=>["reviewed_variant","reviewed_integration_variant"].i
 const canonicalSymbol=Object.fromEntries(configs.planets.planets.map(p=>[p.id,p.display_symbol+"を象徴する"+p.name]));
 const originalSymbol={sun:"自分らしさを象徴する太陽",moon:"気持ちを象徴する月",mercury:"考えや会話を象徴する水星",venus:"愛情や喜びを象徴する金星",mars:"行動力を象徴する火星",jupiter:"成長や可能性を象徴する木星",saturn:"責任や努力を象徴する土星",uranus:"変化や自由を象徴する天王星",neptune:"夢や想像力を象徴する海王星",pluto:"大きな変化を象徴する冥王星"};
 assert.deepEqual(canonicalSymbol,{...originalSymbol,moon:"感情や内面を象徴する月",mercury:"思考や言葉を象徴する水星"});
-assert.equal(Object.values(configs.semanticProse.integrations).filter(r=>r.reviewed_explanation).length,18);
+assert.equal(Object.values(configs.semanticProse.integrations).filter(r=>r.reviewed_explanation).length,19);
 
 function assertSameSky(a,b,label){
   // Sky, meaning and cautions never depend on lifestyle. Only explicitly
@@ -388,7 +388,7 @@ assert.equal(vocContext.hint_label,"星と上手に付き合うヒント");
 // remains appropriate when the original sources do not have a distinct caution.
 const otherAdjustments=[...index.semanticIntegration.rules.values()].filter(r=>r.mode==="adjust"&&!r.member_ids.includes("voc"));
 let splitAdjustmentApplications=0,combinedAdjustmentApplications=0;
-assert.equal(otherAdjustments.length,24);
+assert.equal(otherAdjustments.length,25);
 for(const r of otherAdjustments){
   const cfg=configs.semanticProse.integrations[r.id];
   for(const c of r.categories){
@@ -418,7 +418,7 @@ for(const r of otherAdjustments){
     }
   }
 }
-assert.equal(splitAdjustmentApplications,65);
+assert.equal(splitAdjustmentApplications,69);
 assert.equal(combinedAdjustmentApplications,3);
 // Confirmed Scorpio Moon + Pluto square: strong features remain visible;
  // positive suggestions and independent caution both survive day/night.
@@ -638,6 +638,79 @@ for(const c of categories){
   assert.deepEqual(a.actions.map(x=>x.id),expected.dayActions);
   assert.deepEqual(b.actions.map(x=>x.id),expected.quietActions);
 }
+// Approved Sagittarius Moon + Uranus opposition; preserve the exact reviewed work prose.
+const sagUranusIds=["moon_uranus:opposition","residence:moon:sagittarius"];
+const sagUranusExpected={
+  "overall": {
+    "guidance": "新しいことに挑戦したい気持ちと、慣れた環境で安心して過ごしたい気持ちの間で揺れやすい時間です。急に予定を変えたくなることもありそうです。",
+    "day": "いつもの予定に新しい楽しみを一つ取り入れてみましょう。行ったことのない場所へ出かけたり、新しい趣味を試したりしてみましょう。",
+    "dayActions": [
+      "outing",
+      "hobby"
+    ],
+    "caution": "予定を変えるときは、時間や体力に無理がないか確かめましょう。",
+    "quiet": "いつもの予定に新しい楽しみを一つ取り入れてみましょう。新しい趣味を試したり、行ってみたい場所を調べたりしてみましょう。",
+    "quietActions": [
+      "hobby",
+      "research"
+    ]
+  },
+  "love": {
+    "guidance": "親しい人とのつながりに安心感を求める一方で、一人で自由に過ごしたくなるなど、気持ちが変わりやすい時間です。",
+    "day": "一緒に体験してみたいことや、一人で楽しみたいことを話し合い、どちらの時間も楽しめる予定を考えてみましょう。",
+    "dayActions": [
+      "discussion",
+      "planning"
+    ],
+    "caution": "自分の気持ちが変わったときは、相手にもその気持ちを伝えましょう。約束を変更する場合は、相手の都合も尊重しましょう。",
+    "quiet": "一緒に体験してみたいことや、一人で楽しみたいことを書き留め、どちらの時間も楽しめる予定を考えてみましょう。",
+    "quietActions": [
+      "self_expression",
+      "planning"
+    ]
+  },
+  "money": {
+    "guidance": "旅行や趣味などにお金を自由に使いたい気持ちと、いつもの予算内に収めたい気持ちの間で迷いやすい時間です。思いつきで予算を変えたくなることもありそうです。",
+    "day": "家計簿で毎月の支出を見直し、新しい楽しみや学びに使える予算を考えてみましょう。",
+    "dayActions": [
+      "household_ledger",
+      "budget"
+    ],
+    "caution": "楽しみたい気持ちを大切にしながら、生活に必要な費用も確保しましょう。",
+    "quiet": "家計簿で毎月の支出を見直し、新しい楽しみや学びに使える予算を考えてみましょう。",
+    "quietActions": [
+      "household_ledger",
+      "budget"
+    ]
+  },
+  "work": {
+    "guidance": "慣れた方法で仕事を進めたい気持ちと、新しい方法を自由に試したい気持ちの間で揺れやすい時間です。面白そうな方法を見つけると、必要な準備をせずに試したくなるかもしれません。",
+    "day": "不便を感じている作業を一つ選び、新しい方法を調べて、小さな改善から試してみましょう。",
+    "dayActions": [
+      "research",
+      "process_improvement"
+    ],
+    "caution": "仕事の目的や期限を確認し、必要な準備や周囲への影響も考えましょう。",
+    "quiet": "不便を感じている作業を一つ選び、新しい方法を調べて、小さな改善から試してみましょう。",
+    "quietActions": [
+      "research",
+      "process_improvement"
+    ]
+  }
+};
+for(const c of categories){
+  const a=synthesized(sagUranusIds,c,false),b=synthesized(sagUranusIds,c,true),expected=sagUranusExpected[c];
+  assertSameSky(a,b,c+" Sagittarius Moon + Uranus");
+  assert.equal(a.ruleId,"semantic:sagittarius-moon-uranus-freedom");
+  assert.equal(a.meaning,"感情や内面を象徴する月が、自由や新しい経験を大切にする射手座に滞在し、変化や自由を象徴する天王星と向かい合う配置です。");
+  assert.equal(a.guidance,expected.guidance);
+  assert.equal(a.hint,expected.day);
+  assert.equal(b.hint,expected.quiet);
+  assert.equal(a.caution_hint,expected.caution);
+  assert.deepEqual(new Set(a.semanticTrace.required_conditions.map(x=>x.facet_or_anchor_id)),new Set(["moon_uranus:opposition#application","residence:moon:sagittarius#emotional-excess"]));
+  assert.deepEqual(a.actions.map(x=>x.id),expected.dayActions);
+  assert.deepEqual(b.actions.map(x=>x.id),expected.quietActions);
+}
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
 assert.equal(vocPairs.length,7);
 for(const c of categories){
@@ -762,7 +835,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,153);
+assert.equal(applicationsForReview.length,155);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,34);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -959,7 +1032,7 @@ for(const day of dates){
 assert.deepEqual(seenAdjustmentApplications,new Set(otherAdjustments.flatMap(r=>r.categories.map(c=>r.id+"|"+c))),"all reviewed adjustment applications appear in real displayed schedules");
 console.log("PASS: all "+seenAdjustmentApplications.size+" non-VOC adjustment applications appear in actual dates");
 const fallbackApplications=new Set([...index.semanticIntegration.rules.values()].flatMap(r=>r.fallback_categories.map(c=>r.id+"|"+c)));
-assert.equal(fallbackApplications.size,45);
+assert.equal(fallbackApplications.size,49);
 assert.deepEqual(seenFallbackApplications,fallbackApplications,"all new fallback applications appear on actual sampled dates");
 console.log("PASS: all "+seenFallbackApplications.size+" new fallback applications appear in actual dates");
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");

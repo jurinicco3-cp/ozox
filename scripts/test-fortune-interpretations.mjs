@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,71);
+assert.equal(relationIndex.rules.size,72);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -325,6 +325,24 @@ for(const category of ["overall","love","money","work"]){
 const sagNoMoney={...sagMoon,categoryRelevance:{money:0}};
 assert.equal(plan([{...plutoSextile,categoryRelevance:{money:1}},sagNoMoney],"money").rule_id,"sagittarius-moon-pluto-perspective");
 assert.equal(plan([{...plutoSextile,categoryRelevance:{money:0}},sagNoMoney],"money").rule_id,null);
+// Sagittarius Moon + Uranus opposition: freedom, security, and feasible changes.
+const uranusOpp=cand("moon_uranus:opposition");
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([uranusOpp,sagMoon],category,quiet);
+    assert.equal(p.rule_id,"sagittarius-moon-uranus-freedom");
+    assert.deepEqual(new Set(p.required_conditions.map(c=>c.facet_or_anchor_id)),new Set(["moon_uranus:opposition#application","residence:moon:sagittarius#emotional-excess"]));
+  }
+  assert.equal(plan([sagMoon,uranusOpp],category).rule_id,null);
+  assert.equal(plan([uranusOpp,cand("residence:moon:libra")],category).rule_id,null);
+  assert.equal(plan([{...uranusOpp,continuityStrength:0.39},sagMoon],category).rule_id,null);
+  assert.equal(plan([uranusOpp,{...sagMoon,linkedTo:uranusOpp.id}],category).rule_id,null);
+  assert.equal(plan([uranusOpp,{...sagMoon,evidence:{...sagMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([uranusOpp,sagMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([uranusOpp,sagMoon,cand("ingress:moon:sagittarius")],category).rule_id,null);
+}
+assert.equal(plan([{...uranusOpp,categoryRelevance:{money:1}},sagNoMoney],"money").rule_id,"sagittarius-moon-uranus-freedom");
+assert.equal(plan([{...uranusOpp,categoryRelevance:{money:0}},sagNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -360,7 +378,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 71 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 72 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
