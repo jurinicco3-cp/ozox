@@ -2076,6 +2076,186 @@
           "anchors": []
         }
       ]
+    },
+    {
+      "id": "thoughts-into-practical-steps",
+      "mode": "complement",
+      "categories": [
+        "work"
+      ],
+      "fallback_categories": [
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "水星山羊座滞在の計画・手順を具体化する背景に、太陽と水星が重なる時間の考えや意見を言葉にする力を重ねる。仕事の実行可能な計画・資料に結びつける。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        },
+        {
+          "id": "residence:mercury:capricorn",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+            "guidance": "考えを実際に使える計画や手順にまとめたい時期です。",
+            "hint": "必要な情報を確かめ、予定や考えていることを具体的な形にしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "focused-small-improvements",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "火星乙女座滞在の細かな工夫・改善の背景に、月と火星が調和する時間の集中しやすさと自分のペースを活かす。暮らしや業務の具体的な作業に向ける。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mars:trine",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "気持ちと体の動きがかみ合い、取り組みたいことに集中しやすくなりそうです。",
+            "hint": "動きのある作業や運動など、自分のペースで進められることに力を使ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:mars:virgo",
+          "basis": {
+            "meaning": "行動力を象徴する火星が、整理や細かな工夫を大切にする乙女座に滞在しています。",
+            "guidance": "作業の細かな部分や不便な点に目が向き、改善に力を使いたくなりそうです。",
+            "hint": "手順を確かめ、間違いや使いにくいところを一つずつ直してみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "review-before-concluding",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "fallback_categories": [
+        "overall",
+        "work",
+        "money"
+      ],
+      "topic": "communication",
+      "reason": "水星逆行の伝達内容・情報の見直しと、向かい合う水星・火星による早く伝えたい気持ちと相手の意見を聞く必要の両方を保持。見直しを活かし、結論を急がず相手と確認する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_mars:opposition",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が向かい合う配置です。",
+            "guidance": "自分の考えを早く伝えたい気持ちと、相手の意見を聞く必要との間で迷うかもしれません。",
+            "hint": "話し合いでは、結論を急がずお互いの考えを確かめてから進めましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "retrograde:mercury",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が逆行しています。占星術では、これまでの取り組みを見直す時期とされます。",
+            "guidance": "伝えたことや受け取った情報を、改めて確認することに意識を向けたい時期です。",
+            "hint": "書類や連絡を読み返したり、以前学んだことを復習したりしてみましょう。"
+          },
+          "anchors": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-ideas-and-realistic-evidence",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "communication",
+      "reason": "水星水瓶座滞在の自由な発想・新しい仕組みに関心を持つ背景と、水星木星オポジションの大きな話と身近な事実の違いへの注意を両立させる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "mercury_jupiter:opposition",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が向かい合う配置です。",
+            "guidance": "大きな話に関心が向き、身近な事実との違いに迷うかもしれません。",
+            "hint": "話や情報をそのまま受け取らず、自分に関係する部分や根拠を確かめてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:mercury:aquarius",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星が、自由な発想や個性を大切にする水瓶座に滞在しています。",
+            "guidance": "新しい仕組みや違う見方に興味が向き、自分なりの発想を広げたくなりそうです。",
+            "hint": "使ったことのない方法を調べたり、作業を簡単にする案を考えたりしましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "lasting-enjoyment-within-limits",
+      "mode": "adjust",
+      "categories": [
+        "love",
+        "money"
+      ],
+      "fallback_categories": [
+        "love",
+        "money"
+      ],
+      "topic": "relationships",
+      "reason": "金星山羊座滞在の長く大切にするものや信頼を育てる背景と、金星土星スクエアの楽しみたい気持ちと責任・費用の迷いを保持。無理なく続けられる思いやり・楽しみに活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "venus_saturn:square",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星がぶつかり合う配置です。",
+            "guidance": "楽しみたい気持ちがあっても、責任や費用が気になるかもしれません。",
+            "hint": "無理に楽しみを我慢するのではなく、時間や予算の中で自分が満足できることを選んでみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:venus:capricorn",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星が、目標や着実な努力を大切にする山羊座に滞在しています。",
+            "guidance": "長く大切にできるものや、信頼を積み重ねる関わり方に目が向きそうです。",
+            "hint": "使う時間や予算を確かめ、無理なく続けられる楽しみ方を考えましょう。"
+          },
+          "anchors": []
+        }
+      ]
     }
   ]
 }

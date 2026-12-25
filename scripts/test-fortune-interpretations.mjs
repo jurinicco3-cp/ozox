@@ -86,12 +86,12 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,60);
+assert.equal(relationIndex.rules.size,65);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
     evidence:{bodies:p.placement.bodies??[p.placement.body??"moon"],interval:{startTime:"2026-12-20T00:00:00Z",endTime:"2026-12-20T04:00:00Z"}},
-    strength:0.9,continuityStrength:0.9,linkedTo:null,theme_ids:p.legacy_tags.themes,direction_ids:p.legacy_tags.directions,...override};
+    strength:0.9,continuityStrength:0.9,background:["residence","retrograde"].includes(p.placement.kind),linkedTo:null,theme_ids:p.legacy_tags.themes,direction_ids:p.legacy_tags.directions,...override};
 };
 const plan=(members,category="overall",quiet=false)=>buildSemanticPlan({allInfluences:members,quiet,
   periodAdvice:{anchorId:members[0].id,influenceIds:members.map(c=>c.id)}},category,index);
@@ -153,6 +153,20 @@ assert.equal(plan([express,cand("mercury_jupiter:trine"),venusJupiterSquare],"ov
 assert.equal(plan([express,marsTrine,cand("ingress:sun:capricorn")],"overall").rule_id,null);
 assert.equal(plan([express,{...marsTrine,categoryRelevance:{overall:0}}],"overall").rule_id,null);
 assert.equal(plan([express,{...marsTrine,continuityStrength:0.39}],"overall").rule_id,null);
+const capMercury=cand("residence:mercury:capricorn");
+assert.equal(plan([express,capMercury],"work").rule_id,"thoughts-into-practical-steps");
+assert.equal(plan([capMercury,express],"work").rule_id,null,"background cannot be the primary");
+assert.equal(plan([express,{...capMercury,background:false}],"work").rule_id,null);
+assert.equal(plan([express,{...capMercury,categoryRelevance:{work:0}}],"work").rule_id,null);
+assert.equal(plan([express,capMercury,cand("ingress:sun:capricorn")],"work").rule_id,null);
+assert.equal(plan([express,capMercury,marsTrine],"work").rule_id,"express-and-act-on-intentions");
+assert.equal(plan([express,capMercury,cand("mercury_jupiter:trine")],"work").rule_id,"information-expression");
+const mercMars=cand("mercury_mars:opposition"),mercRetro=cand("retrograde:mercury");
+const recheck=plan([mercMars,mercRetro],"work");
+assert.equal(recheck.rule_id,"review-before-concluding");
+assert.equal(recheck.required_conditions.length,2);
+assert.equal(plan([{...mercMars,continuityStrength:0.39},mercRetro],"work").rule_id,null);
+assert.equal(plan([mercMars,{...mercRetro,linkedTo:mercMars.id}],"work").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -179,6 +193,7 @@ invalidRelation(d=>d.policy.transitive_merge=true);
 invalidRelation(d=>d.rules.find(r=>r.id==="express-and-act-on-intentions").fallback_categories=["invalid"]);
 invalidRelation(d=>d.rules.find(r=>r.id==="express-and-act-on-intentions").fallback_categories=["overall","overall"]);
 invalidRelation(d=>d.rules.find(r=>r.mode==="separate").fallback_categories=["overall"]);
+invalidRelation(d=>d.rules.find(r=>r.id==="thoughts-into-practical-steps").members.reverse());
 // Exercise every registered rule in isolation, in every reviewed category.
 for(const rule of relationIndex.rules.values()){
   for(const category of rule.categories){
@@ -187,7 +202,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 60 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 65 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

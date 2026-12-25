@@ -28,6 +28,14 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
       return p;
     });
     const ids=members.map(p=>p.id);
+    // Background fallbacks are directional: an aspect plus one explicitly
+    // reviewed state of a participating planet, not an independent state pair.
+    if(fallbackCategories.length&&members.some(p=>["residence","retrograde"].includes(p.placement.kind))){
+      const [aspect,state]=members;
+      if(members.length!==2||aspect.placement.kind!=="aspect"||
+        !["residence","retrograde"].includes(state.placement.kind)||
+        !aspect.placement.bodies.includes(state.placement.body))fail("背景配置の補完 "+r.id);
+    }
     if(!uniqueList(ids))fail("解釈重複 "+r.id);
     // VOC can be paired only with an explicitly reviewed, non-lunar aspect.
     // Neither a background planet nor an exact milestone is inferred here.

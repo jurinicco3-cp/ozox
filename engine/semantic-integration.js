@@ -39,6 +39,12 @@ export function buildSemanticPlan(fortune,category,index){
       // periods. They never supersede an eligible established rule or a
       // separately required milestone/context.
       const fallback=r.fallback_categories.includes(category);
+      // A reviewed long-duration background may contextualize an aspect,
+      // but it must not become a new short-term primary or replace a
+      // previously reviewed aspect/aspect fallback.
+      const backgroundFallback=fallback&&members.some(c=>["residence","retrograde"].includes(c.type));
+      if(backgroundFallback&&(primary.type!=="aspect"||members.some(c=>c!==primary&&
+        (!["residence","retrograde"].includes(c.type)||!c.background))))continue;
       if(fallback&&(all.some(c=>c.id!==primary.id&&requiredContext(c))||
         members.some(c=>c.id!==primary.id&&(c.categoryRelevance?.[category]??1)<=0)))continue;
       // A reviewed decision to keep two meanings separate cannot be bypassed
@@ -50,13 +56,13 @@ export function buildSemanticPlan(fortune,category,index){
       const companion=members.find(c=>c!==primary);
       const relevance=vocPrimary?(companion.categoryRelevance?.[category]??1)*companion.continuityStrength:0;
       if(vocPrimary&&relevance<=0)continue;
-      eligible.push({rule:r,members,relevance,fallback,legacyOverlap:members.filter(c=>selectedIds.has(c.id)).length});
+      eligible.push({rule:r,members,relevance,fallback,backgroundFallback,legacyOverlap:members.filter(c=>selectedIds.has(c.id)).length});
     }
   }
   // Prioritize an explicit adjustment of conflicting tendencies, then an
   // explicitly reviewed fuller combination, then the existing selection.
   // Never transitively merge separate pair rules.
-  eligible.sort((a,b)=>Number(a.fallback)-Number(b.fallback)||(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
+  eligible.sort((a,b)=>Number(a.fallback)-Number(b.fallback)||Number(a.backgroundFallback)-Number(b.backgroundFallback)||(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
     b.members.length-a.members.length||b.relevance-a.relevance||b.legacyOverlap-a.legacyOverlap||byId(a.rule,b.rule));
   const chosen=eligible[0];
   const sources=[source(primary,index,"primary"),...(chosen?.members??[]).filter(c=>c.id!==primary.id).map(c=>source(c,index,"integrated"))];

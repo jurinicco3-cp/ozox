@@ -285,7 +285,7 @@ const cand=id=>{
   const p=index.semanticProfiles.get(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,title:id,
     evidence:{bodies:p.placement.bodies??[p.placement.body??"moon"],interval:{startTime:"2026-12-20T00:00:00Z",endTime:"2026-12-20T04:00:00Z"}},
-    strength:0.9,continuityStrength:0.9,linkedTo:null,theme_ids:p.legacy_tags.themes,direction_ids:p.legacy_tags.directions};
+    strength:0.9,continuityStrength:0.9,background:["residence","retrograde"].includes(p.placement.kind),linkedTo:null,theme_ids:p.legacy_tags.themes,direction_ids:p.legacy_tags.directions};
 };
 const fortune=(ids,quiet)=>({allInfluences:ids.map(cand),quiet,periodAdvice:{anchorId:ids[0]+"@test",influenceIds:ids.map(id=>id+"@test")}});
 function synthesized(ids,category,quiet){
@@ -317,16 +317,23 @@ assert.equal(vocContext.hint_label,"星と上手に付き合うヒント");
 // remains appropriate when the original sources do not have a distinct caution.
 const otherAdjustments=[...index.semanticIntegration.rules.values()].filter(r=>r.mode==="adjust"&&!r.member_ids.includes("voc"));
 let splitAdjustmentApplications=0,combinedAdjustmentApplications=0;
-assert.equal(otherAdjustments.length,14);
+assert.equal(otherAdjustments.length,17);
 for(const r of otherAdjustments){
   const cfg=configs.semanticProse.integrations[r.id];
   for(const c of r.categories){
     const a=synthesized(r.member_ids,c,false),b=synthesized(r.member_ids,c,true);
     const reversed=synthesized(r.member_ids.slice().reverse(),c,true);
     assertSameSky(a,b,r.id+" "+c+" day/night");
-    assert.deepEqual(fixed(b),fixed(reversed),r.id+" "+c+" reverse anchor display");
-    assert.deepEqual(b.actions.map(x=>x.id),reversed.actions.map(x=>x.id));
-    assert.equal(b.hint,reversed.hint);
+    const backgroundFallback=r.fallback_categories.includes(c)&&r.member_ids.some(id=>/^(residence|retrograde):/.test(id));
+    if(backgroundFallback){
+      // The reviewed long-term background may support an aspect, never
+      // the reverse. A state primary keeps its own original interpretation.
+      assert.equal(reversed.ruleId,"semantic:single");
+    }else{
+      assert.deepEqual(fixed(b),fixed(reversed),r.id+" "+c+" reverse anchor display");
+      assert.deepEqual(b.actions.map(x=>x.id),reversed.actions.map(x=>x.id));
+      assert.equal(b.hint,reversed.hint);
+    }
     if(cfg.caution_policy==="split"){
       splitAdjustmentApplications++;
       assert.ok(a.caution_hint&&a.caution_hint===b.caution_hint);
@@ -340,7 +347,7 @@ for(const r of otherAdjustments){
     }
   }
 }
-assert.equal(splitAdjustmentApplications,32);
+assert.equal(splitAdjustmentApplications,39);
 assert.equal(combinedAdjustmentApplications,3);
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
 assert.equal(vocPairs.length,7);
@@ -466,7 +473,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,115);
+assert.equal(applicationsForReview.length,118);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,35);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -510,7 +517,7 @@ invalid(d=>d.single_overrides["moon_venus:trine"].applications.love.quiet.guidan
 // from the 2026–2027 ephemeris (not just synthetic simultaneous placements).
 const adjustmentDates=["2027-10-22","2026-02-15","2026-12-24","2026-06-06","2026-09-20","2027-10-19","2027-04-15","2027-09-15"];
 const seenAdjustmentApplications=new Set(),seenFallbackApplications=new Set();
-const newFallbackDates=["2026-12-29","2026-12-31","2027-01-09","2027-01-15","2027-01-20","2027-02-07"];
+const newFallbackDates=["2026-12-29","2026-12-31","2027-01-09","2027-01-15","2027-01-20","2027-02-07","2026-12-27","2027-01-07","2027-01-27","2027-02-11","2027-02-13"];
 const dates=[...new Set([...adjustmentDates,...newFallbackDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
@@ -650,7 +657,7 @@ for(const day of dates){
 assert.deepEqual(seenAdjustmentApplications,new Set(otherAdjustments.flatMap(r=>r.categories.map(c=>r.id+"|"+c))),"all reviewed adjustment applications appear in real displayed schedules");
 console.log("PASS: all "+seenAdjustmentApplications.size+" non-VOC adjustment applications appear in actual dates");
 const fallbackApplications=new Set([...index.semanticIntegration.rules.values()].flatMap(r=>r.fallback_categories.map(c=>r.id+"|"+c)));
-assert.equal(fallbackApplications.size,11);
+assert.equal(fallbackApplications.size,21);
 assert.deepEqual(seenFallbackApplications,fallbackApplications,"all new fallback applications appear on actual sampled dates");
 console.log("PASS: all "+seenFallbackApplications.size+" new fallback applications appear in actual dates");
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");

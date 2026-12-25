@@ -5,6 +5,7 @@ process.env.TZ='Asia/Tokyo';globalThis.location={href:'https://test.invalid/oz/i
 const start=process.argv[2]??'2026-12-22',end=process.argv[3]??'2027-02-28',file=process.argv[4];const stats={},issues={},vocDisplay={},adjustDisplay={},fallbackDisplay={};let days=0;
 assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&start<=end&&start>='2026-01-02'&&end<='2027-12-31','日付範囲');
 const fields={overall:'timetable',love:'loveTimetable',work:'workTimetable',money:'moneyTimetable'};
+const backgroundFallbacks=new Set(c.semanticIntegration.rules.filter(r=>r.fallback_categories?.length&&r.members.some(m=>/^(residence|retrograde):/.test(m.id))).map(r=>r.id));
 const fallbackCategories=new Map(c.semanticIntegration.rules.filter(r=>r.fallback_categories?.length).map(r=>[r.id,r.fallback_categories]));
 function record(kind,cat,date,sign,f,detail=''){const d=f.periodAdvice;const key=[kind,cat,d.ruleId,d.stars.join('・'),f.quiet??'mixed',detail].join(' / ');const row=issues[key]??={kind,cat,count:0,date,sign,start:f.startTime,end:f.endTime,stars:d.stars,guidance:d.guidance,hint:d.hint,actions:d.actions.map(x=>x.label)};row.count++;}
 for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00');x+=86400000){
@@ -14,6 +15,15 @@ for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00
   for(const b of s.blocks)for(const [sign,f] of b[field].entries()){
    const d=f.periodAdvice;st.raw++;
    const primary=f.allInfluences.find(c=>c.id===d.anchorId);
+   if(backgroundFallbacks.has(d.semanticTrace?.rule_id)){
+    const selected=f.allInfluences.filter(a=>d.influenceIds.includes(a.id));
+    assert.equal(primary?.type,'aspect',date+' aspect must anchor background fallback');
+    assert.equal(selected.length,2,date+' one background only');
+    const bg=selected.find(a=>a!==primary);
+    assert.ok(bg?.background&&['residence','retrograde'].includes(bg.type)&&!bg.linkedTo,date+' reviewed background only');
+    assert.ok(primary.evidence.bodies.includes(bg.evidence.bodies[0]));
+    assert.match(d.guidance,/時期です。この時間は/);
+   }
    if(primary?.type==='voc')assert.ok(d.caution_hint,date+' '+cat+' primary VOC requires both hints');
    const policy=c.semanticProse.integrations[d.semanticTrace?.rule_id]?.caution_policy;
    if(policy)assert.equal(!!d.caution_hint,policy==='split',date+' '+cat+' adjustment presentation policy');
