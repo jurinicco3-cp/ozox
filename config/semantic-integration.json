@@ -2343,6 +2343,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "libra-moon-saturn-responsibility",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "topic": "relationships",
+      "reason": "調整：天秤座の月の調和・公平さへの気持ちと、月と土星のオポジションによる気持ちと引き受けた役割・責任の間の葛藤を合わせる。周りの希望に合わせすぎて自分の希望を後回しにしやすい点を明示し、自分と相手双方の希望を大切にしながら責任や役割を整理する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_saturn:opposition",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、責任や努力を象徴する土星が向かい合う配置です。",
+            "guidance": "自分の気持ちと引き受けている役割との間で迷うかもしれません。",
+            "hint": "今必要なことを確認し、自分のための休憩や時間も予定に入れてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:moon:libra",
+          "basis": {
+            "meaning": "気持ちや安心感を象徴する月が、人との調和や公平さを大切にする天秤座に滞在しています。",
+            "guidance": "人との関係や穏やかな雰囲気に安心感を求める時間です。相手に合わせすぎたり、どちらを選ぶか迷ったりしやすくなるかもしれません。",
+            "hint": "相手に合わせすぎず、自分も穏やかに楽しめる時間を選びましょう。周りとの調和を大切にしながら、自分は何を望んでいるかにも目を向けましょう。"
+          },
+          "anchors": [
+            "emotional-need",
+            "emotional-excess"
+          ]
+        }
+      ]
     }
   ]
 }

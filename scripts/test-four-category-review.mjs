@@ -374,7 +374,7 @@ assert.equal(vocContext.hint_label,"星と上手に付き合うヒント");
 // remains appropriate when the original sources do not have a distinct caution.
 const otherAdjustments=[...index.semanticIntegration.rules.values()].filter(r=>r.mode==="adjust"&&!r.member_ids.includes("voc"));
 let splitAdjustmentApplications=0,combinedAdjustmentApplications=0;
-assert.equal(otherAdjustments.length,20);
+assert.equal(otherAdjustments.length,21);
 for(const r of otherAdjustments){
   const cfg=configs.semanticProse.integrations[r.id];
   for(const c of r.categories){
@@ -404,7 +404,7 @@ for(const r of otherAdjustments){
     }
   }
 }
-assert.equal(splitAdjustmentApplications,49);
+assert.equal(splitAdjustmentApplications,53);
 assert.equal(combinedAdjustmentApplications,3);
 // Confirmed Scorpio Moon + Pluto square: strong features remain visible;
  // positive suggestions and independent caution both survive day/night.
@@ -439,6 +439,23 @@ for(const c of categories){
 assert.deepEqual(synthesized(geminiPlutoIds,"love",false).actions.map(a=>a.id),["conversation","discussion"]);
 assert.deepEqual(synthesized(geminiPlutoIds,"love",true).actions.map(a=>a.id),["self_expression"]);
 assert.match(synthesized(geminiPlutoIds,"overall",false).guidance,/好奇心が高まり.*深い気づき/);
+// Explicitly approved wording: respect one's own intentions as well as
+// others, without hiding the tension of social harmony and responsibility.
+const libraSaturnIds=["moon_saturn:opposition","residence:moon:libra"];
+for(const c of categories){
+  const a=synthesized(libraSaturnIds,c,false),b=synthesized(libraSaturnIds,c,true);
+  assertSameSky(a,b,c+" Libra Moon + Saturn");
+  assert.equal(a.ruleId,"semantic:libra-moon-saturn-responsibility");
+  assert.match(a.guidance,/時間です/);
+  assert.ok(a.caution_hint&&a.hint!==a.caution_hint&&a.actions.length&&b.actions.length);
+  assert.equal(a.semanticTrace.required_conditions.length,3);
+  assert.doesNotMatch(a.hint+a.caution_hint,/延期|中止|自重/);
+}
+assert.equal(synthesized(libraSaturnIds,"overall",false).caution_hint,"周りの期待だけを基準にせず、自分の意思も尊重しましょう。");
+assert.deepEqual(synthesized(libraSaturnIds,"love",false).actions.map(a=>a.id),["discussion"]);
+assert.deepEqual(synthesized(libraSaturnIds,"love",true).actions.map(a=>a.id),["self_expression"]);
+assert.deepEqual(synthesized(libraSaturnIds,"work",false).actions.map(a=>a.id),["coordination","checking","planning"]);
+assert.deepEqual(synthesized(libraSaturnIds,"work",true).actions.map(a=>a.id),["checking","planning"]);
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
 assert.equal(vocPairs.length,7);
 for(const c of categories){
@@ -563,7 +580,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,144);
+assert.equal(applicationsForReview.length,146);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,34);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -752,7 +769,7 @@ for(const day of dates){
 assert.deepEqual(seenAdjustmentApplications,new Set(otherAdjustments.flatMap(r=>r.categories.map(c=>r.id+"|"+c))),"all reviewed adjustment applications appear in real displayed schedules");
 console.log("PASS: all "+seenAdjustmentApplications.size+" non-VOC adjustment applications appear in actual dates");
 const fallbackApplications=new Set([...index.semanticIntegration.rules.values()].flatMap(r=>r.fallback_categories.map(c=>r.id+"|"+c)));
-assert.equal(fallbackApplications.size,29);
+assert.equal(fallbackApplications.size,33);
 assert.deepEqual(seenFallbackApplications,fallbackApplications,"all new fallback applications appear on actual sampled dates");
 console.log("PASS: all "+seenFallbackApplications.size+" new fallback applications appear in actual dates");
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");

@@ -107,7 +107,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,67);
+assert.equal(relationIndex.rules.size,68);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -236,6 +236,26 @@ for(const c of ["overall","work"])assert.equal(plan([plutoTrine,geminiMoon,cand(
 const geminiNoMoney={...geminiMoon,categoryRelevance:{money:0}};
 assert.equal(plan([{...plutoTrine,categoryRelevance:{money:1}},geminiNoMoney],"money").rule_id,"gemini-moon-pluto-curiosity");
 assert.equal(plan([{...plutoTrine,categoryRelevance:{money:0}},geminiNoMoney],"money").rule_id,null);
+// Libra Moon and Saturn opposition retain both roles and the explicit
+// residence condition. They never manufacture a relationship merely from tags.
+const libraMoon=cand("residence:moon:libra"),saturnOpp=cand("moon_saturn:opposition");
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([saturnOpp,libraMoon],category,quiet);
+    assert.equal(p.rule_id,"libra-moon-saturn-responsibility");
+    assert.deepEqual(new Set(p.required_conditions.map(c=>c.facet_or_anchor_id)),new Set(["moon_saturn:opposition#application","residence:moon:libra#application","residence:moon:libra#emotional-excess"]));
+  }
+  assert.equal(plan([libraMoon,saturnOpp],category).rule_id,null);
+  assert.equal(plan([saturnOpp,cand("residence:moon:virgo")],category).rule_id,null);
+  assert.equal(plan([{...saturnOpp,continuityStrength:0.39},libraMoon],category).rule_id,null);
+  assert.equal(plan([saturnOpp,{...libraMoon,linkedTo:saturnOpp.id}],category).rule_id,null);
+  assert.equal(plan([saturnOpp,{...libraMoon,evidence:{...libraMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([saturnOpp,libraMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([saturnOpp,libraMoon,cand("ingress:moon:libra")],category).rule_id,null);
+}
+const libraNoMoney={...libraMoon,categoryRelevance:{money:0}};
+assert.equal(plan([{...saturnOpp,categoryRelevance:{money:1}},libraNoMoney],"money").rule_id,"libra-moon-saturn-responsibility");
+assert.equal(plan([{...saturnOpp,categoryRelevance:{money:0}},libraNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -271,7 +291,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 67 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 68 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
