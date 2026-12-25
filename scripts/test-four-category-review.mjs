@@ -344,6 +344,27 @@ assert.ok(synthesized(reviewedCommunication,"love",false).actions.some(a=>a.id==
 assert.ok(!synthesized(reviewedCommunication,"love",true).actions.some(a=>a.id==="conversation"));
 assert.ok(synthesized(reviewedCommunication,"work",false).actions.some(a=>a.id==="meeting"));
 assert.ok(!synthesized(reviewedCommunication,"work",true).actions.some(a=>a.id==="meeting"));
+// Moon residence is reviewed as a temporary emotional tendency, not a
+// personality label for the user's natal Sun sign. All 48 applications have
+// independent positive suggestions, explicit sourced cautions and quiet fit.
+let moonResidenceChecks=0;
+for(const p of index.semanticProfiles.values()){
+  if(p.placement.kind!=="residence"||p.placement.body!=="moon")continue;
+  assert.ok(p.anchors.some(a=>a.priority==="primary"));
+  assert.ok(p.anchors.some(a=>a.priority==="condition"));
+  const entry=configs.semanticProse.single_overrides[p.id];
+  assert.equal(entry.caution_policy,"split");
+  assert.equal(Object.keys(entry.applications).length,4);
+  for(const c of categories){
+    const a=synthesized([p.id],c,false),b=synthesized([p.id],c,true);
+    assertSameSky(a,b,p.id+" "+c);
+    assert.match(a.guidance,/時間です/);
+    assert.doesNotMatch(a.guidance,/時期/);
+    assert.ok(a.caution_hint&&a.hint!==a.caution_hint&&a.actions.length&&b.actions.length);
+    moonResidenceChecks+=2;
+  }
+}
+assert.equal(moonResidenceChecks,96);
 // VOC kept as context must not lose the original caution or helpful guidance.
 const vocContext=synthesized(["sun_jupiter:trine","voc"],"overall",false);
 assert.match(vocContext.hint,/セルフケア/);
@@ -353,7 +374,7 @@ assert.equal(vocContext.hint_label,"星と上手に付き合うヒント");
 // remains appropriate when the original sources do not have a distinct caution.
 const otherAdjustments=[...index.semanticIntegration.rules.values()].filter(r=>r.mode==="adjust"&&!r.member_ids.includes("voc"));
 let splitAdjustmentApplications=0,combinedAdjustmentApplications=0;
-assert.equal(otherAdjustments.length,17);
+assert.equal(otherAdjustments.length,18);
 for(const r of otherAdjustments){
   const cfg=configs.semanticProse.integrations[r.id];
   for(const c of r.categories){
@@ -383,7 +404,7 @@ for(const r of otherAdjustments){
     }
   }
 }
-assert.equal(splitAdjustmentApplications,39);
+assert.equal(splitAdjustmentApplications,41);
 assert.equal(combinedAdjustmentApplications,3);
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
 assert.equal(vocPairs.length,7);
@@ -509,8 +530,8 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,122);
-assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,35);
+assert.equal(applicationsForReview.length,142);
+assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,34);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
 // a pair-wide category tendency: all use the source placement wording.

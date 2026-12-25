@@ -59,7 +59,7 @@ assert.equal(index.actions.get("reconciliation").label,"仲直り");
 // Semantic-data migration: every source remains intact. Annotated phrases
 // point into the original text; tags and proposed actions never become facts.
 assert.equal(index.semanticProfiles.size,480);
-assert.equal(index.semanticConcepts.size,36);
+assert.equal(index.semanticConcepts.size,60);
 let anchored=0,anchors=0,proposed=0;
 for(const [id,e] of [...index.aspects,...index.states]){
   const p=index.semanticProfiles.get(id);
@@ -97,7 +97,7 @@ for(const [id,e] of [...index.aspects,...index.states]){
     assert.equal(x.principle,(x.kind==="body"?index.planets:index.signs).get(x.id).principle);
   }
 }
-assert.equal(anchored,28);assert.equal(anchors,60);assert.equal(proposed,14);
+assert.equal(anchored,40);assert.equal(anchors,84);assert.equal(proposed,14);
 const semantic=id=>index.semanticProfiles.get(id);
 const sunJupiter=semantic("sun_jupiter:trine"), mercurySagittarius=semantic("residence:mercury:sagittarius");
 assert.ok(sunJupiter.anchors.some(a=>a.concept_id==="accumulated_progress"&&a.priority==="primary"));
@@ -255,7 +255,7 @@ semanticCorrupt(c=>c.semanticAnnotations.entries.push(c.semanticAnnotations.entr
 semanticCorrupt(c=>c.semanticAnnotations.application_candidates[0].basis=["unknown"]);
 semanticCorrupt(c=>c.semanticAnnotations.application_candidates[0].category="money");
 semanticCorrupt(c=>c.semanticAnnotations.application_candidates[0].action_id="contract");
-console.log("PASS: 480 lossless semantic profiles, 28 annotated examples, 60 exact-text anchors, 14 conditional application candidates");
+console.log("PASS: 480 lossless semantic profiles, 40 annotated examples, 84 exact-text anchors, 14 conditional application candidates");
 
 const candidateAction=(id,score)=>({...index.actions.get(id),evidenceIds:["source"],score,conditions:[]});
 const activityPool=[candidateAction("study",2),candidateAction("review",1.9),candidateAction("housework",1.8),candidateAction("hobby",1.7)];

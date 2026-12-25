@@ -185,6 +185,126 @@
       "id": "safe_experiment",
       "label": "安全に試せる工夫",
       "definition": "安全に試せる範囲を選び、使いやすさを確認すること"
+    },
+    {
+      "id": "moon-aries-emotional-need",
+      "label": "月の基本的な心の動き（牡羊座）",
+      "definition": "すぐに行動して気持ちを切り替えたくなる時間です。"
+    },
+    {
+      "id": "moon-aries-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（牡羊座）",
+      "definition": "思うように進まないと気持ちが先走り、いら立ちやすくなるかもしれません。"
+    },
+    {
+      "id": "moon-taurus-emotional-need",
+      "label": "月の基本的な心の動き（牡牛座）",
+      "definition": "慣れた環境や自分のペースに安心感を求める時間です。"
+    },
+    {
+      "id": "moon-taurus-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（牡牛座）",
+      "definition": "急な変更を負担に感じ、慣れた方法にこだわりやすくなるかもしれません。"
+    },
+    {
+      "id": "moon-gemini-emotional-need",
+      "label": "月の基本的な心の動き（双子座）",
+      "definition": "新しい話題や情報に触れて気分を変えたくなる時間です。"
+    },
+    {
+      "id": "moon-gemini-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（双子座）",
+      "definition": "次々と興味が移り、一つのことに気持ちを留めにくくなるかもしれません。"
+    },
+    {
+      "id": "moon-cancer-emotional-need",
+      "label": "月の基本的な心の動き（蟹座）",
+      "definition": "安心できる居場所や身近な人とのつながりを大切にしたい時間です。"
+    },
+    {
+      "id": "moon-cancer-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（蟹座）",
+      "definition": "周りの反応に敏感になり、心配を抱え込みやすくなるかもしれません。"
+    },
+    {
+      "id": "moon-leo-emotional-need",
+      "label": "月の基本的な心の動き（獅子座）",
+      "definition": "好きなことを楽しみ、自分の気持ちを表現したくなる時間です。"
+    },
+    {
+      "id": "moon-leo-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（獅子座）",
+      "definition": "周りからの評価や反応が気になり、思うように認められないと不満を感じやすくなるかもしれません。"
+    },
+    {
+      "id": "moon-virgo-emotional-need",
+      "label": "月の基本的な心の動き（乙女座）",
+      "definition": "細かな点に目が向き、身の回りを整えることで安心したい時間です。"
+    },
+    {
+      "id": "moon-virgo-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（乙女座）",
+      "definition": "小さな不備や欠点が気になり、完璧に整えたくなるかもしれません。"
+    },
+    {
+      "id": "moon-libra-emotional-need",
+      "label": "月の基本的な心の動き（天秤座）",
+      "definition": "人との関係や穏やかな雰囲気に安心感を求める時間です。"
+    },
+    {
+      "id": "moon-libra-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（天秤座）",
+      "definition": "相手に合わせすぎたり、どちらを選ぶか迷ったりしやすくなるかもしれません。"
+    },
+    {
+      "id": "moon-scorpio-emotional-need",
+      "label": "月の基本的な心の動き（蠍座）",
+      "definition": "心に引っかかることや一つの関心事に深く向き合いたい時間です。"
+    },
+    {
+      "id": "moon-scorpio-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（蠍座）",
+      "definition": "気持ちが強くなり、疑いやこだわりを手放しにくくなるかもしれません。"
+    },
+    {
+      "id": "moon-sagittarius-emotional-need",
+      "label": "月の基本的な心の動き（射手座）",
+      "definition": "新しい経験や広い世界に触れ、気分を自由にしたい時間です。"
+    },
+    {
+      "id": "moon-sagittarius-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（射手座）",
+      "definition": "楽しみが先に立ち、実際に使える時間や条件を見落としやすくなるかもしれません。"
+    },
+    {
+      "id": "moon-capricorn-emotional-need",
+      "label": "月の基本的な心の動き（山羊座）",
+      "definition": "やるべきことを着実に進め、達成感を得たい時間です。"
+    },
+    {
+      "id": "moon-capricorn-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（山羊座）",
+      "definition": "責任や成果を優先して、気持ちの余裕を失うこともありそうです。"
+    },
+    {
+      "id": "moon-aquarius-emotional-need",
+      "label": "月の基本的な心の動き（水瓶座）",
+      "definition": "自分らしい自由な過ごし方や新しい発想に気持ちが向く時間です。"
+    },
+    {
+      "id": "moon-aquarius-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（水瓶座）",
+      "definition": "自分の考えにこだわり、周りとの気持ちの違いを見落とすこともありそうです。"
+    },
+    {
+      "id": "moon-pisces-emotional-need",
+      "label": "月の基本的な心の動き（魚座）",
+      "definition": "周りの雰囲気や作品の世界に心が動き、想像が広がる時間です。"
+    },
+    {
+      "id": "moon-pisces-emotional-excess",
+      "label": "月の心の動きが強まった場合の難しさ（魚座）",
+      "definition": "人の気持ちに引き込まれたり、自分の想像と実際の状況を混同したりしやすくなるかもしれません。"
     }
   ],
   "entries": [
@@ -745,6 +865,234 @@
           "field": "guidance",
           "quote": "気持ちや予定を切り替えるきっかけ",
           "priority": "primary"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:aries",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-aries-emotional-need",
+          "field": "guidance",
+          "quote": "すぐに行動して気持ちを切り替えたくなる時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-aries-emotional-excess",
+          "field": "guidance",
+          "quote": "思うように進まないと気持ちが先走り、いら立ちやすくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:taurus",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-taurus-emotional-need",
+          "field": "guidance",
+          "quote": "慣れた環境や自分のペースに安心感を求める時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-taurus-emotional-excess",
+          "field": "guidance",
+          "quote": "急な変更を負担に感じ、慣れた方法にこだわりやすくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:gemini",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-gemini-emotional-need",
+          "field": "guidance",
+          "quote": "新しい話題や情報に触れて気分を変えたくなる時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-gemini-emotional-excess",
+          "field": "guidance",
+          "quote": "次々と興味が移り、一つのことに気持ちを留めにくくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:cancer",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-cancer-emotional-need",
+          "field": "guidance",
+          "quote": "安心できる居場所や身近な人とのつながりを大切にしたい時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-cancer-emotional-excess",
+          "field": "guidance",
+          "quote": "周りの反応に敏感になり、心配を抱え込みやすくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:leo",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-leo-emotional-need",
+          "field": "guidance",
+          "quote": "好きなことを楽しみ、自分の気持ちを表現したくなる時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-leo-emotional-excess",
+          "field": "guidance",
+          "quote": "周りからの評価や反応が気になり、思うように認められないと不満を感じやすくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:virgo",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-virgo-emotional-need",
+          "field": "guidance",
+          "quote": "細かな点に目が向き、身の回りを整えることで安心したい時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-virgo-emotional-excess",
+          "field": "guidance",
+          "quote": "小さな不備や欠点が気になり、完璧に整えたくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:libra",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-libra-emotional-need",
+          "field": "guidance",
+          "quote": "人との関係や穏やかな雰囲気に安心感を求める時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-libra-emotional-excess",
+          "field": "guidance",
+          "quote": "相手に合わせすぎたり、どちらを選ぶか迷ったりしやすくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:scorpio",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-scorpio-emotional-need",
+          "field": "guidance",
+          "quote": "心に引っかかることや一つの関心事に深く向き合いたい時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-scorpio-emotional-excess",
+          "field": "guidance",
+          "quote": "気持ちが強くなり、疑いやこだわりを手放しにくくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:sagittarius",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-sagittarius-emotional-need",
+          "field": "guidance",
+          "quote": "新しい経験や広い世界に触れ、気分を自由にしたい時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-sagittarius-emotional-excess",
+          "field": "guidance",
+          "quote": "楽しみが先に立ち、実際に使える時間や条件を見落としやすくなるかもしれません。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:capricorn",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-capricorn-emotional-need",
+          "field": "guidance",
+          "quote": "やるべきことを着実に進め、達成感を得たい時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-capricorn-emotional-excess",
+          "field": "guidance",
+          "quote": "責任や成果を優先して、気持ちの余裕を失うこともありそうです。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:aquarius",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-aquarius-emotional-need",
+          "field": "guidance",
+          "quote": "自分らしい自由な過ごし方や新しい発想に気持ちが向く時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-aquarius-emotional-excess",
+          "field": "guidance",
+          "quote": "自分の考えにこだわり、周りとの気持ちの違いを見落とすこともありそうです。",
+          "priority": "condition"
+        }
+      ]
+    },
+    {
+      "id": "residence:moon:pisces",
+      "anchors": [
+        {
+          "id": "emotional-need",
+          "concept": "moon-pisces-emotional-need",
+          "field": "guidance",
+          "quote": "周りの雰囲気や作品の世界に心が動き、想像が広がる時間です。",
+          "priority": "primary"
+        },
+        {
+          "id": "emotional-excess",
+          "concept": "moon-pisces-emotional-excess",
+          "field": "guidance",
+          "quote": "人の気持ちに引き込まれたり、自分の想像と実際の状況を混同したりしやすくなるかもしれません。",
+          "priority": "condition"
         }
       ]
     }
