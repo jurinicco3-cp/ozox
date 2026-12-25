@@ -276,8 +276,16 @@ function verify(f,plan,advice,category){
     assert.deepEqual(advice.semanticTrace.caution.condition_ids,plan.required_conditions);
     assert.deepEqual(advice.semanticTrace.caution.source_ids,[...new Set(plan.required_conditions.map(c=>c.source_id))]);
     const primary=plan.sources[0],v=f.quiet?"quiet":"day";
-    const expected=plan.rule_id?configs.semanticProse.integrations[plan.rule_id].applications[category][v].caution:
+    const review=configs.semanticProse.context_overrides?.find(r=>r.id===advice.semanticTrace.context_review_id);
+    const expected=review?review.applications[category][v].caution:plan.rule_id?configs.semanticProse.integrations[plan.rule_id].applications[category][v].caution:
       configs.semanticProse.single_overrides[primary.interpretationId].applications[category][v].caution;
+    if(review){
+      const bundle=review.applications[category][v];
+      assert.equal(plan.rule_id,null);
+      assert.deepEqual(plan.sources.map(s=>s.interpretationId).sort(),[review.base_id,review.event_id].sort());
+      assert.equal(advice.hint,bundle.hint);assert.equal(advice.caution_hint,bundle.caution);
+      assert.deepEqual(advice.actions.map(a=>a.id),bundle.actions);
+    }
     assert.ok(expected&&advice.caution_hint.startsWith(expected));
   }else if(plan.required_conditions.length)assert.equal(advice.hint_label,"星と上手に付き合うヒント");
   assert.ok(advice.actions.length<=4);
@@ -1111,7 +1119,7 @@ invalid(d=>d.single_overrides["moon_venus:trine"].applications.love.quiet.guidan
 const adjustmentDates=["2027-10-22","2026-02-15","2026-12-24","2026-06-06","2026-09-20","2027-10-19","2027-04-15","2027-09-15"];
 const seenAdjustmentApplications=new Set(),seenFallbackApplications=new Set();
 const newFallbackDates=["2027-01-04","2027-01-31","2027-02-28","2026-12-28","2027-01-25","2027-02-21","2027-01-02","2026-12-29","2026-12-31","2027-01-09","2027-01-15","2027-01-20","2027-02-07","2026-12-27","2027-01-07","2027-01-27","2027-02-11","2027-02-13"];
-const dates=[...new Set([...adjustmentDates,...newFallbackDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
+const dates=[...new Set(["2027-02-10",...adjustmentDates,...newFallbackDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0;
 const love=compileLoveEntries(configs,index),work=compileWorkEntries(configs,index),money=compileMoneyEntries(configs,index);
 const reviewExamples={};

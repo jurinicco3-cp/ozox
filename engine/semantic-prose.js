@@ -374,15 +374,18 @@ export function renderSemanticAdvice(fortune,plan,index){
     singleGuidance(primary.profile,plan.category,index,app,variant);
   const contextGuidance=contexts.map(({s,a})=>({s,g:singleGuidance(s.profile,plan.category,index,a,variant)}));
   const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
+  // Match the two reviewed placements in either primary/context order.
+  // The point event must actually occur inside the interval, and both
+  // placements must still carry their required conditions in the plan.
   const reviewedContext=!integrated&&active.length===1&&context.length===1&&
-    context[0].candidate.evidence.event?.exactTime&&primary.candidate.evidence.interval&&
-    compatibleTime(primary.candidate,context[0].candidate)&&
-    plan.required_conditions.some(c=>c.source_id===primary.id)&&
-    plan.required_conditions.some(c=>c.source_id===context[0].id)?
-    index.semanticProse.contextOverrides.find(r=>r.base_id===primary.interpretationId&&
-      r.event_id===context[0].interpretationId&&r.applications[plan.category]):null;
+    visible.every(s=>plan.required_conditions.some(c=>c.source_id===s.id))?
+    index.semanticProse.contextOverrides.find(r=>{
+      const base=visible.find(s=>s.interpretationId===r.base_id),event=visible.find(s=>s.interpretationId===r.event_id);
+      return r.applications[plan.category]&&base?.candidate.evidence.interval&&
+        event?.candidate.evidence.event?.exactTime&&compatibleTime(base.candidate,event.candidate);
+    }):null;
   const reviewedApp=reviewedContext?.applications[plan.category][variant];
-  const separated=!!app.caution;
+  const separated=!!(reviewedApp?.caution??app.caution);
   const contextIsCaution=({s})=>s.attention||s.condition_ids.length>0;
   const hint=reviewedApp?.hint??join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)||c.a.caution)
     .map(({a})=>"また、"+(separated?a.hint:join([a.hint,a.caution])))]);
