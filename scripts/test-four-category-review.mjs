@@ -324,6 +324,26 @@ for(const id of approvedBackgroundRules){
   }
 }
 assert.equal(timeWordingChecks,20);
+// Mercury retrograde: interpretation stays intact, but reviewing something
+// is a means to a constructive action, not a reason to stop daily activities.
+for(const category of categories){
+  const a=synthesized(["retrograde:mercury"],category,false),b=synthesized(["retrograde:mercury"],category,true);
+  assertSameSky(a,b,category+" mercury retrograde");
+  assert.ok(a.caution_hint&&a.caution_hint===b.caution_hint);
+  assert.equal(a.hint_label,"星の力を活かすヒント");
+  assert.match(a.guidance,/時間です/);
+  assert.doesNotMatch(a.guidance,/時期/);
+  assert.doesNotMatch(a.hint+a.caution_hint,/延期|控え|中止|自重/);
+}
+assert.deepEqual(synthesized(["retrograde:mercury"],"love",false).actions.map(a=>a.id),["reflection","conversation","line"]);
+assert.deepEqual(synthesized(["retrograde:mercury"],"love",true).actions.map(a=>a.id),["reflection","self_expression"]);
+assert.deepEqual(synthesized(["retrograde:mercury"],"work",false).actions.map(a=>a.id),["materials","proposal","meeting"]);
+assert.deepEqual(synthesized(["retrograde:mercury"],"work",true).actions.map(a=>a.id),["materials"]);
+const reviewedCommunication=["moon_mercury:square","retrograde:mercury"];
+assert.ok(synthesized(reviewedCommunication,"love",false).actions.some(a=>a.id==="conversation"));
+assert.ok(!synthesized(reviewedCommunication,"love",true).actions.some(a=>a.id==="conversation"));
+assert.ok(synthesized(reviewedCommunication,"work",false).actions.some(a=>a.id==="meeting"));
+assert.ok(!synthesized(reviewedCommunication,"work",true).actions.some(a=>a.id==="meeting"));
 // VOC kept as context must not lose the original caution or helpful guidance.
 const vocContext=synthesized(["sun_jupiter:trine","voc"],"overall",false);
 assert.match(vocContext.hint,/セルフケア/);
@@ -489,7 +509,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,118);
+assert.equal(applicationsForReview.length,122);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,35);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -513,6 +533,11 @@ invalid(d=>delete d.integrations["initiative-responsibility-pressure"].applicati
 invalid(d=>d.integrations["initiative-responsibility-pressure"].applications.overall.quiet.caution+="別の注意");
 invalid(d=>d.integrations["life-method-change"].applications.money.day.caution="不要な注意");
 invalid(d=>d.integrations["growth-curiosity"].caution_policy="split");
+invalid(d=>delete d.single_overrides["retrograde:mercury"].applications.overall.quiet.caution);
+invalid(d=>d.single_overrides["retrograde:mercury"].applications.overall.quiet.caution+="別の注意");
+invalid(d=>delete d.single_overrides["retrograde:mercury"].applications.money);
+invalid(d=>d.single_overrides["retrograde:mercury"].caution_policy="unknown");
+invalid(d=>d.single_overrides["sun_mercury:conjunction"].caution_policy="split");
 invalid(d=>delete d.single_overrides.voc.applications.overall.quiet.caution);
 invalid(d=>d.single_overrides.voc.applications.overall.quiet.caution+="別の注意");
 invalid(d=>delete d.integrations["voc-express-thoughts"].applications.work.quiet.caution);

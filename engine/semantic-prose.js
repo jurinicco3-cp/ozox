@@ -126,9 +126,15 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     const p=profiles.get(id);
     if(!p||v.basis?.guidance!==p.facets.tendency.text||v.basis?.hint!==p.facets.application.text||
       !v.applications||!Object.keys(v.applications).length)fail("個別応用の元文変更 "+id);
+    // A single source with an explicitly reviewed independent caution may
+    // also show constructive action separately, not just VOC. Do not
+    // synthesize a caution for an unreviewed or positive-only source.
+    const needsAttention=p.attention.required||p.anchors.some(x=>x.priority==="condition");
+    if(v.caution_policy!==undefined&&(v.caution_policy!=="split"||!needsAttention))fail("個別応用の注意点の表示方針 "+id);
+    if(v.caution_policy==="split"&&Object.keys(v.applications).length!==categories.length)fail("個別応用の注意点のカテゴリー "+id);
     for(const [category,a] of Object.entries(v.applications)){
       if(!categories.includes(category))fail("カテゴリー "+category);
-      checkApplication(a,category,id+":"+category,!p.attention.required&&!p.anchors.some(x=>x.priority==="condition"),id==="voc"?"required":"none");
+      checkApplication(a,category,id+":"+category,!needsAttention,id==="voc"||v.caution_policy==="split"?"required":"none");
     }
     overrides.set(id,v.applications);
   }
