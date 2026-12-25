@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,73);
+assert.equal(relationIndex.rules.size,74);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -361,6 +361,25 @@ for(const category of ["overall","love","money","work"]){
 }
 assert.equal(plan([{...jupiterSquare,categoryRelevance:{money:1}},noMoneyMoon],"money").rule_id,"scorpio-moon-jupiter-expansion");
 assert.equal(plan([{...jupiterSquare,categoryRelevance:{money:0}},noMoneyMoon],"money").rule_id,null);
+// Leo Moon + Mercury opposition: self-expression and feelings versus thought.
+const mercuryOpp=cand("moon_mercury:opposition"),leoMoon=cand("residence:moon:leo");
+const leoNoMoney={...leoMoon,categoryRelevance:{money:0}};
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([mercuryOpp,leoMoon],category,quiet);
+    assert.equal(p.rule_id,"leo-moon-mercury-expression");
+    assert.deepEqual(new Set(p.required_conditions.map(c=>c.facet_or_anchor_id)),new Set(["moon_mercury:opposition#application","residence:moon:leo#emotional-excess"]));
+  }
+  assert.equal(plan([leoMoon,mercuryOpp],category).rule_id,null);
+  assert.equal(plan([mercuryOpp,cand("residence:moon:libra")],category).rule_id,null);
+  assert.equal(plan([{...mercuryOpp,continuityStrength:0.39},leoMoon],category).rule_id,null);
+  assert.equal(plan([mercuryOpp,{...leoMoon,linkedTo:mercuryOpp.id}],category).rule_id,null);
+  assert.equal(plan([mercuryOpp,{...leoMoon,evidence:{...leoMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([mercuryOpp,leoMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([mercuryOpp,leoMoon,cand("ingress:moon:leo")],category).rule_id,null);
+}
+assert.equal(plan([{...mercuryOpp,categoryRelevance:{money:1}},leoNoMoney],"money").rule_id,"leo-moon-mercury-expression");
+assert.equal(plan([{...mercuryOpp,categoryRelevance:{money:0}},leoNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -396,7 +415,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 73 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 74 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

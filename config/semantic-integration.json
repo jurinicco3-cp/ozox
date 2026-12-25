@@ -2595,6 +2595,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "leo-moon-mercury-expression",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "調整：獅子座の月が示す自分らしい表現と周囲からの評価を気にする傾向に、月と水星のオポジションが示す感情と思考のすれ違いを重ねる。自分の気持ちや考えを表現し、相手の事情や自分の期待、実際の事実と条件を確かめながら表現を活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_mercury:opposition",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、考えや会話を象徴する水星が向かい合う配置です。",
+            "guidance": "頭で納得していても気持ちが違う方向に向くかもしれません。",
+            "hint": "どう思うかと、実際に何が起きているかを分けて考えてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:moon:leo",
+          "basis": {
+            "meaning": "気持ちや安心感を象徴する月が、自分らしい表現を大切にする獅子座に滞在しています。",
+            "guidance": "好きなことを楽しみ、自分の気持ちを表現したくなる時間です。周りからの評価や反応が気になり、思うように認められないと不満を感じやすくなるかもしれません。",
+            "hint": "楽しみながら作れることや、自分の好きな表現に時間を使ってみましょう。周りの反応が気になったら、自分が何を楽しめたかにも目を向けましょう。"
+          },
+          "anchors": [
+            "emotional-need",
+            "emotional-excess"
+          ]
+        }
+      ]
     }
   ]
 }
