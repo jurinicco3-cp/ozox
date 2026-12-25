@@ -2469,6 +2469,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sagittarius-moon-pluto-perspective",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "補完：射手座の月の新しい経験・広い視野への欲求に、月と冥王星のセクスタイルの気持ちを整理するきっかけを重ねる。新しい経験を通じてこれまでの悩みや考え方を前向きに捉え直し、楽しみが先に立って現実の条件を見落としやすい射手座の月の注意だけを残す。調和するセクスタイルそのものに新たな難しさを加えない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_pluto:sextile",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "引っかかっていた気持ちを整理するきっかけが見つかりそうです。",
+            "hint": "思い出の品や記録を見直したり、気持ちを書き留めたりしてみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:moon:sagittarius",
+          "basis": {
+            "meaning": "気持ちや安心感を象徴する月が、学びや新しい経験を大切にする射手座に滞在しています。",
+            "guidance": "新しい経験や広い世界に触れ、気分を自由にしたい時間です。楽しみが先に立ち、実際に使える時間や条件を見落としやすくなるかもしれません。",
+            "hint": "普段は選ばない読み物や趣味など、手軽に楽しめるものを試してみましょう。楽しみたいことが増えたら、時間や体力に合わせて予定を選びましょう。"
+          },
+          "anchors": [
+            "emotional-need",
+            "emotional-excess"
+          ]
+        }
+      ]
     }
   ]
 }

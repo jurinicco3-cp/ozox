@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,70);
+assert.equal(relationIndex.rules.size,71);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -306,6 +306,25 @@ for(const category of ["overall","love","money","work"]){
 const virgoNoMoney={...virgoMoon,categoryRelevance:{money:0}};
 assert.equal(plan([{...marsConj,categoryRelevance:{money:1}},virgoNoMoney],"money").rule_id,"virgo-moon-mars-improvement");
 assert.equal(plan([{...marsConj,categoryRelevance:{money:0}},virgoNoMoney],"money").rule_id,null);
+// Sagittarius Moon + Pluto sextile: new experiences and a wider perspective.
+const sagMoon=cand("residence:moon:sagittarius"),plutoSextile=cand("moon_pluto:sextile");
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([plutoSextile,sagMoon],category,quiet);
+    assert.equal(p.rule_id,"sagittarius-moon-pluto-perspective");
+    assert.deepEqual(p.required_conditions,[{source_id:sagMoon.id,facet_or_anchor_id:"residence:moon:sagittarius#emotional-excess"}]);
+  }
+  assert.equal(plan([sagMoon,plutoSextile],category).rule_id,null);
+  assert.equal(plan([plutoSextile,cand("residence:moon:libra")],category).rule_id,null);
+  assert.equal(plan([{...plutoSextile,continuityStrength:0.39},sagMoon],category).rule_id,null);
+  assert.equal(plan([plutoSextile,{...sagMoon,linkedTo:plutoSextile.id}],category).rule_id,null);
+  assert.equal(plan([plutoSextile,{...sagMoon,evidence:{...sagMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([plutoSextile,sagMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([plutoSextile,sagMoon,cand("ingress:moon:sagittarius")],category).rule_id,null);
+}
+const sagNoMoney={...sagMoon,categoryRelevance:{money:0}};
+assert.equal(plan([{...plutoSextile,categoryRelevance:{money:1}},sagNoMoney],"money").rule_id,"sagittarius-moon-pluto-perspective");
+assert.equal(plan([{...plutoSextile,categoryRelevance:{money:0}},sagNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -341,7 +360,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 70 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 71 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
