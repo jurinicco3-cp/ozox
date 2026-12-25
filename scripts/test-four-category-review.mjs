@@ -308,6 +308,22 @@ for(const r of index.semanticIntegration.rules.values())for(const category of r.
   assert.equal(day.ruleId,r.mode==="separate"?"semantic:single":"semantic:"+r.id);
   combinations+=2;
 }
+// Time-slot forecasts use the same time frame for both source tendencies.
+// Preserve the astronomical background explanation and spell out the
+// user's explicitly approved work-category text.
+const approvedBackgroundRules=["thoughts-into-practical-steps","focused-small-improvements","review-before-concluding","new-ideas-and-realistic-evidence","lasting-enjoyment-within-limits"];
+let timeWordingChecks=0;
+for(const id of approvedBackgroundRules){
+  const r=index.semanticIntegration.rules.get(id);
+  for(const category of r.categories)for(const quiet of [false,true]){
+    const a=synthesized(r.member_ids,category,quiet);
+    assert.match(a.guidance,/時間です。この時間は/);
+    assert.doesNotMatch(a.guidance,/時期/);
+    if(id==="review-before-concluding"&&category==="work")assert.equal(a.guidance,"これまでの連絡や情報の扱い方を見直したい時間です。この時間は意見を早く伝えたい気持ちと、相手の意見を聞く必要との間で迷うかもしれません。");
+    timeWordingChecks++;
+  }
+}
+assert.equal(timeWordingChecks,20);
 // VOC kept as context must not lose the original caution or helpful guidance.
 const vocContext=synthesized(["sun_jupiter:trine","voc"],"overall",false);
 assert.match(vocContext.hint,/セルフケア/);

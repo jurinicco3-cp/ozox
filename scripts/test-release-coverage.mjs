@@ -22,7 +22,8 @@ for(let x=Date.parse(start+'T00:00:00+09:00');x<=Date.parse(end+'T00:00:00+09:00
     const bg=selected.find(a=>a!==primary);
     assert.ok(bg?.background&&['residence','retrograde'].includes(bg.type)&&!bg.linkedTo,date+' reviewed background only');
     assert.ok(primary.evidence.bodies.includes(bg.evidence.bodies[0]));
-    assert.match(d.guidance,/時期です。この時間は/);
+    assert.match(d.guidance,/時間です。この時間は/);
+    assert.doesNotMatch(d.guidance,/時期/);
    }
    if(primary?.type==='voc')assert.ok(d.caution_hint,date+' '+cat+' primary VOC requires both hints');
    const policy=c.semanticProse.integrations[d.semanticTrace?.rule_id]?.caution_policy;
