@@ -71,7 +71,9 @@ export function buildSemanticPlan(fortune,category,index){
   // Prioritize an explicit adjustment of conflicting tendencies, then an
   // explicitly reviewed fuller combination, then the existing selection.
   // Never transitively merge separate pair rules.
-  eligible.sort((a,b)=>Number(a.fallback)-Number(b.fallback)||Number(a.backgroundFallback)-Number(b.backgroundFallback)||(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
+  // A newly reviewed VOC single-only pair must not supersede even an
+  // already eligible fallback rule; fill only periods previously single.
+  eligible.sort((a,b)=>Number(a.rule.voc_single_only)-Number(b.rule.voc_single_only)||Number(a.fallback)-Number(b.fallback)||Number(a.backgroundFallback)-Number(b.backgroundFallback)||(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
     b.members.length-a.members.length||b.relevance-a.relevance||b.legacyOverlap-a.legacyOverlap||byId(a.rule,b.rule));
   const chosen=eligible[0];
   const sources=[source(primary,index,"primary"),...(chosen?.members??[]).filter(c=>c.id!==primary.id).map(c=>source(c,index,"integrated"))];

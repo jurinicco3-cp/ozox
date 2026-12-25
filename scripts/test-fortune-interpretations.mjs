@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,75);
+assert.equal(relationIndex.rules.size,77);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -402,6 +402,22 @@ assert.equal(plan([{...saturnSquare,categoryRelevance:{money:0}},cancerNoMoney],
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
+const vjt=cand("venus_jupiter:trine"),vjs=cand("venus_jupiter:square");
+for(const [companion,rule] of [[vjt,"voc-venus-jupiter-enjoyment"],[vjs,"voc-venus-jupiter-budget"]]){
+  const p=plan([voc,companion],"money");
+  assert.equal(p.rule_id,rule);
+  assert.equal(plan([voc,companion],"love").rule_id,null);
+  assert.equal(plan([voc,{...companion,categoryRelevance:{money:0}}],"money").rule_id,null);
+  assert.equal(plan([voc,{...companion,continuityStrength:0.39}],"money").rule_id,null);
+  assert.equal(plan([voc,{...companion,linkedTo:voc.id}],"money").rule_id,null);
+  assert.equal(plan([voc,{...companion,evidence:{...companion.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],"money").rule_id,null);
+  assert.equal(plan([voc,companion,care],"money").rule_id,"voc-care-and-trust");
+  assert.equal(plan([voc,companion,{...friendly,continuityStrength:0.5}],"money").rule_id,"voc-friendly-exchange");
+  assert.equal(plan([voc,companion,cand("ingress:moon:aries")],"money").rule_id,null);
+  assert.equal(plan([companion,voc],"money").rule_id,null);
+  assert.deepEqual(new Set(p.required_conditions.map(c=>c.source_id)),new Set(companion===vjs?[voc.id,vjs.id]:[voc.id]));
+}
+assert.equal(plan([voc,cand("mercury_mars:opposition")],"money").rule_id,null);
 const ingress=cand("ingress:moon:aries");
 const vocEnd=cand("voc_end",{linkedTo:ingress.id});
 const transition=plan([ingress,vocEnd,cand("residence:moon:aries",{linkedTo:ingress.id})]);
@@ -422,6 +438,12 @@ invalidRelation(d=>d.rules[0].shared_concepts=["unknown"]);
 invalidRelation(d=>d.rules[2].mode="complement");
 invalidRelation(d=>d.rules.push({...d.rules[0],id:"duplicate"}));
 invalidRelation(d=>d.policy.transitive_merge=true);
+invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-venus-jupiter-budget").voc_companion_attention_reviewed);
+invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-venus-jupiter-budget").fallback_categories);
+invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-venus-jupiter-budget").voc_single_only);
+invalidRelation(d=>d.rules.find(r=>r.id==="voc-venus-jupiter-enjoyment").voc_companion_attention_reviewed=true);
+invalidRelation(d=>d.rules.find(r=>r.id==="growth-curiosity").voc_companion_attention_reviewed=true);
+
 invalidRelation(d=>d.rules.find(r=>r.id==="express-and-act-on-intentions").fallback_categories=["invalid"]);
 invalidRelation(d=>d.rules.find(r=>r.id==="express-and-act-on-intentions").fallback_categories=["overall","overall"]);
 invalidRelation(d=>d.rules.find(r=>r.mode==="separate").fallback_categories=["overall"]);
@@ -434,7 +456,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 75 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 77 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

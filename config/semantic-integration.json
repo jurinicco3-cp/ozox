@@ -2682,6 +2682,81 @@
           ]
         }
       ]
+    },
+    {
+      "id": "voc-venus-jupiter-enjoyment",
+      "mode": "adjust",
+      "categories": [
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "喜びや満足を味わう金星・木星の調和を、無理のない予算で楽しむことに活かす。VOCの金額や条件の確認を別に残し、普段の行動を止めない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_jupiter:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "日常の楽しみをゆったり味わい、人と心地よく関われそうです。",
+            "hint": "好きな料理や趣味を楽しんだり、親しい人と喜びを分かち合ったりしてみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "money"
+      ],
+      "voc_single_only": true
+    },
+    {
+      "id": "voc-venus-jupiter-budget",
+      "mode": "adjust",
+      "categories": [
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "欲しいものや楽しみの広がりによる使い過ぎへの注意と、VOCの金額・条件の確認を両方保持する。欲求を否定せず予算内で選ぶ具体的な行動を提案する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_jupiter:square",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星がぶつかり合う配置です。",
+            "guidance": "欲しいものや楽しみたいことが増え、使う時間やお金が膨らみやすいかもしれません。",
+            "hint": "予算や予定を確かめながら、本当に楽しみたいものを選びましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "money"
+      ],
+      "voc_companion_attention_reviewed": true,
+      "voc_single_only": true
     }
   ]
 }

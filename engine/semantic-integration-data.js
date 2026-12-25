@@ -39,9 +39,20 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
     if(!uniqueList(ids))fail("解釈重複 "+r.id);
     // VOC can be paired only with an explicitly reviewed, non-lunar aspect.
     // Neither a background planet nor an exact milestone is inferred here.
+    const vocCompanion=ids.includes("voc")&&members.find(p=>p.id!=="voc");
+    const companionAttention=!!vocCompanion&&(vocCompanion.attention.required||vocCompanion.anchors.some(a=>a.priority==="condition"));
+    // A companion carrying its own caution needs an explicit per-rule review.
+    // It may only fill an unintegrated category; both sources' condition IDs
+    // are retained by the plan and the prose compiler requires separate caution.
+    if(r.voc_single_only!==undefined&&(r.voc_single_only!==true||!vocCompanion||
+      r.categories.some(c=>!fallbackCategories.includes(c))))fail("VOC単独の補完 "+r.id);
+    if(r.voc_companion_attention_reviewed!==undefined&&
+      (r.voc_companion_attention_reviewed!==true||!companionAttention||
+        r.voc_single_only!==true))fail("VOCの個別注意レビュー "+r.id);
     if(ids.includes("voc")&&(r.mode!=="adjust"||members.length!==2||
       members.filter(p=>p.id!=="voc").some(p=>p.placement.kind!=="aspect"||
-        p.placement.bodies.includes("moon")||p.attention.required||p.anchors.some(a=>a.priority==="condition"))))fail("VOCの組み合わせ "+r.id);
+        p.placement.bodies.includes("moon"))||
+      (companionAttention&&r.voc_companion_attention_reviewed!==true)))fail("VOCの組み合わせ "+r.id);
     const caution=members.some(p=>p.attention.required||p.anchors.some(a=>a.priority==="condition"));
     if((caution&&!["adjust","separate"].includes(r.mode))||(!caution&&r.mode==="adjust"))fail("注意条件 "+r.id);
     if(r.mode!=="common"&&r.shared_concepts.length)fail("共通概念は共通ルールのみ "+r.id);
@@ -51,7 +62,7 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
       if(seen.has(key))fail("組み合わせ重複 "+key);
       seen.add(key);
     }
-    const rule={id:r.id,mode:r.mode,categories:[...r.categories],fallback_categories:[...fallbackCategories],topic:r.topic,reason:r.reason,shared_concepts:[...r.shared_concepts],member_ids:ids};
+    const rule={id:r.id,mode:r.mode,categories:[...r.categories],fallback_categories:[...fallbackCategories],topic:r.topic,reason:r.reason,shared_concepts:[...r.shared_concepts],member_ids:ids,voc_single_only:r.voc_single_only===true};
     rules.set(rule.id,rule);
     for(const id of ids){
       if(!byProfile.has(id))byProfile.set(id,[]);
