@@ -107,7 +107,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,65);
+assert.equal(relationIndex.rules.size,66);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -188,6 +188,32 @@ assert.equal(recheck.rule_id,"review-before-concluding");
 assert.equal(recheck.required_conditions.length,2);
 assert.equal(plan([{...mercMars,continuityStrength:0.39},mercRetro],"work").rule_id,null);
 assert.equal(plan([mercMars,{...mercRetro,linkedTo:mercMars.id}],"work").rule_id,null);
+// First explicitly reviewed lunar residence + lunar aspect: only the
+// actual active, relevant residence supports an already-selected aspect.
+const scorpioMoon=cand("residence:moon:scorpio"),plutoSquare=cand("moon_pluto:square");
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([plutoSquare,scorpioMoon],category,quiet);
+    assert.equal(p.rule_id,"scorpio-moon-pluto-depth");
+    assert.ok(p.required_conditions.some(x=>x.facet_or_anchor_id==="moon_pluto:square#application"));
+    assert.ok(p.required_conditions.some(x=>x.facet_or_anchor_id==="residence:moon:scorpio#emotional-excess"));
+  }
+  assert.equal(plan([scorpioMoon,plutoSquare],category).rule_id,null);
+  assert.equal(plan([plutoSquare],category).rule_id,null);
+  assert.equal(plan([plutoSquare,cand("residence:moon:libra")],category).rule_id,null);
+  assert.equal(plan([plutoSquare,{...scorpioMoon,linkedTo:plutoSquare.id}],category).rule_id,null);
+  assert.equal(plan([{...plutoSquare,continuityStrength:0.39},scorpioMoon],category).rule_id,null);
+  assert.equal(plan([plutoSquare,{...scorpioMoon,categoryRelevance:{[category]:0}}],category).rule_id,null);
+  assert.equal(plan([plutoSquare,{...scorpioMoon,evidence:{...scorpioMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([plutoSquare,scorpioMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([plutoSquare,scorpioMoon,cand("ingress:moon:scorpio")],category).rule_id,null);
+}
+// A lunar residence qualifies the Moon in a category-relevant aspect;
+// it may contextualize money even without a standalone lunar money weight.
+const noMoneyMoon={...scorpioMoon,categoryRelevance:{money:0}};
+assert.equal(plan([{...plutoSquare,categoryRelevance:{money:1}},noMoneyMoon],"money").rule_id,"scorpio-moon-pluto-depth");
+assert.equal(plan([{...plutoSquare,categoryRelevance:{money:0}},noMoneyMoon],"money").rule_id,null);
+assert.equal(plan([{...express,categoryRelevance:{work:1}},{...capMercury,categoryRelevance:{work:0}}],"work").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -223,7 +249,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 65 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 66 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

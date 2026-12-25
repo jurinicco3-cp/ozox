@@ -45,8 +45,17 @@ export function buildSemanticPlan(fortune,category,index){
       const backgroundFallback=fallback&&members.some(c=>["residence","retrograde"].includes(c.type));
       if(backgroundFallback&&(primary.type!=="aspect"||members.some(c=>c!==primary&&
         (!["residence","retrograde"].includes(c.type)||!c.background))))continue;
+      // A reviewed lunar residence qualifies the SAME Moon in the already
+      // selected lunar aspect. It is not an independent money influence:
+      // the Moon has no standalone money weight in the current dictionary.
+      // Permit that explicitly reviewed context only when the aspect itself
+      // has positive category relevance. Do not relax gates for other states.
+      const companionRelevant=c=>(c.categoryRelevance?.[category]??1)>0||
+        (backgroundFallback&&c.type==="residence"&&c.evidence.bodies.length===1&&
+          c.evidence.bodies[0]==="moon"&&primary.evidence.bodies.includes("moon")&&
+          (primary.categoryRelevance?.[category]??0)>0);
       if(fallback&&(all.some(c=>c.id!==primary.id&&requiredContext(c))||
-        members.some(c=>c.id!==primary.id&&(c.categoryRelevance?.[category]??1)<=0)))continue;
+        members.some(c=>c.id!==primary.id&&!companionRelevant(c))))continue;
       // A reviewed decision to keep two meanings separate cannot be bypassed
       // via a third member. All integrations must be explicitly reviewed.
       if(members.some(c=>(index.semanticIntegration.byProfile.get(c.interpretationId)??[]).some(s=>

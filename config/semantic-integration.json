@@ -2259,6 +2259,48 @@
           "anchors": []
         }
       ]
+    },
+    {
+      "id": "scorpio-moon-pluto-depth",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "topic": "emotion",
+      "reason": "共鳴：蠍座の月が表す深い感情・探究心・こだわりと、月と冥王星のスクエアが表す一つのことへの強い意識・気持ちの切り替えにくさを重ねる。集中や根本的な理解に活かせる方向を示し、執着や思い込みを区別する注意を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_pluto:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、大きな変化を象徴する冥王星がぶつかり合う配置です。",
+            "guidance": "一つの出来事が強く気になり、ほかのことに気持ちを向けにくいかもしれません。",
+            "hint": "答えを急がず、いったん目の前の作業に戻ってみましょう。気持ちを書き留めておくのもよさそうです。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:moon:scorpio",
+          "basis": {
+            "meaning": "気持ちや安心感を象徴する月が、物事を深く知ることを大切にする蠍座に滞在しています。",
+            "guidance": "心に引っかかることや一つの関心事に深く向き合いたい時間です。気持ちが強くなり、疑いやこだわりを手放しにくくなるかもしれません。",
+            "hint": "心に残ることを振り返ったり、興味のあることにじっくり触れたりしてみましょう。気になることが頭から離れないときは、今わかっていることと想像を分けて考えましょう。"
+          },
+          "anchors": [
+            "emotional-need",
+            "emotional-excess"
+          ]
+        }
+      ]
     }
   ]
 }
