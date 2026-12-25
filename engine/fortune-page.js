@@ -44,15 +44,7 @@ export function renderFortune(fortune,dayEnd){
   card.append(node("h3","fortune-time",formatRange(fortune,dayEnd)));
   const advice=fortune.periodAdvice;
   const section=node("div","fortune-group");
-  const milestones=advice.milestones??[],events=fortune.importantEvents??[];
-  const directImportant=events.some(e=>!milestones.some(m=>m.source_id===e.source_id&&m.exactTime===e.exactTime));
-  if(brief){
-    const caption=node("p","short-caption","星の動き");
-    if(directImportant)caption.append(importantTag());
-    section.append(caption);
-  }else if(directImportant){
-    const caption=node("p","important-caption");caption.append(importantTag());section.append(caption);
-  }
+  const milestones=advice.milestones??[];
   section.append(node("h3","star-title",advice.stars.join("・")));
   if(brief){
     if(brief.events.length)section.append(renderShortEvents(brief.events,"short-events"));
@@ -63,7 +55,6 @@ export function renderFortune(fortune,dayEnd){
     const note=node("div","milestone-note"),heading=node("h4","milestone-heading");
     const time=node("time","milestone-time",clock(milestone.exactTime));time.dateTime=milestone.exactTime;
     heading.append(time,node("span","milestone-title",milestone.title));
-    if(events.some(e=>e.source_id===milestone.source_id&&e.exactTime===milestone.exactTime))heading.append(importantTag());
     note.append(heading,node("p","milestone-meaning",milestone.meaning+milestone.guidance));section.append(note);
   }
   section.append(node("h4","fortune-label","運勢と過ごし方"),node("p","fortune-guidance",advice.guidance),

@@ -59,7 +59,8 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       assert.deepEqual(eventKey((p.importantEvents??[]).map(e=>[e.title,e.exactTime])),eventKey(expected));
       const badges=n=>n.find("span").filter(el=>el.className==="important-tag");
       assert.equal(badges(summary).length,expected.length?1:0);
-      assert.equal(badges(card).length>0,expected.length>0);
+      assert.equal(badges(card).length,0,"importance tag belongs only in the timeline summary");
+      assert.ok(!card.find("p").some(el=>["short-caption","important-caption"].includes(el.className)));
       if(expected.length){stats.important++;if(!short)stats.importantLong++;}
       assert.ok(!summary.textContent.includes("短い補足")&&!card.textContent.includes("短い補足"));
       assert.equal(summary.textContent,formatRange(p,s.endTime)+(expected.length?"重要":"")+d.stars.join("・"));
@@ -79,7 +80,6 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       assert.match(ui.className,important?/period-transition/:/period-note/);
       if(important)assert.match(summary.textContent,/重要/);
       else assert.equal(summary.textContent,formatRange(p,s.endTime)+d.stars.join("・"));
-      assert.match(card.textContent,/星の動き/);
       for(const e of p.shortPeriod.events){
         assert.ok(card.textContent.includes(e.title));
         assert.ok(card.find("time").some(el=>el.dateTime===e.exactTime));
