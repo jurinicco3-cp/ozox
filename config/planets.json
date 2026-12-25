@@ -23,7 +23,8 @@
       "event_role": {
         "boundary_candidate": true,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "自分らしさ"
     },
     {
       "id": "moon",
@@ -47,7 +48,8 @@
       "event_role": {
         "boundary_candidate": true,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "感情や内面"
     },
     {
       "id": "mercury",
@@ -71,7 +73,8 @@
       "event_role": {
         "boundary_candidate": true,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "思考や言葉"
     },
     {
       "id": "venus",
@@ -95,7 +98,8 @@
       "event_role": {
         "boundary_candidate": true,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "愛情や喜び"
     },
     {
       "id": "mars",
@@ -119,7 +123,8 @@
       "event_role": {
         "boundary_candidate": true,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "行動力"
     },
     {
       "id": "jupiter",
@@ -143,7 +148,8 @@
       "event_role": {
         "boundary_candidate": false,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "成長や可能性"
     },
     {
       "id": "saturn",
@@ -167,7 +173,8 @@
       "event_role": {
         "boundary_candidate": false,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "責任や努力"
     },
     {
       "id": "uranus",
@@ -191,7 +198,8 @@
       "event_role": {
         "boundary_candidate": false,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "変化や自由"
     },
     {
       "id": "neptune",
@@ -215,7 +223,8 @@
       "event_role": {
         "boundary_candidate": false,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "夢や想像力"
     },
     {
       "id": "pluto",
@@ -239,7 +248,8 @@
       "event_role": {
         "boundary_candidate": false,
         "background_interpretation": true
-      }
+      },
+      "display_symbol": "大きな変化"
     }
   ]
 }

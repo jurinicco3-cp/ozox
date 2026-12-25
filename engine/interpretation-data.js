@@ -59,6 +59,11 @@ export function createInterpretationIndex(configs) {
     }
   }
   const planets = index(configs.planets.planets, "天体");
+  for(const planet of planets.values()){
+    if(!nonempty(planet.display_symbol)||!nonempty(planet.name)||
+      /象徴する|を表す|[。！？\n]/.test(planet.display_symbol))
+      fail("天体の基本象徴 "+planet.id);
+  }
   const signs = index(configs.signs.signs, "星座");
   const aspects = index(configs.aspects.aspects, "アスペクト");
   const pairMap = new Map();
@@ -119,7 +124,7 @@ export function createInterpretationIndex(configs) {
   }
   const semantic=compileSemanticProfiles(configs,{actions:actionMap,states:stateMap,aspects:aspectMap,planets,signs,aspectRules:aspects},blockedActionIds);
   const semanticIntegration=compileSemanticIntegration(configs.semanticIntegration,semantic.profiles,semantic.concepts,configs.fortuneCategories.categories);
-  const semanticProse=compileSemanticProse(configs.semanticProse,semantic.profiles,semanticIntegration,actionMap,blockedActionIds,quietActionIds);
+  const semanticProse=compileSemanticProse(configs.semanticProse,semantic.profiles,semanticIntegration,actionMap,blockedActionIds,quietActionIds,planets);
   return {
     actions: actionMap, states: stateMap, aspects: aspectMap, planets, signs, aspectRules: aspects,
     semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts, semanticIntegration, semanticProse,

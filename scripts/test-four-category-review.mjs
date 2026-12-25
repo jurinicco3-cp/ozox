@@ -166,6 +166,11 @@ const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(awai
 const words=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
 const fixed=a=>[a.stars,a.meaning,a.guidance,a.ruleId,a.hint_label,a.caution_hint??null];
 const lifestyleSpecific=g=>["reviewed_variant","reviewed_integration_variant"].includes(g.kind);
+const canonicalSymbol=Object.fromEntries(configs.planets.planets.map(p=>[p.id,p.display_symbol+"を象徴する"+p.name]));
+const originalSymbol={sun:"自分らしさを象徴する太陽",moon:"気持ちを象徴する月",mercury:"考えや会話を象徴する水星",venus:"愛情や喜びを象徴する金星",mars:"行動力を象徴する火星",jupiter:"成長や可能性を象徴する木星",saturn:"責任や努力を象徴する土星",uranus:"変化や自由を象徴する天王星",neptune:"夢や想像力を象徴する海王星",pluto:"大きな変化を象徴する冥王星"};
+assert.deepEqual(canonicalSymbol,{...originalSymbol,moon:"感情や内面を象徴する月",mercury:"思考や言葉を象徴する水星"});
+assert.equal(Object.values(configs.semanticProse.integrations).filter(r=>r.reviewed_explanation).length,17);
+
 function assertSameSky(a,b,label){
   // Sky, meaning and cautions never depend on lifestyle. Only explicitly
   // reviewed bundles may vary the guidance, along with the hint/actions.
@@ -188,6 +193,8 @@ function verify(f,plan,advice,category){
   assert.ok(advice.semanticTrace&&advice.meaning&&advice.guidance&&advice.hint);
   assert.notEqual(advice.guidance,advice.hint);
   assert.ok(!words.test(advice.meaning+advice.guidance+advice.hint+(advice.caution_hint??"")));
+  assert.doesNotMatch(advice.meaning,/気持ちや安心感を象徴する月|気持ちを象徴する月|自分の感情や内面を表す月|考えや会話を象徴する水星|思考や言葉を表す水星/);
+
   assert.equal(advice.anchorId,plan.primary_id);
   assert.deepEqual([...advice.influenceIds].sort(),plan.sources.map(s=>s.id).sort());
   assert.deepEqual(advice.stars,advice.influenceIds.map(id=>actual.get(id).title));
@@ -206,6 +213,7 @@ function verify(f,plan,advice,category){
       assert.deepEqual(ps.map(p=>p.id),e.interpretation_ids);
       assert.equal(g.text,e.text);
       for(const name of new Set(ps.flatMap(p=>p.symbols.map(x=>x.name))))assert.ok(g.text.includes(name));
+      for(const b of new Set(ps.flatMap(p=>p.symbols.filter(x=>x.kind==="body").map(x=>x.id))))assert.equal(g.text.split(canonicalSymbol[b]).length,2);
     }else if(g.kind==="shared_aspect"){
       assert.ok(ps.length>1&&ps.every(p=>p.placement.kind==="aspect"&&p.placement.aspect===g.aspect&&p.placement.bodies.includes(g.shared_body)));
       const names=new Set(ps.flatMap(p=>p.symbols.filter(x=>x.kind==="body").map(x=>x.name)));
@@ -221,7 +229,7 @@ function verify(f,plan,advice,category){
       for(const p of ps)assert.match(g.text,words[p.placement.aspect]);
     }else{
       assert.equal(ps.length,1);
-      const normalized=ps[0].facets.explanation.text.replaceAll("気持ちを象徴する月","自分の感情や内面を表す月").replaceAll("考えや会話を象徴する水星","思考や言葉を表す水星");
+      const normalized=ps[0].facets.explanation.text.replaceAll("気持ちや安心感を象徴する月",canonicalSymbol.moon).replaceAll(originalSymbol.moon,canonicalSymbol.moon).replaceAll(originalSymbol.mercury,canonicalSymbol.mercury);
       assert.equal(g.text,normalized);
     }
   }
@@ -580,7 +588,7 @@ for(const rule of vocPairs)for(const c of rule.categories){
 const shared=synthesized(["moon_jupiter:trine","sun_jupiter:trine"],"overall",false);
 assert.equal(shared.semanticTrace.explanation_groups.length,1);
 assert.equal(shared.semanticTrace.explanation_groups[0].shared_body,"jupiter");
-assert.match(shared.meaning,/自分の感情や内面を表す月/);
+assert.match(shared.meaning,/感情や内面を象徴する月/);
 assert.equal(shared.meaning.split("木星").length,2);
 const moonSpeech=categories.map(c=>synthesized(["moon_mercury:trine"],c,false));
 assert.equal(new Set(moonSpeech.map(a=>a.meaning)).size,1);
@@ -703,6 +711,9 @@ invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation={inte
 invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text="月と冥王星がぶつかり合う配置です。");
 invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.interpretation_ids.reverse());
 invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text="");
+invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text=d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text.replace("感情や内面を象徴する月","気持ちや安心感を象徴する月"));
+invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text+="感情や内面を象徴する月です。");
+
 
 invalid(d=>delete d.integrations["initiative-responsibility-pressure"].caution_policy);
 invalid(d=>d.integrations["initiative-responsibility-pressure"].caution_policy="unknown");

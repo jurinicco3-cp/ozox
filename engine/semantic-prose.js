@@ -64,9 +64,12 @@ const actionCues={
 export const semanticHintSupportsAction=(hint,id)=>!!actionCues[id]?.test(hint);
 const forbidden=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;
 const norm=s=>s.replace(/するのもおすすめです。/g,"してみましょう。").replace(/のもおすすめです。/g,"のもよさそうです。");
-export function compileSemanticProse(config,profiles,integration,actions,blocked,quietIds){
+export function compileSemanticProse(config,profiles,integration,actions,blocked,quietIds,planets){
   if(![1,2].includes(config?.schema_version)||!config.integrations||!Array.isArray(config.single_recipes)||!config.single_overrides)fail("形式");
   const categories=["overall","love","work","money"];
+  // The canonical user-facing symbol is defined once in planets.json.
+  const symbolText=Object.fromEntries([...planets].map(([id,p])=>[id,p.display_symbol+"を象徴する"+p.name]));
+
   const checkApplication=(a,category,label,allowReviewedVariants=false,cautionPolicy="none")=>{
     for(const key of ["guidance","focus"])if(a?.[key]!==undefined&&(!text(a[key])||forbidden.test(a[key])))fail(label+" "+key);
     // A reviewed lifestyle-specific bundle contains a purpose and guidance
@@ -104,7 +107,8 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
       if(!e||!Array.isArray(e.interpretation_ids)||
         e.interpretation_ids.length!==rule.member_ids.length||
         e.interpretation_ids.some((id,i)=>id!==rule.member_ids[i])||
-        !text(e.text)||forbidden.test(e.text)||symbols.some(symbol=>!e.text.includes(symbol.name)))
+        !text(e.text)||forbidden.test(e.text)||symbols.some(symbol=>!e.text.includes(symbol.name))||
+        [...new Set(symbols.filter(s=>s.kind==="body").map(s=>s.id))].some(id=>e.text.split(symbolText[id]).length!==2))
         fail("統合説明の根拠 "+rule.id);
     }
     // VOC is always shown with separate practical advice and caution.
@@ -169,7 +173,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
       (base.id==="voc"&&(!text(a.base_caution)||forbidden.test(a.base_caution))))fail("節目補足の応用 "+r.id+":"+category);
     milestoneIds.add(r.id);milestones.push(r);
   }
-  return {integrations,recipes,overrides,milestones,quietIds,blocked};
+  return {integrations,recipes,overrides,milestones,quietIds,blocked,symbolText};
 }
 function sourceActions(profile,hint,category,quiet,index){
   return profile.action_candidates.filter(a=>index.actions.get(a.id)?.categories.includes(category)&&!index.semanticProse.blocked.has(a.id)&&
@@ -247,7 +251,18 @@ const originalSymbols={
   saturn:"責任や努力を象徴する土星",uranus:"変化や自由を象徴する天王星",
   neptune:"夢や想像力を象徴する海王星",pluto:"大きな変化を象徴する冥王星"
 };
-const symbolText={...originalSymbols,moon:"自分の感情や内面を表す月",mercury:"思考や言葉を表す水星"};
+// These are literal aliases in the preserved source dictionaries, not
+// alternate user-facing definitions.
+const additionalOriginalSymbols={moon:["気持ちや安心感を象徴する月"]};
+function normalizeExplanation(p,symbolText){
+  let result=p.facets.explanation.text;
+  for(const {id} of p.symbols.filter(s=>s.kind==="body")){
+    for(const literal of [originalSymbols[id],...(additionalOriginalSymbols[id]??[])].filter(Boolean)){
+      result=result.replaceAll(literal,symbolText[id]);
+    }
+  }
+  return result;
+}
 const aspectText={conjunction:"重なる",sextile:"調和する",trine:"調和する",square:"ぶつかり合う",opposition:"向かい合う"};
 const aspectConnect={conjunction:"重なり",sextile:"調和し",trine:"調和し",square:"ぶつかり合い",opposition:"向かい合い"};
 const tensionAspect=id=>["square","opposition"].includes(id);
@@ -256,7 +271,7 @@ const standardAspect=p=>{
   return kind==="aspect"&&bodies.length===2&&aspectText[aspect]&&
     p.facets.explanation.text===originalSymbols[bodies[0]]+"と、"+originalSymbols[bodies[1]]+"が"+aspectText[aspect]+"配置です。";
 };
-function compactExplanations(visible){
+function compactExplanations(visible,symbolText){
   const groups=[],used=new Set();
   for(const s of visible){
     if(used.has(s.id))continue;
@@ -289,8 +304,9 @@ function compactExplanations(visible){
         }else result=placement.bodies.map(b=>symbolText[b]).join("と、")+"が"+aspectText[placement.aspect]+"配置です。";
       }
     }else{
-      // State text may contain additional meanings (e.g. security). Keep those.
-      result=result.replaceAll(originalSymbols.moon,symbolText.moon).replaceAll(originalSymbols.mercury,symbolText.mercury);
+      // Keep every original state/relationship clause; standardize only
+      // the verified literal body-symbol phrase.
+      result=normalizeExplanation(p,symbolText);
     }
     members.forEach(m=>used.add(m.id));
     groups.push({kind,source_ids:members.map(m=>m.id),shared_body:shared,aspect:kind==="source"||kind==="shared_mixed_aspects"?null:placement.aspect,...(kind==="shared_mixed_aspects"?{aspects:members.map(m=>({source_id:m.id,aspect:m.profile.placement.aspect}))}:{}),text:result});
@@ -321,8 +337,8 @@ export function renderSemanticAdvice(fortune,plan,index){
   // active members. Independent required context must remain visible.
   const explanationGroups=integrated?.reviewed_explanation?
     [{kind:"reviewed_integration",source_ids:ordered.map(s=>s.id),shared_body:null,aspect:null,
-      rule_id:plan.rule_id,text:integrated.reviewed_explanation.text},...compactExplanations(context)]:
-    compactExplanations(visible);
+      rule_id:plan.rule_id,text:integrated.reviewed_explanation.text},...compactExplanations(context,index.semanticProse.symbolText)]:
+    compactExplanations(visible,index.semanticProse.symbolText);
   const meaning=join(explanationGroups.map(g=>g.text));
   const variant=fortune.quiet?"quiet":"day";
   const app=integrated?integrated.applications[plan.category][variant]:singleApplication(primary.profile,plan.category,fortune.quiet,index);

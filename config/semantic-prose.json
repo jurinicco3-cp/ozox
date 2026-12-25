@@ -361,7 +361,14 @@
           "guidance": "これまで続けてきた家計管理や支払いの役割を見直したくなりそうです。一方でお金に関する責任が重く感じられるかもしれません。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_saturn:square",
+          "retrograde:saturn"
+        ],
+        "text": "責任や努力を象徴する土星が逆行中で、感情や内面を象徴する月とぶつかり合う配置です。占星術では、逆行はこれまでの取り組みを見直す時期とされます。"
+      }
     },
     "try-and-organize": {
       "guidance": "考えたことをすぐ試したくなり、身の回りを整えることでも気持ちが落ち着きそうです。",
@@ -749,7 +756,15 @@
           "guidance": "人と楽しい時間を過ごしたい気持ちが広がり、自分の好きなことや気持ちを表現したくなりそうです。相手からの反応を期待しすぎることもありそうです。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_jupiter:conjunction",
+          "residence:jupiter:leo",
+          "residence:moon:leo"
+        ],
+        "text": "感情や内面を象徴する月と、成長や可能性を象徴する木星が、ともに自分らしい表現を大切にする獅子座に滞在し、重なる配置です。"
+      }
     },
     "reflection-and-depth": {
       "guidance": "落ち着いて自分の気持ちを見つめ、長く大切にしてきたことや必要な変化を深く考えられそうです。",
@@ -847,6 +862,14 @@
           },
           "guidance": "会話や新しい話題を通して自分の気持ちに気づきやすく、相手に自分の好みや考えを伝えやすそうです。"
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_mercury:sextile",
+          "residence:mercury:sagittarius",
+          "venus_mars:sextile"
+        ],
+        "text": "思考や言葉を象徴する水星が、学びや新しい経験を大切にする射手座に滞在し、感情や内面を象徴する月と調和する配置です。愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。"
       }
     },
     "focused-change": {
@@ -1275,7 +1298,14 @@
           "guidance": "これまで続けてきた仕事や役割を見直すことに気持ちが向きそうです。希望する働き方と果たしたい責任との間で迷うかもしれません。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "retrograde:saturn",
+          "sun_saturn:opposition"
+        ],
+        "text": "責任や努力を象徴する土星が逆行中で、自分らしさを象徴する太陽と向かい合う配置です。占星術では、逆行はこれまでの取り組みを見直す時期とされます。"
+      }
     },
     "words-and-new-information": {
       "guidance": "新しい知識や意見が考えを広げる一方、気持ちと考えが食い違って言葉がまとまりにくいかもしれません。",
@@ -1368,7 +1398,14 @@
           "guidance": "新しい楽しみに目を向けながら、暮らしの費用や持ち物を自分に合う形に見直しやすそうです。"
         }
       },
-      "caution_policy": "combined"
+      "caution_policy": "combined",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_uranus:trine",
+          "residence:uranus:taurus"
+        ],
+        "text": "変化や自由を象徴する天王星が、安定や心地よさを大切にする牡牛座に滞在し、感情や内面を象徴する月と調和する配置です。"
+      }
     },
     "self-enjoyment": {
       "guidance": "心に余裕が生まれ、自分の気持ちと行動がかみ合って、好きなことを自分らしく楽しめそうです。",
@@ -1752,7 +1789,14 @@
           "guidance": "お金について感じていることと考えが食い違い、説明がまとまりにくいかもしれません。これまでの連絡や受け取った情報を確認することに意識が向きそうです。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_mercury:square",
+          "retrograde:mercury"
+        ],
+        "text": "思考や言葉を象徴する水星が逆行中で、感情や内面を象徴する月とぶつかり合う配置です。占星術では、逆行はこれまでの取り組みを見直す時期とされます。"
+      }
     },
     "energy-and-self-owned-change": {
       "guidance": "自分が大切にしたい気持ちと周囲の変化との間で迷うかもしれません。一方、自分の意志に沿ったことに力を注ぎやすそうです。",
@@ -1945,6 +1989,13 @@
           },
           "guidance": "これまでの仕事の経験に手応えを感じながら、得意な技術や創造力をさらに広げられそうです。"
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "residence:jupiter:leo",
+          "sun_jupiter:trine"
+        ],
+        "text": "成長や可能性を象徴する木星が、自分らしい表現を大切にする獅子座に滞在し、自分らしさを象徴する太陽と調和する配置です。"
       }
     },
     "care-and-routine": {
@@ -2680,6 +2731,13 @@
           },
           "guidance": "考えを実際に使える計画や手順にまとめたい時間です。この時間は自分の意見を言葉にしやすく、仕事の進め方も具体的に考えられそうです。"
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "sun_mercury:conjunction",
+          "residence:mercury:capricorn"
+        ],
+        "text": "思考や言葉を象徴する水星が、目標や着実な努力を大切にする山羊座に滞在し、自分らしさを象徴する太陽と重なる配置です。"
       }
     },
     "focused-small-improvements": {
@@ -2719,6 +2777,13 @@
           },
           "guidance": "作業の細かな部分や不便な点が気になりやすい時間です。この時間は気持ちと体の動きがかみ合い、仕事に集中しやすそうです。"
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_mars:trine",
+          "residence:mars:virgo"
+        ],
+        "text": "行動力を象徴する火星が、整理や細かな工夫を大切にする乙女座に滞在し、感情や内面を象徴する月と調和する配置です。"
       }
     },
     "review-before-concluding": {
@@ -2783,7 +2848,14 @@
           "guidance": "お金に関するこれまでの連絡や情報を見直したい時間です。この時間は自分の考えを早く伝えたい気持ちと、相手の意見を聞く必要との間で迷うかもしれません。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "mercury_mars:opposition",
+          "retrograde:mercury"
+        ],
+        "text": "思考や言葉を象徴する水星が逆行中で、行動力を象徴する火星と向かい合う配置です。占星術では、逆行はこれまでの取り組みを見直す時期とされます。"
+      }
     },
     "new-ideas-and-realistic-evidence": {
       "guidance": "新しい仕組みや違う見方に興味が向きやすい時間です。この時間は大きな話に関心が向き、身近な事実との違いに迷うかもしれません。",
@@ -2829,7 +2901,14 @@
           "guidance": "新しい仕組みや違う見方を仕事に取り入れたくなる時間です。この時間は大きな提案や情報に関心が向き、実際の業務との違いに迷うかもしれません。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "mercury_jupiter:opposition",
+          "residence:mercury:aquarius"
+        ],
+        "text": "思考や言葉を象徴する水星が、自由な発想や個性を大切にする水瓶座に滞在し、成長や可能性を象徴する木星と向かい合う配置です。"
+      }
     },
     "lasting-enjoyment-within-limits": {
       "guidance": "信頼を積み重ねる関わり方に目が向きやすい時間です。この時間は一緒に楽しみたい気持ちがあっても、責任や費用が気になるかもしれません。",
@@ -2873,7 +2952,14 @@
           "guidance": "長く大切にできるものや続けやすい楽しみ方に目が向く時間です。この時間は楽しみたい気持ちがあっても、費用や支払いが気になるかもしれません。"
         }
       },
-      "caution_policy": "split"
+      "caution_policy": "split",
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "venus_saturn:square",
+          "residence:venus:capricorn"
+        ],
+        "text": "愛情や喜びを象徴する金星が、目標や着実な努力を大切にする山羊座に滞在し、責任や努力を象徴する土星とぶつかり合う配置です。"
+      }
     },
     "scorpio-moon-pluto-depth": {
       "guidance": "一つの物事に深く気持ちが向く時間です。集中力が高まる一方で、気になることへの執着が強まり、気持ちを切り替えにくくなるかもしれません。",
@@ -3044,6 +3130,13 @@
             "caution": "集めた情報をどの仕事に活かしたいのか、目的を明確にして取り組みましょう。"
           }
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_pluto:trine",
+          "residence:moon:gemini"
+        ],
+        "text": "感情や内面を象徴する月が、好奇心や会話を大切にする双子座に滞在し、大きな変化を象徴する冥王星と調和する配置です。"
       }
     },
     "libra-moon-saturn-responsibility": {
@@ -3123,6 +3216,13 @@
             "caution": "全員の希望に応えようとするのではなく、仕事の目的と自分が担うべき責任の範囲を明確にしましょう。"
           }
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_saturn:opposition",
+          "residence:moon:libra"
+        ],
+        "text": "感情や内面を象徴する月が、人との調和や公平さを大切にする天秤座に滞在し、責任や努力を象徴する土星と向かい合う配置です。"
       }
     },
     "aquarius-moon-pluto-change": {
@@ -3207,6 +3307,13 @@
             "caution": "新しい方法は小さく試しながら、実際に使う人の意見も取り入れましょう。"
           }
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_pluto:conjunction",
+          "residence:moon:aquarius"
+        ],
+        "text": "感情や内面を象徴する月が、自由な発想や個性を大切にする水瓶座に滞在し、大きな変化を象徴する冥王星と重なる配置です。"
       }
     },
     "virgo-moon-mars-improvement": {
@@ -3286,6 +3393,13 @@
             "caution": "作業の目的と期限を確認し、どこまで仕上げれば十分かを決めましょう。"
           }
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_mars:conjunction",
+          "residence:moon:virgo"
+        ],
+        "text": "感情や内面を象徴する月が、整理や細かな工夫を大切にする乙女座に滞在し、行動力を象徴する火星と重なる配置です。"
       }
     }
   },

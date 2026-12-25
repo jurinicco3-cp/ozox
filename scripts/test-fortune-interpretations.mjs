@@ -37,6 +37,16 @@ badSigns(d=>delete d.signs[0].category_interpretations.love);
 badSigns(d=>d.signs[0].category_interpretations.other="未レビュー");
 badSigns(d=>d.zodiac_system="sidereal");
 console.log("PASS: 12 symbolic sign principles, 36 reviewed traits, 48 category themes and zodiac metadata");
+assert.deepEqual(Object.fromEntries(configs.planets.planets.map(p=>[p.id,p.display_symbol])),{
+ sun:"自分らしさ",moon:"感情や内面",mercury:"思考や言葉",venus:"愛情や喜び",mars:"行動力",
+ jupiter:"成長や可能性",saturn:"責任や努力",uranus:"変化や自由",neptune:"夢や想像力",pluto:"大きな変化"
+});
+for(const invalid of [undefined,"","感情を象徴する月"]){
+ const bad=structuredClone(configs);bad.planets.planets.find(p=>p.id==="moon").display_symbol=invalid;
+ assert.throws(()=>validateConfigs(bad),/天体の基本象徴/);
+}
+console.log("PASS: 10 canonical display symbols, missing and malformed values rejected");
+
 const index=createInterpretationIndex(configs);
 assert.equal(index.aspects.size,214);assert.equal(index.states.size,266);
 assert.equal(index.actions.size,113);
