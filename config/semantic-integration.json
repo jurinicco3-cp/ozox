@@ -2553,6 +2553,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "scorpio-moon-jupiter-expansion",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "共鳴・調整：蠍座の月の深く追求したい気持ちとこだわりの強まりに、月と木星のスクエアによる関心、予定、支出の広がりを重ねる。興味や相手への関心を深め、時間、相手のペース、費用、仕事の目的を確かめながら前向きに活かす。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "moon_jupiter:square",
+          "basis": {
+            "meaning": "気持ちを象徴する月と、成長や可能性を象徴する木星がぶつかり合う配置です。",
+            "guidance": "楽しい気分から予定や買い物の候補が増えすぎるかもしれません。",
+            "hint": "使える時間や予算を確認し、特に楽しみたいものに絞ってみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "residence:moon:scorpio",
+          "basis": {
+            "meaning": "気持ちや安心感を象徴する月が、物事を深く知ることを大切にする蠍座に滞在しています。",
+            "guidance": "心に引っかかることや一つの関心事に深く向き合いたい時間です。気持ちが強くなり、疑いやこだわりを手放しにくくなるかもしれません。",
+            "hint": "心に残ることを振り返ったり、興味のあることにじっくり触れたりしてみましょう。気になることが頭から離れないときは、今わかっていることと想像を分けて考えましょう。"
+          },
+          "anchors": [
+            "emotional-need",
+            "emotional-excess"
+          ]
+        }
+      ]
     }
   ]
 }
