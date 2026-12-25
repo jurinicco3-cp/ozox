@@ -26,7 +26,7 @@ class Element {
 globalThis.document={createElement:tag=>new Element(tag)};
 const cfg=await loadConfigs("./config/"),store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 const cats={overall:"timetable",love:"loveTimetable",work:"workTimetable",money:"moneyTimetable"};
-const stats={raw:0,shown:0,regular:0,note:0,transition:0,eventRecords:0,merged:0,sharedRender:0};
+const stats={raw:0,shown:0,regular:0,note:0,transition:0,eventRecords:0,merged:0,sharedRender:0,important:0,importantLong:0};
 let exampleNote=false,exampleTransition=false;
 for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:00:00+09:00");t+=86400000){
   const a=new Date(t),b=new Date(t+86400000),s=await buildJsonSchedule(store,a,b,cfg);
@@ -42,20 +42,12 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       stats.shown++;stats.merged+=p.editorialBridges.length;
       if(i)assert.equal(periods[i-1].endTime,p.startTime);
       if(prior){
-        const {shortPeriod,...original}=p;
-        assert.deepEqual(original,prior[i],"presentation-only change");
+        const strip=({shortPeriod,importantEvents,...original})=>original;
+        assert.deepEqual(strip(p),strip(prior[i]),"presentation-only change");
       }
       const short=Date.parse(p.endTime)-Date.parse(p.startTime)<minimumAdviceMinutes*60000;
       assert.equal(!!p.shortPeriod,short);
-      const ui=renderPeriod(p,s.endTime);
-      if(!short){
-        stats.regular++;
-        assert.equal(ui.className,"period");assert.equal(ui.children[0].textContent,formatRange(p,s.endTime)+d.stars.join("・"));
-        continue;
-      }
-      const important=p.sourceFortunes.some(f=>f.allInfluences.some(requiredBoundary));
-      assert.equal(p.shortPeriod.kind,important?"transition":"note");
-      stats[p.shortPeriod.kind]++;
+      const ui=renderPeriod(p,s.endTime),summary=ui.children[0],card=ui.children[1];
       const expected=[];
       for(const raw of p.sourceFortunes)for(const c of raw.allInfluences.filter(requiredBoundary)){
         for(const e of [c.evidence.event,...(c.evidence.events??[]),...(c.evidence.exactEvents??[])].filter(Boolean)){
@@ -64,13 +56,29 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
         }
       }
       const eventKey=xs=>[...new Set(xs.map(x=>JSON.stringify(x)))].sort();
+      assert.deepEqual(eventKey((p.importantEvents??[]).map(e=>[e.title,e.exactTime])),eventKey(expected));
+      const badges=n=>n.find("span").filter(el=>el.className==="important-tag");
+      assert.equal(badges(summary).length,expected.length?1:0);
+      assert.equal(badges(card).length>0,expected.length>0);
+      if(expected.length){stats.important++;if(!short)stats.importantLong++;}
+      assert.ok(!summary.textContent.includes("短い補足")&&!card.textContent.includes("短い補足"));
+      if(!short){
+        stats.regular++;
+        assert.equal(ui.className,"period");
+        assert.equal(summary.textContent,formatRange(p,s.endTime)+(expected.length?"重要":"")+d.stars.join("・"));
+        continue;
+      }
+      const important=p.sourceFortunes.some(f=>f.allInfluences.some(requiredBoundary));
+      assert.equal(p.shortPeriod.kind,important?"transition":"note");
+      stats[p.shortPeriod.kind]++;
       assert.deepEqual(eventKey(p.shortPeriod.events.map(e=>[e.title,e.exactTime])),eventKey(expected));
       assert.equal(p.shortPeriod.events.length,eventKey(expected).length);
       if(important)assert.ok(p.shortPeriod.events.length);
       stats.eventRecords+=p.shortPeriod.events.length;
-      const summary=ui.children[0],card=ui.children[1];
       assert.match(ui.className,important?/period-transition/:/period-note/);
-      assert.match(summary.textContent,important?/星の動き/:/短い補足/);
+      if(important)assert.match(summary.textContent,/重要/);
+      else assert.equal(summary.textContent,formatRange(p,s.endTime)+d.stars.join("・"));
+      assert.match(card.textContent,/星の動き/);
       for(const e of p.shortPeriod.events){
         assert.ok(summary.textContent.includes(e.title));
         assert.ok(summary.find("time").some(el=>el.dateTime===e.exactTime));
@@ -80,7 +88,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       if(d.caution_hint)assert.ok(card.textContent.includes(d.caution_hint));
       if(d.actions.length)assert.ok(card.textContent.includes("参考になる行動"));
       assert.ok(!card.textContent.includes("おすすめの行動"));
-      assert.ok(card.textContent.includes("行動を急ぐ必要はありません"));
+      assert.ok(card.textContent.includes("短い時間帯なので、過ごし方の参考にしましょう。"));
       for(const action of d.actions)assert.ok(card.textContent.includes(action.label));
       for(const instant of [Date.parse(p.startTime),Date.parse(p.endTime)-1]){
         const current=selectPresentedFortune(s,sign,instant,category);
@@ -101,5 +109,5 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
 assert.ok(exampleNote&&exampleTransition);
 assert.equal(stats.raw,55296);assert.equal(stats.shown,20458);
 assert.equal(stats.note,385);assert.equal(stats.transition,240);
-assert.ok(stats.regular>0);
+assert.ok(stats.regular>0&&stats.importantLong>0);
 console.log("PASS: unchanged chronology and source interpretations; brief references and exact transition times",stats);

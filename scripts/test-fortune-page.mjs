@@ -224,13 +224,13 @@ currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
 assert.equal(els.currentSection.hidden,false);
-// The summary only lists the main stars and time range. The exact point
+// The summary marks the presence of an important milestone. The exact point
 // event remains in the opened card, also used for the current fortune.
 currentTime=+new realDate("2026-12-22T05:49:00+09:00");await tick();await waitFor("2026-12-22");
 els.overallCategory.click();
 const notePeriod=periods().find(p=>p.children[0].textContent.includes("02:26〜07:27"));
 assert.ok(notePeriod);
-assert.equal(notePeriod.children[0].textContent,"02:26〜07:27月のボイドタイム");
+assert.equal(notePeriod.children[0].textContent,"02:26〜07:27重要月のボイドタイム");
 assert.equal(notePeriod.children[0].querySelectorAll("time").length,0);
 const noteTime=notePeriod.children[1].querySelectorAll("time")[0];
 assert.equal(noteTime.dateTime,"2026-12-21T20:50:14.182552Z");

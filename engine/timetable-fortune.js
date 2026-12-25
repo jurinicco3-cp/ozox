@@ -313,11 +313,9 @@ function carryMilestones(target,...notes){
   const all=[...(target.periodAdvice.milestones??[]),...notes].sort((a,b)=>ms(a.exactTime)-ms(b.exactTime));
   if(all.length)target.periodAdvice={...target.periodAdvice,milestones:all};
 }
-// Remaining brief periods are not new planning opportunities. Preserve
-// their exact boundaries and every reviewed interpretation; use a distinct
-// presentation, rather than extending unrelated advice into their interval.
-function describeShortPeriod(period){
-  if(periodDuration(period)>=minimumAdviceMinutes)return null;
+// Collect actual required boundary events, not ongoing states or aspect
+// windows. Importance is an astronomical milestone, not a good/bad rating.
+function describeImportantEvents(period){
   const seen=new Set(),events=[];
   let important=false;
   for(const f of period.sourceFortunes){
@@ -336,7 +334,7 @@ function describeShortPeriod(period){
     }
   }
   events.sort((a,b)=>ms(a.exactTime)-ms(b.exactTime));
-  return {kind:important?"transition":"note",events};
+  return {important,events};
 }
 export function presentationFortunes(schedule,signIndex,category="overall"){
   const result=[];
@@ -383,8 +381,9 @@ export function presentationFortunes(schedule,signIndex,category="overall"){
   // Keep the chronological partition used by the current card and the
   // timeline identical. Only residual periods are presented as supplements.
   for(const period of result){
-    const shortPeriod=describeShortPeriod(period);
-    if(shortPeriod)period.shortPeriod=shortPeriod;
+    const {important,events}=describeImportantEvents(period);
+    if(events.length)period.importantEvents=events;
+    if(periodDuration(period)<minimumAdviceMinutes)period.shortPeriod={kind:important?"transition":"note",events};
   }
   return result;
 }
