@@ -1,3 +1,5 @@
+import {compatibleTime} from "./fortune-candidates.js";
+
 // Source-backed prose. Never replace a placement's meaning with a direction
 // label. The single-source tendency is verbatim; every synthesis is reviewed
 // against the exact source texts in semantic-integration.json.
@@ -173,7 +175,28 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
       (base.id==="voc"&&(!text(a.base_caution)||forbidden.test(a.base_caution))))fail("節目補足の応用 "+r.id+":"+category);
     milestoneIds.add(r.id);milestones.push(r);
   }
-  return {integrations,recipes,overrides,milestones,quietIds,blocked,symbolText};
+  // A required point event can share practical advice with VOC without
+  // merging their selection, explanation, tendency or required conditions.
+  const contextOverrides=[],contextIds=new Set(),pairs=new Set();
+  if(config.context_overrides!==undefined&&!Array.isArray(config.context_overrides))fail("必須文脈の応用形式");
+  for(const r of config.context_overrides??[]){
+    const base=profiles.get(r.base_id),event=profiles.get(r.event_id),pair=r.base_id+"|"+r.event_id;
+    if(!text(r.id)||contextIds.has(r.id)||pairs.has(pair)||base?.id!=="voc"||
+      !event||!["station","ingress"].includes(event.placement.kind)||event.placement.body==="moon"||
+      !(event.attention.required||event.anchors.some(a=>a.priority==="condition"))||
+      !r.applications||!Object.keys(r.applications).length)fail("必須文脈の応用 "+r.id);
+    for(const profile of [base,event]){
+      const basis=r.basis?.[profile.id];
+      if(basis?.meaning!==profile.facets.explanation.text||basis.guidance!==profile.facets.tendency.text||
+        basis.hint!==profile.facets.application.text)fail("必須文脈の元文変更 "+r.id);
+    }
+    for(const [category,a] of Object.entries(r.applications)){
+      if(!categories.includes(category)||a.guidance!==undefined||a.focus!==undefined)fail("必須文脈のカテゴリー "+r.id+":"+category);
+      checkApplication(a,category,r.id+":"+category,false,"required");
+    }
+    contextIds.add(r.id);pairs.add(pair);contextOverrides.push(r);
+  }
+  return {integrations,recipes,overrides,milestones,contextOverrides,quietIds,blocked,symbolText};
 }
 function sourceActions(profile,hint,category,quiet,index){
   return profile.action_candidates.filter(a=>index.actions.get(a.id)?.categories.includes(category)&&!index.semanticProse.blocked.has(a.id)&&
@@ -351,25 +374,34 @@ export function renderSemanticAdvice(fortune,plan,index){
     singleGuidance(primary.profile,plan.category,index,app,variant);
   const contextGuidance=contexts.map(({s,a})=>({s,g:singleGuidance(s.profile,plan.category,index,a,variant)}));
   const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
+  const reviewedContext=!integrated&&active.length===1&&context.length===1&&
+    context[0].candidate.evidence.event?.exactTime&&primary.candidate.evidence.interval&&
+    compatibleTime(primary.candidate,context[0].candidate)&&
+    plan.required_conditions.some(c=>c.source_id===primary.id)&&
+    plan.required_conditions.some(c=>c.source_id===context[0].id)?
+    index.semanticProse.contextOverrides.find(r=>r.base_id===primary.interpretationId&&
+      r.event_id===context[0].interpretationId&&r.applications[plan.category]):null;
+  const reviewedApp=reviewedContext?.applications[plan.category][variant];
   const separated=!!app.caution;
   const contextIsCaution=({s})=>s.attention||s.condition_ids.length>0;
-  const hint=join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)||c.a.caution)
+  const hint=reviewedApp?.hint??join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)||c.a.caution)
     .map(({a})=>"また、"+(separated?a.hint:join([a.hint,a.caution])))]);
-  const cautionHint=separated?join([app.caution,...contexts.filter(contextIsCaution).map(({a})=>"また、"+(a.caution??a.hint))]):null;
-  const actions=app.actions.map(id=>makeAction(id,active,index,plan.category));
+  const cautionHint=separated?(reviewedApp?.caution??join([app.caution,...contexts.filter(contextIsCaution).map(({a})=>"また、"+(a.caution??a.hint))])):null;
+  const actions=(reviewedApp??app).actions.map(id=>makeAction(id,reviewedApp?visible:active,index,plan.category));
   // The UI may intentionally have zero tags when no supported action fits.
   const trace={mode:plan.mode,rule_id:plan.rule_id,
     explanation:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.explanation.id]})),
     explanation_groups:explanationGroups,
     rendered_tendency:[{source_ids:active.map(s=>s.id),...primaryGuidance},...contextGuidance.map(({s,g})=>({source_ids:[s.id],...g}))],
     tendency:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.tendency.id],anchor_ids:s.profile.anchors.filter(a=>a.priority==="primary").map(a=>a.id)})),
-    hint:[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
+    ...(reviewedContext?{context_review_id:reviewedContext.id}:{}),
+    hint:reviewedContext?visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.application.id],application:{kind:"reviewed_context",review_id:reviewedContext.id}})):[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
       ...contexts.map(({s,a})=>({source_id:s.id,facet_ids:a.facet_ids,application:a.trace}))],
     required_conditions:plan.required_conditions,omitted:plan.omitted,
     ...(separated?{caution:{source_ids:uniq(plan.required_conditions.map(c=>c.source_id)),
       condition_ids:plan.required_conditions,rule_id:plan.rule_id,text:cautionHint}}:{})};
   let milestoneCandidate=null;
-  if(!integrated&&visible.length===2){
+  if(!reviewedContext&&!integrated&&visible.length===2){
     const individual=new Map([[primary.id,{guidance:primaryGuidance.text,app}],...contexts.map(({s,a})=>[s.id,{
       guidance:contextGuidance.find(x=>x.s.id===s.id).g.text,app:a}])]);
     for(const rule of index.semanticProse.milestones){
