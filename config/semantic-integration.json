@@ -1720,7 +1720,8 @@
       "categories": [
         "overall",
         "love",
-        "work"
+        "work",
+        "money"
       ],
       "topic": "relationships",
       "reason": "会話から生まれる楽しみやつながり、互いの興味を知ることを活かす。連絡を禁止せず、相手の言葉・約束を確認する。",
@@ -1749,6 +1750,9 @@
             "connection"
           ]
         }
+      ],
+      "fallback_categories": [
+        "money"
       ]
     },
     {
@@ -1884,6 +1888,190 @@
             "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が調和する配置です。",
             "guidance": "考えを順序立てて整理しやすく、作業の手順を整えられそうです。",
             "hint": "よく使う記録や日々の手順を見直し、進めやすい形にしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "express-and-act-on-intentions",
+      "mode": "complement",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "fallback_categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "daily_life",
+      "reason": "考えを言葉にして意見をまとめる意味と、意志に沿って作業に力を注ぐ意味を両方残す。考えることと実行を一つの目的につなげる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        },
+        {
+          "id": "sun_mars:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "自分の意志と行動がかみ合い、目の前のことに力を注ぎやすくなりそうです。",
+            "hint": "進めたい作業にまとまった時間を使ってみましょう。無理のない範囲で少し難しいことに取り組むのもよさそうです。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "enjoy-at-a-comfortable-pace",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "relationships",
+      "reason": "楽しみたい気持ちの強さで自分や相手のペースを見失いやすい傾向を、信頼や大切なものを育てる日頃の積み重ねに活かす。相手への配慮を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "venus_mars:square",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星がぶつかり合う配置です。",
+            "guidance": "楽しみたい気持ちが強くなり、相手や自分のペースを見失うかもしれません。",
+            "hint": "好きなことに力を使いつつ、人と関わるときはお互いが心地よく過ごせる方法を選びましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "venus_saturn:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、責任や努力を象徴する土星が調和する配置です。",
+            "guidance": "じっくり時間をかけて、大切なものや信頼関係を育てやすくなりそうです。",
+            "hint": "手入れや家計の整理、相手への思いやりなど、日頃の積み重ねを大切にしてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "connection-and-own-time",
+      "mode": "adjust",
+      "categories": [
+        "love"
+      ],
+      "fallback_categories": [
+        "love"
+      ],
+      "topic": "relationships",
+      "reason": "自分に合う人との関わり方を見直す機会と、人と気持ちを分かち合いたい思い・自由な時間の両方を保つ。交流と一人の時間を二者択一にしない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "venus_pluto:sextile",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、大きな変化を象徴する冥王星が調和する配置です。",
+            "guidance": "持ち物や人との関わりを、もっと自分に合う形に整えるきっかけが見つかりそうです。",
+            "hint": "長く使いたいものを選び、必要のなくなったものを整理してみましょう。"
+          },
+          "anchors": []
+        },
+        {
+          "id": "venus_uranus:opposition",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星が向かい合う配置です。",
+            "guidance": "誰かと気持ちを分かち合いたい一方で、自由な時間も欲しくなりそうです。",
+            "hint": "一緒に過ごす楽しみと一人で過ごす楽しみを、それぞれ大切にできる予定を考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "express-and-choose-enjoyment",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "考えを言葉にして整理しやすい意味を、楽しみや欲しいものが増えて時間・支出が膨らみやすい傾向と組み合わせる。本当に楽しみたいことを言葉にし、時間・予算を確認する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        },
+        {
+          "id": "venus_jupiter:square",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、成長や可能性を象徴する木星がぶつかり合う配置です。",
+            "guidance": "欲しいものや楽しみたいことが増え、使う時間やお金が膨らみやすいかもしれません。",
+            "hint": "予算や予定を確かめながら、本当に楽しみたいものを選びましょう。"
+          },
+          "anchors": []
+        }
+      ]
+    },
+    {
+      "id": "voc-enjoy-within-budget",
+      "mode": "adjust",
+      "categories": [
+        "money"
+      ],
+      "fallback_categories": [
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "自分の気持ちと行動がかみ合って好きなことを楽しめる意味を、予算に合わせた趣味や身近な楽しみに活かす。買い物や契約の確認を残し、必要な支払いは通常通り。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_mars:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "気持ちと行動が自然とかみ合い、好きなことを思いきり楽しめそうです。",
+            "hint": "創作や趣味など、夢中になれることに時間を使ってみましょう。人との時間にも自分らしさを活かせそうです。"
           },
           "anchors": []
         }

@@ -86,7 +86,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,55);
+assert.equal(relationIndex.rules.size,60);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -145,6 +145,17 @@ assert.equal(plan([voc,express],"work").rule_id,"voc-express-thoughts");
 assert.equal(plan([voc,{...express,categoryRelevance:{work:0}}],"work").rule_id,null);
 assert.equal(plan([voc,express,cand("ingress:sun:capricorn")],"work").rule_id,null);
 assert.equal(plan([express,voc],"work").rule_id,null);
+// Fallback applications fill single-source gaps; an established eligible
+// relation, required milestone, or irrelevant companion takes precedence.
+const marsTrine=cand("sun_mars:trine"),venusJupiterSquare=cand("venus_jupiter:square");
+assert.equal(plan([express,marsTrine],"overall").rule_id,"express-and-act-on-intentions");
+assert.equal(plan([express,cand("mercury_jupiter:trine"),venusJupiterSquare],"overall").rule_id,"information-expression");
+assert.equal(plan([express,marsTrine,cand("ingress:sun:capricorn")],"overall").rule_id,null);
+assert.equal(plan([express,{...marsTrine,categoryRelevance:{overall:0}}],"overall").rule_id,null);
+assert.equal(plan([express,{...marsTrine,continuityStrength:0.39}],"overall").rule_id,null);
+const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
+assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
+assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
 const ingress=cand("ingress:moon:aries");
 const vocEnd=cand("voc_end",{linkedTo:ingress.id});
 const transition=plan([ingress,vocEnd,cand("residence:moon:aries",{linkedTo:ingress.id})]);
@@ -165,6 +176,9 @@ invalidRelation(d=>d.rules[0].shared_concepts=["unknown"]);
 invalidRelation(d=>d.rules[2].mode="complement");
 invalidRelation(d=>d.rules.push({...d.rules[0],id:"duplicate"}));
 invalidRelation(d=>d.policy.transitive_merge=true);
+invalidRelation(d=>d.rules.find(r=>r.id==="express-and-act-on-intentions").fallback_categories=["invalid"]);
+invalidRelation(d=>d.rules.find(r=>r.id==="express-and-act-on-intentions").fallback_categories=["overall","overall"]);
+invalidRelation(d=>d.rules.find(r=>r.mode==="separate").fallback_categories=["overall"]);
 // Exercise every registered rule in isolation, in every reviewed category.
 for(const rule of relationIndex.rules.values()){
   for(const category of rule.categories){
@@ -173,7 +187,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 55 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 60 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

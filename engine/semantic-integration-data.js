@@ -16,6 +16,9 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
       !uniqueList(r.categories)||!r.categories.length||r.categories.some(c=>!categoryIds.has(c))||
       !Object.hasOwn(topics,r.topic)||!text(r.reason)||!uniqueList(r.shared_concepts)||
       !Array.isArray(r.members)||r.members.length<2||r.members.length>3)fail("ルール "+r?.id);
+    const fallbackCategories=r.fallback_categories??[];
+    if(!uniqueList(fallbackCategories)||fallbackCategories.some(c=>!r.categories.includes(c))||
+      (r.mode==="separate"&&fallbackCategories.length))fail("補完対象カテゴリー "+r.id);
     const members=r.members.map(m=>{
       const p=profiles.get(m.id);
       if(!p||!m.basis||m.basis.meaning!==p.facets.explanation.text||
@@ -40,7 +43,7 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
       if(seen.has(key))fail("組み合わせ重複 "+key);
       seen.add(key);
     }
-    const rule={id:r.id,mode:r.mode,categories:[...r.categories],topic:r.topic,reason:r.reason,shared_concepts:[...r.shared_concepts],member_ids:ids};
+    const rule={id:r.id,mode:r.mode,categories:[...r.categories],fallback_categories:[...fallbackCategories],topic:r.topic,reason:r.reason,shared_concepts:[...r.shared_concepts],member_ids:ids};
     rules.set(rule.id,rule);
     for(const id of ids){
       if(!byProfile.has(id))byProfile.set(id,[]);

@@ -35,6 +35,12 @@ export function buildSemanticPlan(fortune,category,index){
       if(vocPrimary&&(!r.member_ids.includes("voc")||members.some(c=>c!==primary&&
         (c.type!=="aspect"||c.evidence.bodies.includes("moon")))))continue;
       if(members.some((c,i)=>members.slice(i+1).some(d=>!compatibleTime(c,d))))continue;
+      // Newly reviewed fallback applications fill previously unintegrated
+      // periods. They never supersede an eligible established rule or a
+      // separately required milestone/context.
+      const fallback=r.fallback_categories.includes(category);
+      if(fallback&&(all.some(c=>c.id!==primary.id&&requiredContext(c))||
+        members.some(c=>c.id!==primary.id&&(c.categoryRelevance?.[category]??1)<=0)))continue;
       // A reviewed decision to keep two meanings separate cannot be bypassed
       // via a third member. All integrations must be explicitly reviewed.
       if(members.some(c=>(index.semanticIntegration.byProfile.get(c.interpretationId)??[]).some(s=>
@@ -44,13 +50,13 @@ export function buildSemanticPlan(fortune,category,index){
       const companion=members.find(c=>c!==primary);
       const relevance=vocPrimary?(companion.categoryRelevance?.[category]??1)*companion.continuityStrength:0;
       if(vocPrimary&&relevance<=0)continue;
-      eligible.push({rule:r,members,relevance,legacyOverlap:members.filter(c=>selectedIds.has(c.id)).length});
+      eligible.push({rule:r,members,relevance,fallback,legacyOverlap:members.filter(c=>selectedIds.has(c.id)).length});
     }
   }
   // Prioritize an explicit adjustment of conflicting tendencies, then an
   // explicitly reviewed fuller combination, then the existing selection.
   // Never transitively merge separate pair rules.
-  eligible.sort((a,b)=>(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
+  eligible.sort((a,b)=>Number(a.fallback)-Number(b.fallback)||(b.rule.mode==="adjust")-(a.rule.mode==="adjust")||
     b.members.length-a.members.length||b.relevance-a.relevance||b.legacyOverlap-a.legacyOverlap||byId(a.rule,b.rule));
   const chosen=eligible[0];
   const sources=[source(primary,index,"primary"),...(chosen?.members??[]).filter(c=>c.id!==primary.id).map(c=>source(c,index,"integrated"))];
