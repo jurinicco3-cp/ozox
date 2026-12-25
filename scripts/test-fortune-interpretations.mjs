@@ -16,6 +16,27 @@ const fetchConfig=async path=>new Response(await fs.readFile(path));
 globalThis.fetch=fetchConfig;
 const configs=await loadConfigs("./config/");
 assert.equal(validateConfigs(configs),true);
+// Reviewed zodiac symbolism: preserve the ephemeris ordering and both
+// modern and traditional rulership conventions. No traits are luck scores.
+const zodiacRulers=["mars","venus","mercury","moon","sun","mercury","venus","pluto","jupiter","saturn","uranus","neptune"];
+const traditional={scorpio:"mars",aquarius:"saturn",pisces:"jupiter"};
+assert.deepEqual(configs.signs.signs.map(s=>s.ruling_planet),zodiacRulers);
+assert.deepEqual(Object.fromEntries(configs.signs.signs.filter(s=>s.traditional_ruler).map(s=>[s.id,s.traditional_ruler])),traditional);
+for(const field of ["principle","constructive","challenging","application"]){
+  const values=configs.signs.signs.map(s=>field==="principle"?s.principle:s.reviewed_traits[field]);
+  assert.equal(new Set(values).size,12,"distinct zodiac meanings: "+field);
+}
+for(const category of ["overall","love","money","work"])assert.equal(new Set(configs.signs.signs.map(s=>s.category_interpretations[category])).size,12);
+const badSigns=edit=>{const copy=structuredClone(configs);edit(copy.signs);assert.throws(()=>validateConfigs(copy),/星座設定/);};
+badSigns(d=>d.signs.reverse());
+badSigns(d=>d.signs[0].element="earth");
+badSigns(d=>d.signs[0].modality="fixed");
+badSigns(d=>delete d.signs[0].reviewed_traits.challenging);
+badSigns(d=>d.signs[0].reviewed_traits.application=" ");
+badSigns(d=>delete d.signs[0].category_interpretations.love);
+badSigns(d=>d.signs[0].category_interpretations.other="未レビュー");
+badSigns(d=>d.zodiac_system="sidereal");
+console.log("PASS: 12 symbolic sign principles, 36 reviewed traits, 48 category themes and zodiac metadata");
 const index=createInterpretationIndex(configs);
 assert.equal(index.aspects.size,214);assert.equal(index.states.size,266);
 assert.equal(index.actions.size,113);

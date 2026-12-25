@@ -90,6 +90,26 @@ export function validateConfigs(configs) {
     throw new Error("星座設定は12星座必要です");
   }
 
+  // The ephemeris stores tropical sign indices in this exact order. The
+  // reviewed traits are symbolic reference data, not additional scores.
+  const zodiacOrder=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+  const elements=["fire","earth","air","water"],modalities=["cardinal","fixed","mutable"];
+  const categoryIds=["overall","love","money","work"],traitKeys=["constructive","challenging","application"];
+  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+  const exactTextFields=(x,keys)=>x&&typeof x==="object"&&!Array.isArray(x)&&
+    Object.keys(x).length===keys.length&&keys.every(k=>nonempty(x[k]));
+  if(configs.signs.zodiac_system!=="tropical"||!nonempty(configs.signs.interpretation_policy)){
+    throw new Error("星座設定の方式・解釈方針が不正です");
+  }
+  for(const [i,sign] of configs.signs.signs.entries()){
+    if(!sign||sign.id!==zodiacOrder[i]||sign.element!==elements[i%4]||sign.modality!==modalities[i%3]||
+      !nonempty(sign.name)||!nonempty(sign.symbol)||!nonempty(sign.ruling_planet)||!nonempty(sign.principle)||
+      !Array.isArray(sign.keywords)||!sign.keywords.length||!sign.keywords.every(nonempty)||
+      !exactTextFields(sign.reviewed_traits,traitKeys)||!exactTextFields(sign.category_interpretations,categoryIds)){
+      throw new Error("星座設定の分類・解釈が不正です: "+zodiacOrder[i]);
+    }
+  }
+  
   if (
     !Array.isArray(configs.planets.planets) ||
     configs.planets.planets.length !== 10
