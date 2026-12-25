@@ -107,7 +107,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,68);
+assert.equal(relationIndex.rules.size,69);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -256,6 +256,26 @@ for(const category of ["overall","love","money","work"]){
 const libraNoMoney={...libraMoon,categoryRelevance:{money:0}};
 assert.equal(plan([{...saturnOpp,categoryRelevance:{money:1}},libraNoMoney],"money").rule_id,"libra-moon-saturn-responsibility");
 assert.equal(plan([{...saturnOpp,categoryRelevance:{money:0}},libraNoMoney],"money").rule_id,null);
+// Aquarius Moon + Pluto conjunction complements reflection and independent
+// ideas, retaining only the residence's explicit condition.
+const aquariusMoon=cand("residence:moon:aquarius"),plutoConj=cand("moon_pluto:conjunction");
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([plutoConj,aquariusMoon],category,quiet);
+    assert.equal(p.rule_id,"aquarius-moon-pluto-change");
+    assert.deepEqual(p.required_conditions,[{source_id:aquariusMoon.id,facet_or_anchor_id:"residence:moon:aquarius#emotional-excess"}]);
+  }
+  assert.equal(plan([aquariusMoon,plutoConj],category).rule_id,null);
+  assert.equal(plan([plutoConj,cand("residence:moon:capricorn")],category).rule_id,null);
+  assert.equal(plan([{...plutoConj,continuityStrength:0.39},aquariusMoon],category).rule_id,null);
+  assert.equal(plan([plutoConj,{...aquariusMoon,linkedTo:plutoConj.id}],category).rule_id,null);
+  assert.equal(plan([plutoConj,{...aquariusMoon,evidence:{...aquariusMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([plutoConj,aquariusMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([plutoConj,aquariusMoon,cand("ingress:moon:aquarius")],category).rule_id,null);
+}
+const aqNoMoney={...aquariusMoon,categoryRelevance:{money:0}};
+assert.equal(plan([{...plutoConj,categoryRelevance:{money:1}},aqNoMoney],"money").rule_id,"aquarius-moon-pluto-change");
+assert.equal(plan([{...plutoConj,categoryRelevance:{money:0}},aqNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -291,7 +311,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 68 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 69 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
