@@ -179,6 +179,24 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .period .fortune-card { border-top:1px solid #dec9a0; margin:0 14px; padding:22px 0 25px; }
 .period .fortune-time { display:none; }
 .period .star-title { text-align:left; font-size:19px; }
+/* Brief changes are references, not full planning blocks. Keep the native
+   details controls and the original timeline range, but visually subordinate
+   the compact rows to the regular fortune cards. */
+.period.period-short { border:0; border-left:2px solid var(--gold-line); border-radius:0; margin:0 0 9px 10px; }
+.period.period-short summary { padding:7px 10px; }
+.period-short .summary-time { font-size:14px; }
+.period-short .summary-kind { display:block; font-family:var(--sans); font-size:12px; font-weight:600; line-height:1.55; }
+.period-short .summary-primary { display:block; }
+.short-events, .summary-events { display:flex; flex-direction:column; gap:2px; }
+.short-event { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; }
+.short-event-time { font-family:Georgia,var(--serif); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.short-event-title { min-width:0; overflow-wrap:anywhere; }
+.fortune-card-short .short-caption { font-family:var(--sans); font-weight:600; font-size:13px; margin:0 0 5px; }
+.fortune-card-short .short-context { font-family:var(--sans); font-size:13px; margin:8px 0 16px; }
+.fortune-card-short .short-events { font-size:14px; }
+.period-short .fortune-card { padding:14px 0 18px; }
+.period-short .star-title { font-size:18px; }
+
 .sign-footer { margin-top:33px; scroll-margin-top:28px; }
 .sign-footer .zodiac-list { gap:10px; }
 .sign-footer .zodiac-card { min-height:81px; padding:2px 3px 9px; font-size:15px; }

@@ -313,6 +313,31 @@ function carryMilestones(target,...notes){
   const all=[...(target.periodAdvice.milestones??[]),...notes].sort((a,b)=>ms(a.exactTime)-ms(b.exactTime));
   if(all.length)target.periodAdvice={...target.periodAdvice,milestones:all};
 }
+// Remaining brief periods are not new planning opportunities. Preserve
+// their exact boundaries and every reviewed interpretation; use a distinct
+// presentation, rather than extending unrelated advice into their interval.
+function describeShortPeriod(period){
+  if(periodDuration(period)>=minimumAdviceMinutes)return null;
+  const seen=new Set(),events=[];
+  let important=false;
+  for(const f of period.sourceFortunes){
+    for(const c of f.allInfluences.filter(requiredBoundary)){
+      important=true;
+      const evidence=c.evidence;
+      for(const e of [evidence.event,...(evidence.exactEvents??[]),...(evidence.events??[])].filter(Boolean)){
+        const exactTime=e.exactTime??e.utc;
+        const t=ms(exactTime);
+        if(!Number.isFinite(t)||t<ms(f.startTime)||t>=ms(f.endTime))continue;
+        const title=e.type==="voc_start"?"月のボイドタイム開始":c.title;
+        const key=title+"|"+t;
+        if(seen.has(key))continue;
+        seen.add(key);events.push({source_id:c.id,title,exactTime,type:e.type??c.type});
+      }
+    }
+  }
+  events.sort((a,b)=>ms(a.exactTime)-ms(b.exactTime));
+  return {kind:important?"transition":"note",events};
+}
 export function presentationFortunes(schedule,signIndex,category="overall"){
   const result=[];
   for(const block of schedule?.blocks??[]){
@@ -354,6 +379,12 @@ export function presentationFortunes(schedule,signIndex,category="overall"){
       previous.endTime=current.endTime;previous.sourceFortunes.push(...current.sourceFortunes);
       previous.editorialBridges.push(...current.editorialBridges);carryMilestones(previous,...(current.periodAdvice.milestones??[]));result.splice(i,1);i--;
     }
+  }
+  // Keep the chronological partition used by the current card and the
+  // timeline identical. Only residual periods are presented as supplements.
+  for(const period of result){
+    const shortPeriod=describeShortPeriod(period);
+    if(shortPeriod)period.shortPeriod=shortPeriod;
   }
   return result;
 }

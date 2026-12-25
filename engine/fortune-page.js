@@ -37,11 +37,17 @@ const node=(tag,cls,text)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
 };
 export function renderFortune(fortune,dayEnd){
-  const card=node("article","fortune-card");
+  const brief=fortune.shortPeriod;
+  const card=node("article",brief?"fortune-card fortune-card-short":"fortune-card");
   card.dataset.startTime=fortune.startTime;card.dataset.endTime=fortune.endTime;card.dataset.sign=String(fortune.signIndex);
   card.append(node("h3","fortune-time",formatRange(fortune,dayEnd)));
   const advice=fortune.periodAdvice;
   const section=node("div","fortune-group");
+  if(brief){
+    section.append(node("p","short-caption",brief.kind==="transition"?"星の動き":"短い補足"));
+    if(brief.events.length)section.append(renderShortEvents(brief.events,"short-events"));
+    section.append(node("p","short-context","短い時間帯のため、行動を急ぐ必要はありません。"));
+  }
   section.append(node("h3","star-title",advice.stars.join("・")),node("p","star-meaning",advice.meaning));
   for(const milestone of advice.milestones??[]){
     const note=node("div","milestone-note"),heading=node("h4","milestone-heading");
@@ -53,7 +59,7 @@ export function renderFortune(fortune,dayEnd){
     node("h4","fortune-label",advice.hint_label),node("p","fortune-hint",advice.hint));
   if(advice.caution_hint)section.append(node("h4","fortune-label","星と上手に付き合うヒント"),node("p","fortune-hint",advice.caution_hint));
   if(advice.actions.length){
-    section.append(node("h4","fortune-label","おすすめの行動"));
+    section.append(node("h4","fortune-label",brief?"参考になる行動":"おすすめの行動"));
     const tags=node("ul","action-list");
     for(const action of advice.actions)tags.append(node("li","action-tag",action.label));
     section.append(tags);
@@ -61,9 +67,32 @@ export function renderFortune(fortune,dayEnd){
   card.append(section);
   return card;
 }
+function renderShortEvents(events,cls){
+  const list=node("span",cls);
+  const byInstant=new Map();
+  for(const event of events){
+    const group=byInstant.get(event.exactTime)??[];
+    group.push(event.title);byInstant.set(event.exactTime,group);
+  }
+  for(const [exactTime,titles] of byInstant){
+    const item=node("span","short-event"),time=node("time","short-event-time",clock(exactTime,true));
+    time.dateTime=exactTime;
+    item.append(time,node("span","short-event-title",[...new Set(titles)].join("・")));list.append(item);
+  }
+  return list;
+}
 export function renderPeriod(fortune,dayEnd){
-  const details=node("details","period"),summary=node("summary");
-  const stars=node("span","summary-stars");stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
+  const brief=fortune.shortPeriod,details=node("details",brief?"period period-short period-"+brief.kind:"period"),summary=node("summary");
+  const stars=node("span","summary-stars");
+  if(brief){
+    stars.append(node("span","summary-kind",brief.kind==="transition"?"星の動き":"短い補足"));
+    if(brief.events.length){
+      stars.append(renderShortEvents(brief.events,"summary-events"));
+      const pointSources=new Set(brief.events.map(e=>e.source_id));
+      const rest=fortune.periodAdvice.stars.filter((_,i)=>!pointSources.has(fortune.periodAdvice.influenceIds[i]));
+      if(rest.length)stars.append(node("span","summary-primary",rest.join("・")));
+    }else stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
+  }else stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
   summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),stars);
   details.append(summary,renderFortune(fortune,dayEnd));
   return details;
