@@ -107,7 +107,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,66);
+assert.equal(relationIndex.rules.size,67);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -214,6 +214,28 @@ const noMoneyMoon={...scorpioMoon,categoryRelevance:{money:0}};
 assert.equal(plan([{...plutoSquare,categoryRelevance:{money:1}},noMoneyMoon],"money").rule_id,"scorpio-moon-pluto-depth");
 assert.equal(plan([{...plutoSquare,categoryRelevance:{money:0}},noMoneyMoon],"money").rule_id,null);
 assert.equal(plan([{...express,categoryRelevance:{work:1}},{...capMercury,categoryRelevance:{work:0}}],"work").rule_id,null);
+// Gemini Moon complements the harmonious Pluto trine. Only the explicitly
+// reviewed residence condition is retained; the trine does not add a risk.
+const geminiMoon=cand("residence:moon:gemini"),plutoTrine=cand("moon_pluto:trine");
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([plutoTrine,geminiMoon],category,quiet);
+    assert.equal(p.rule_id,"gemini-moon-pluto-curiosity");
+    assert.deepEqual(p.required_conditions,[{source_id:geminiMoon.id,facet_or_anchor_id:"residence:moon:gemini#emotional-excess"}]);
+  }
+  assert.equal(plan([geminiMoon,plutoTrine],category).rule_id,null);
+  assert.equal(plan([plutoTrine,cand("residence:moon:taurus")],category).rule_id,null);
+  assert.equal(plan([{...plutoTrine,continuityStrength:0.39},geminiMoon],category).rule_id,null);
+  assert.equal(plan([plutoTrine,{...geminiMoon,linkedTo:plutoTrine.id}],category).rule_id,null);
+  assert.equal(plan([plutoTrine,{...geminiMoon,evidence:{...geminiMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([plutoTrine,geminiMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([plutoTrine,geminiMoon,cand("ingress:moon:gemini")],category).rule_id,null);
+}
+assert.equal(plan([plutoTrine,geminiMoon,cand("residence:sun:scorpio")],"overall").rule_id,"reflection-and-depth");
+for(const c of ["overall","work"])assert.equal(plan([plutoTrine,geminiMoon,cand("mars_saturn:trine")],c).rule_id,"focused-change");
+const geminiNoMoney={...geminiMoon,categoryRelevance:{money:0}};
+assert.equal(plan([{...plutoTrine,categoryRelevance:{money:1}},geminiNoMoney],"money").rule_id,"gemini-moon-pluto-curiosity");
+assert.equal(plan([{...plutoTrine,categoryRelevance:{money:0}},geminiNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -249,7 +271,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 66 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 67 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
