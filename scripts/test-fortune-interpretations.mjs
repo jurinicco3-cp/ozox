@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,74);
+assert.equal(relationIndex.rules.size,75);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -380,6 +380,25 @@ for(const category of ["overall","love","money","work"]){
 }
 assert.equal(plan([{...mercuryOpp,categoryRelevance:{money:1}},leoNoMoney],"money").rule_id,"leo-moon-mercury-expression");
 assert.equal(plan([{...mercuryOpp,categoryRelevance:{money:0}},leoNoMoney],"money").rule_id,null);
+// Cancer Moon + Saturn square: need for closeness and responsibility pressure.
+const saturnSquare=cand("moon_saturn:square"),cancerMoon=cand("residence:moon:cancer");
+const cancerNoMoney={...cancerMoon,categoryRelevance:{money:0}};
+for(const category of ["overall","love","money","work"]){
+  for(const quiet of [false,true]){
+    const p=plan([saturnSquare,cancerMoon],category,quiet);
+    assert.equal(p.rule_id,"cancer-moon-saturn-care");
+    assert.deepEqual(new Set(p.required_conditions.map(c=>c.facet_or_anchor_id)),new Set(["moon_saturn:square#application","moon_saturn:square#rest","residence:moon:cancer#application","residence:moon:cancer#emotional-excess"]));
+  }
+  assert.equal(plan([cancerMoon,saturnSquare],category).rule_id,null);
+  assert.equal(plan([saturnSquare,cand("residence:moon:libra")],category).rule_id,null);
+  assert.equal(plan([{...saturnSquare,continuityStrength:0.39},cancerMoon],category).rule_id,null);
+  assert.equal(plan([saturnSquare,{...cancerMoon,linkedTo:saturnSquare.id}],category).rule_id,null);
+  assert.equal(plan([saturnSquare,{...cancerMoon,evidence:{...cancerMoon.evidence,interval:{startTime:"2026-12-20T04:00:00Z",endTime:"2026-12-20T06:00:00Z"}}}],category).rule_id,null);
+  assert.equal(plan([saturnSquare,cancerMoon,cand("voc")],category).rule_id,null);
+  assert.equal(plan([saturnSquare,cancerMoon,cand("ingress:moon:cancer")],category).rule_id,null);
+}
+assert.equal(plan([{...saturnSquare,categoryRelevance:{money:1}},cancerNoMoney],"money").rule_id,"cancer-moon-saturn-care");
+assert.equal(plan([{...saturnSquare,categoryRelevance:{money:0}},cancerNoMoney],"money").rule_id,null);
 const friendly=cand("mercury_venus:sextile"),care=cand("venus_saturn:trine");
 assert.equal(plan([voc,friendly],"money").rule_id,"voc-friendly-exchange");
 assert.equal(plan([voc,friendly,care],"money").rule_id,"voc-care-and-trust");
@@ -415,7 +434,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 74 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 75 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));
