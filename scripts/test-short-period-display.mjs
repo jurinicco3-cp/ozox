@@ -81,8 +81,8 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       if(important)assert.match(summary.textContent,/重要/);
       else assert.equal(summary.textContent,formatRange(p,s.endTime)+d.stars.join("・"));
       for(const e of p.shortPeriod.events){
-        assert.ok(card.textContent.includes(e.title));
-        assert.ok(card.find("time").some(el=>el.dateTime===e.exactTime));
+        assert.ok(d.influenceIds.includes(e.source_id)||d.milestones?.some(m=>m.source_id===e.source_id),"point source remains in the selected interpretation");
+        assert.ok(!card.find("time").some(el=>el.dateTime===e.exactTime),"no duplicate point-time row in the short card");
       }
       assert.ok(card.textContent.includes(d.meaning)&&card.textContent.includes(d.guidance)&&card.textContent.includes(d.hint));
       if(d.caution_hint)assert.ok(card.textContent.includes(d.caution_hint));
@@ -101,8 +101,10 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       if(category==="overall"&&sign===0&&formatRange(p,s.endTime)==="07:12〜07:15"&&a.getDate()===28&&a.getMonth()===11){
         assert.equal(p.shortPeriod.kind,"transition");
         assert.equal(summary.textContent,"07:12〜07:15重要月の乙女座入り・月のボイドタイム終了");
-        assert.match(card.textContent,/07:12:50月の乙女座入り・月のボイドタイム終了/);
-        assert.equal(card.find("time").filter(el=>el.dateTime==="2026-12-27T22:12:50.843939Z").length,1);exampleTransition=true;
+        assert.doesNotMatch(card.textContent,/07:12:50/);
+        assert.equal(card.find("h3").filter(el=>el.className==="star-title"&&el.textContent==="月の乙女座入り・月のボイドタイム終了").length,1);
+        assert.ok(p.shortPeriod.events.every(e=>e.exactTime==="2026-12-27T22:12:50.843939Z"));
+        exampleTransition=true;
       }
     }
   }

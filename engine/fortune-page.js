@@ -47,7 +47,6 @@ export function renderFortune(fortune,dayEnd){
   const milestones=advice.milestones??[];
   section.append(node("h3","star-title",advice.stars.join("・")));
   if(brief){
-    if(brief.events.length)section.append(renderShortEvents(brief.events,"short-events"));
     section.append(node("p","short-context","短い時間帯なので、過ごし方の参考にしましょう。"));
   }
   section.append(node("p","star-meaning",advice.meaning));
@@ -69,26 +68,12 @@ export function renderFortune(fortune,dayEnd){
   card.append(section);
   return card;
 }
-function renderShortEvents(events,cls){
-  const list=node("span",cls);
-  const byInstant=new Map();
-  for(const event of events){
-    const group=byInstant.get(event.exactTime)??[];
-    group.push(event.title);byInstant.set(event.exactTime,group);
-  }
-  for(const [exactTime,titles] of byInstant){
-    const item=node("span","short-event"),time=node("time","short-event-time",clock(exactTime,true));
-    time.dateTime=exactTime;
-    item.append(time,node("span","short-event-title",[...new Set(titles)].join("・")));list.append(item);
-  }
-  return list;
-}
 export function renderPeriod(fortune,dayEnd){
   const brief=fortune.shortPeriod,details=node("details",brief?"period period-short period-"+brief.kind:"period"),summary=node("summary");
   const stars=node("span","summary-stars");
   if(fortune.importantEvents?.length)stars.append(importantTag());
-  // The closed row is a glanceable schedule: one range, the status tag
-  // and the selected stars. Actual point times belong in the open card.
+  // One range, the status tag and the selected stars. Exact event
+  // timestamps remain in evidence; independent milestone notes retain time.
   stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
   summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),stars);
   details.append(summary,renderFortune(fortune,dayEnd));
