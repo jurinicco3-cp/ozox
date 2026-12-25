@@ -2954,6 +2954,13 @@
             "caution": "調べる目的と時間の区切りを決め、ほかの業務の優先順位も確認しておきましょう。"
           }
         }
+      },
+      "reviewed_explanation": {
+        "interpretation_ids": [
+          "moon_pluto:square",
+          "residence:moon:scorpio"
+        ],
+        "text": "感情や内面を象徴する月が、物事の本質を深く知ろうとする蠍座に滞在し、大きな変化を象徴する冥王星とぶつかり合う配置です。"
       }
     },
     "gemini-moon-pluto-curiosity": {

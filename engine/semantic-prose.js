@@ -95,6 +95,18 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(rule.mode==="separate"){if(p)fail("別扱いの文章 "+rule.id);continue;}
     if(!text(p?.guidance)||forbidden.test(p.guidance)||!p.applications||
       Object.keys(p.applications).sort().join()!==rule.categories.slice().sort().join())fail("統合文章 "+rule.id);
+    // Optional editorial explanation for the exact reviewed integration.
+    // The original meaning of each member is still checked by the rule's
+    // full source basis. No explanation is inferred for other combinations.
+    if(p.reviewed_explanation!==undefined){
+      const e=p.reviewed_explanation;
+      const symbols=rule.member_ids.flatMap(id=>profiles.get(id).symbols);
+      if(!e||!Array.isArray(e.interpretation_ids)||
+        e.interpretation_ids.length!==rule.member_ids.length||
+        e.interpretation_ids.some((id,i)=>id!==rule.member_ids[i])||
+        !text(e.text)||forbidden.test(e.text)||symbols.some(symbol=>!e.text.includes(symbol.name)))
+        fail("統合説明の根拠 "+rule.id);
+    }
     // VOC is always shown with separate practical advice and caution.
     // Every other adjustment must now carry an explicit, reviewed choice:
     // keep the source-backed guidance together, or separate a distinct caution.
@@ -305,7 +317,12 @@ export function renderSemanticAdvice(fortune,plan,index){
   // Rule order is stable independent of which member scored as the anchor.
   const ordered=integrated?index.semanticIntegration.rules.get(plan.rule_id).member_ids.map(id=>active.find(s=>s.interpretationId===id)):active;
   const visible=[...ordered,...context];
-  const explanationGroups=compactExplanations(visible);
+  // For an explicitly reviewed explanation, compact only those exact
+  // active members. Independent required context must remain visible.
+  const explanationGroups=integrated?.reviewed_explanation?
+    [{kind:"reviewed_integration",source_ids:ordered.map(s=>s.id),shared_body:null,aspect:null,
+      rule_id:plan.rule_id,text:integrated.reviewed_explanation.text},...compactExplanations(context)]:
+    compactExplanations(visible);
   const meaning=join(explanationGroups.map(g=>g.text));
   const variant=fortune.quiet?"quiet":"day";
   const app=integrated?integrated.applications[plan.category][variant]:singleApplication(primary.profile,plan.category,fortune.quiet,index);

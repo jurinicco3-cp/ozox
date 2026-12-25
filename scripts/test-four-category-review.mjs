@@ -200,7 +200,13 @@ function verify(f,plan,advice,category){
   assert.equal(advice.guidance,[...new Set(tendencies.map((g,i)=>i?"また、"+g.text:g.text))].join(""));
   for(const g of explanationGroups){
     const ps=g.source_ids.map(id=>index.semanticProfiles.get(actual.get(id).interpretationId));
-    if(g.kind==="shared_aspect"){
+    if(g.kind==="reviewed_integration"){
+      assert.equal(g.rule_id,plan.rule_id);
+      const e=configs.semanticProse.integrations[plan.rule_id].reviewed_explanation;
+      assert.deepEqual(ps.map(p=>p.id),e.interpretation_ids);
+      assert.equal(g.text,e.text);
+      for(const name of new Set(ps.flatMap(p=>p.symbols.map(x=>x.name))))assert.ok(g.text.includes(name));
+    }else if(g.kind==="shared_aspect"){
       assert.ok(ps.length>1&&ps.every(p=>p.placement.kind==="aspect"&&p.placement.aspect===g.aspect&&p.placement.bodies.includes(g.shared_body)));
       const names=new Set(ps.flatMap(p=>p.symbols.filter(x=>x.kind==="body").map(x=>x.name)));
       for(const name of names)assert.equal(g.text.split(name).length,2,g.text+" shared symbol once");
@@ -413,6 +419,12 @@ for(const c of categories){
   const a=synthesized(scorpioPlutoIds,c,false),b=synthesized(scorpioPlutoIds,c,true);
   assertSameSky(a,b,c+" Scorpio Moon + Pluto");
   assert.equal(a.ruleId,"semantic:scorpio-moon-pluto-depth");
+  assert.equal(a.meaning,"感情や内面を象徴する月が、物事の本質を深く知ろうとする蠍座に滞在し、大きな変化を象徴する冥王星とぶつかり合う配置です。");
+  assert.equal(a.meaning.split("月").length,2);
+  assert.equal(a.semanticTrace.explanation_groups.length,1);
+  assert.equal(a.semanticTrace.explanation_groups[0].kind,"reviewed_integration");
+  assert.equal(a.semanticTrace.explanation_groups[0].source_ids.length,2);
+
   assert.equal(a.stars.length,2);
   assert.match(a.guidance,/時間です/);
   assert.ok(a.caution_hint&&a.hint!==a.caution_hint&&a.actions.length&&b.actions.length);
@@ -687,6 +699,11 @@ function invalid(change){
   assert.throws(()=>createInterpretationIndex(c),/意味文章設定/);
 }
 invalid(d=>delete d.integrations["growth-curiosity"]);
+invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation={interpretation_ids:["moon_pluto:square"],text:"月が冥王星とぶつかり合う配置です。"});
+invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text="月と冥王星がぶつかり合う配置です。");
+invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.interpretation_ids.reverse());
+invalid(d=>d.integrations["scorpio-moon-pluto-depth"].reviewed_explanation.text="");
+
 invalid(d=>delete d.integrations["initiative-responsibility-pressure"].caution_policy);
 invalid(d=>d.integrations["initiative-responsibility-pressure"].caution_policy="unknown");
 invalid(d=>delete d.integrations["initiative-responsibility-pressure"].applications.overall.quiet.caution);
