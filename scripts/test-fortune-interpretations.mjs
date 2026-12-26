@@ -406,7 +406,7 @@ const vjt=cand("venus_jupiter:trine"),vjs=cand("venus_jupiter:square");
 for(const [companion,rule] of [[vjt,"voc-venus-jupiter-enjoyment"],[vjs,"voc-venus-jupiter-budget"]]){
   const p=plan([voc,companion],"money");
   assert.equal(p.rule_id,rule);
-  assert.equal(plan([voc,companion],"love").rule_id,null);
+  assert.equal(plan([voc,companion],"love").rule_id,companion===vjt?rule:null);
   assert.equal(plan([voc,{...companion,categoryRelevance:{money:0}}],"money").rule_id,null);
   assert.equal(plan([voc,{...companion,continuityStrength:0.39}],"money").rule_id,null);
   assert.equal(plan([voc,{...companion,linkedTo:voc.id}],"money").rule_id,null);

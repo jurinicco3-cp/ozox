@@ -2687,7 +2687,10 @@
       "id": "voc-venus-jupiter-enjoyment",
       "mode": "adjust",
       "categories": [
-        "money"
+        "money",
+        "overall",
+        "love",
+        "work"
       ],
       "topic": "resources",
       "reason": "喜びや満足を味わう金星・木星の調和を、無理のない予算で楽しむことに活かす。VOCの金額や条件の確認を別に残し、普段の行動を止めない。",
@@ -2716,7 +2719,10 @@
         }
       ],
       "fallback_categories": [
-        "money"
+        "money",
+        "overall",
+        "love",
+        "work"
       ],
       "voc_single_only": true
     },

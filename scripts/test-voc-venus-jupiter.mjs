@@ -9,7 +9,12 @@ import {requiredContext,lunarThemeMinimum} from "../engine/period-advice.js";
 import {compatibleTime} from "../engine/fortune-candidates.js";
 process.env.TZ="Asia/Tokyo";globalThis.location={href:"https://test.invalid/oz/index.html"};
 globalThis.fetch=async p=>new Response(await fs.readFile(p));
-const now=await loadConfigs("./config/"),old=structuredClone(now);
+const now=await loadConfigs("./config/");
+// Isolate the original money-only stage, excluding later category additions.
+const moneyTrine=now.semanticIntegration.rules.find(r=>r.id==="voc-venus-jupiter-enjoyment");
+moneyTrine.categories=["money"];moneyTrine.fallback_categories=["money"];
+for(const c of ["overall","love","work"])delete now.semanticProse.integrations[moneyTrine.id].applications[c];
+const old=structuredClone(now);
 const rules=new Map([["voc-venus-jupiter-enjoyment","venus_jupiter:trine"],["voc-venus-jupiter-budget","venus_jupiter:square"]]);
 old.semanticIntegration.rules=old.semanticIntegration.rules.filter(r=>!rules.has(r.id));
 for(const id of rules.keys())delete old.semanticProse.integrations[id];

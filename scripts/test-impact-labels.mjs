@@ -40,7 +40,7 @@ const advice=({impact_labels,...a})=>a;
 const allowed=(f,category)=>{
  const a=f.periodAdvice,rule=a.semanticTrace.rule_id,sources=a.semanticTrace.tendency;
  if(sources.length!==1&&rule===null)return [];
- if(rule==="voc-venus-jupiter-enjoyment"&&category==="money")return f.quiet?["caution"]:["chance","caution"];
+ if(rule==="voc-venus-jupiter-enjoyment"&&["money","love"].includes(category))return f.quiet?["caution"]:["chance","caution"];
  if(rule==="voc-venus-jupiter-budget"&&category==="money")return ["caution"];
  if(rule==="aquarius-moon-pluto-change"&&category==="overall")return ["change"];
  if(rule==="review-before-concluding"&&["overall","work","money"].includes(category))return ["review"];
@@ -71,7 +71,8 @@ for(const quiet of [false,true]){
  const tiny={...f,startTime:"2026-12-20T00:00:00Z",endTime:"2026-12-20T00:05:00Z"};
  const slots=presentationFortunes({blocks:[{moneyTimetable:[tiny]}]},0,"money");
  assert.deepEqual(slots[0].impactLabels,["caution"]);
- assert.equal(synthetic(["voc","venus_jupiter:trine"],"love",quiet).periodAdvice.impact_labels,undefined);
+ assert.deepEqual(synthetic(["voc","venus_jupiter:trine"],"love",quiet).periodAdvice.impact_labels,quiet?["caution"]:["chance","caution"]);
+ for(const c of ["overall","work"])assert.equal(synthetic(["voc","venus_jupiter:trine"],c,quiet).periodAdvice.impact_labels,undefined);
 }
 const dates=Array.from({length:69},(_,i)=>new Date(Date.parse("2026-12-22T00:00+09:00")+i*86400000+9*3600000).toISOString().slice(0,10));
 for(const date of dates){
