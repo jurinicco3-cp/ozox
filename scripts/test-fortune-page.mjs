@@ -224,20 +224,21 @@ currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
 assert.equal(els.currentSection.hidden,false);
-// The summary no longer promotes an astronomical milestone into an impact label. The exact point
-// event remains in the opened card, also used for the current fortune.
+// The new reviewed surrounding VOC applications make the exact solar
+// ingress an independent short period instead of a redundant note.
 currentTime=+new realDate("2026-12-22T05:49:00+09:00");await tick();await waitFor("2026-12-22");
 els.overallCategory.click();
-const notePeriod=periods().find(p=>p.children[0].textContent.includes("02:26〜07:27"));
-assert.ok(notePeriod);
-assert.equal(notePeriod.children[0].textContent,"02:26〜07:27月のボイドタイム");
-assert.equal(notePeriod.children[0].querySelectorAll("time").length,0);
-const noteTime=notePeriod.children[1].querySelectorAll("time")[0];
-assert.equal(noteTime.dateTime,"2026-12-21T20:50:14.182552Z");
-assert.match(notePeriod.children[1].textContent,/05:50.*太陽の山羊座入り.*目標と日々の取り組みを結びつける節目です/);
-assert.equal(els.currentTimeFortune.children[0].textContent,notePeriod.children[1].textContent);
+const preceding=periods().find(p=>p.children[0].textContent.includes("02:26〜05:50"));
+assert.ok(preceding);
+assert.equal(els.currentTimeFortune.children[0].textContent,preceding.children[1].textContent);
+const transitionPeriod=periods().find(p=>p.children[0].textContent.includes("05:50〜06:00"));
+assert.ok(transitionPeriod);
+assert.equal(transitionPeriod.children[0].textContent,"05:50〜06:00太陽の山羊座入り・月のボイドタイム");
+assert.equal(transitionPeriod.children[0].querySelectorAll("time").length,0);
+assert.match(transitionPeriod.children[1].textContent,/太陽の山羊座入り.*目標と日々の取り組みを結びつける節目です/);
+assert.doesNotMatch(transitionPeriod.children[1].textContent,/05:50:14/);
 currentTime=+new realDate("2026-12-22T05:51:00+09:00");await tick();
-assert.equal(els.currentTimeFortune.children[0].textContent,notePeriod.children[1].textContent);
+assert.equal(els.currentTimeFortune.children[0].textContent,transitionPeriod.children[1].textContent);
 currentTime=+new realDate("2026-12-31T23:59:00+09:00");await tick();await waitFor("2026-12-31");
 currentTime=+new realDate("2027-01-01T00:01:00+09:00");await tick();await waitFor("2027-01-01");
 assert.equal(els.currentSection.hidden,false);

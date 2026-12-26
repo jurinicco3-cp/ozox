@@ -24,7 +24,7 @@ const {buildJsonSchedule:oldBuild}=await import(pathToFileURL(path.join(previous
 const old=await oldLoad(path.join(previous,"config")+"/"),now=await loadConfigs("./config/");
 // This historical audit isolates the ten Moon rules; later VOC additions
 // are covered by test-voc-venus-jupiter.mjs instead.
-const laterVocRules=new Set(["voc-venus-jupiter-enjoyment","voc-venus-jupiter-budget"]);
+const laterVocRules=new Set(["voc-venus-jupiter-enjoyment","voc-venus-jupiter-budget",...now.semanticIntegration.rules.filter(r=>r.voc_review_wave>0).map(r=>r.id)]);
 now.semanticIntegration.rules=now.semanticIntegration.rules.filter(r=>!laterVocRules.has(r.id));
 for(const id of laterVocRules)delete now.semanticProse.integrations[id];
 const index=createInterpretationIndex(now);

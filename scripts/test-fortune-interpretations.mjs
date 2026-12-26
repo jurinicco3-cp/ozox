@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,77);
+assert.equal(relationIndex.rules.size,82);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -170,7 +170,7 @@ const voc=cand("voc"),context=plan([sj,msag,voc]);
 assert.equal(context.mode,"common");
 assert.equal(context.sources.find(s=>s.id===voc.id).role,"context");
 assert.ok(context.required_conditions.some(x=>x.source_id===voc.id));
-assert.equal(plan([voc,sj,msag]).mode,"single");
+assert.equal(plan([voc,sj,msag]).rule_id,"voc-build-on-progress");
 const express=cand("sun_mercury:conjunction");
 assert.equal(plan([voc,express],"work").rule_id,"voc-express-thoughts");
 assert.equal(plan([voc,{...express,categoryRelevance:{work:0}}],"work").rule_id,null);
@@ -418,6 +418,12 @@ for(const [companion,rule] of [[vjt,"voc-venus-jupiter-enjoyment"],[vjs,"voc-ven
   assert.deepEqual(new Set(p.required_conditions.map(c=>c.source_id)),new Set(companion===vjs?[voc.id,vjs.id]:[voc.id]));
 }
 assert.equal(plan([voc,cand("mercury_mars:opposition")],"money").rule_id,null);
+// Newly approved fallbacks must keep the earlier rule eligible even
+// when the new companion has greater strength or category relevance.
+const mercuryJupiter=cand("mercury_jupiter:trine");
+assert.equal(plan([voc,mercuryJupiter],"money").rule_id,"voc-connect-and-learn");
+assert.equal(plan([voc,{...vjt,continuityStrength:0.4},mercuryJupiter],"money").rule_id,"voc-venus-jupiter-enjoyment");
+assert.equal(plan([voc,{...express,categoryRelevance:{money:1}}],"money").rule_id,"voc-express-money-thoughts");
 const ingress=cand("ingress:moon:aries");
 const vocEnd=cand("voc_end",{linkedTo:ingress.id});
 const transition=plan([ingress,vocEnd,cand("residence:moon:aries",{linkedTo:ingress.id})]);
@@ -441,6 +447,10 @@ invalidRelation(d=>d.policy.transitive_merge=true);
 invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-venus-jupiter-budget").voc_companion_attention_reviewed);
 invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-venus-jupiter-budget").fallback_categories);
 invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-venus-jupiter-budget").voc_single_only);
+invalidRelation(d=>d.rules.find(r=>r.id==="voc-connect-and-learn").voc_review_wave=0);
+invalidRelation(d=>d.rules.find(r=>r.id==="voc-connect-and-learn").voc_review_wave=-1);
+invalidRelation(d=>d.rules.find(r=>r.id==="voc-connect-and-learn").voc_review_wave=0.5);
+invalidRelation(d=>delete d.rules.find(r=>r.id==="voc-connect-and-learn").voc_single_only);
 invalidRelation(d=>d.rules.find(r=>r.id==="voc-venus-jupiter-enjoyment").voc_companion_attention_reviewed=true);
 invalidRelation(d=>d.rules.find(r=>r.id==="growth-curiosity").voc_companion_attention_reviewed=true);
 
@@ -456,7 +466,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 77 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 82 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

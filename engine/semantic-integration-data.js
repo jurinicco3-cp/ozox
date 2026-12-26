@@ -46,6 +46,8 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
     // are retained by the plan and the prose compiler requires separate caution.
     if(r.voc_single_only!==undefined&&(r.voc_single_only!==true||!vocCompanion||
       r.categories.some(c=>!fallbackCategories.includes(c))))fail("VOC単独の補完 "+r.id);
+    if(r.voc_review_wave!==undefined&&(r.voc_single_only!==true||
+      !Number.isSafeInteger(r.voc_review_wave)||r.voc_review_wave<1))fail("VOC補完のレビュー順 "+r.id);
     if(r.voc_companion_attention_reviewed!==undefined&&
       (r.voc_companion_attention_reviewed!==true||!companionAttention||
         r.voc_single_only!==true))fail("VOCの個別注意レビュー "+r.id);
@@ -62,7 +64,7 @@ export function compileSemanticIntegration(config,profiles,concepts,categories){
       if(seen.has(key))fail("組み合わせ重複 "+key);
       seen.add(key);
     }
-    const rule={id:r.id,mode:r.mode,categories:[...r.categories],fallback_categories:[...fallbackCategories],topic:r.topic,reason:r.reason,shared_concepts:[...r.shared_concepts],member_ids:ids,voc_single_only:r.voc_single_only===true};
+    const rule={id:r.id,mode:r.mode,categories:[...r.categories],fallback_categories:[...fallbackCategories],topic:r.topic,reason:r.reason,shared_concepts:[...r.shared_concepts],member_ids:ids,voc_single_only:r.voc_single_only===true,voc_review_wave:r.voc_review_wave??0};
     rules.set(rule.id,rule);
     for(const id of ids){
       if(!byProfile.has(id))byProfile.set(id,[]);

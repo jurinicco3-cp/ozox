@@ -10,6 +10,8 @@ import {compatibleTime} from "../engine/fortune-candidates.js";
 process.env.TZ="Asia/Tokyo";globalThis.location={href:"https://test.invalid/oz/index.html"};
 globalThis.fetch=async p=>new Response(await fs.readFile(p));
 const now=await loadConfigs("./config/");
+for(const r of now.semanticIntegration.rules.filter(r=>r.voc_review_wave>0))delete now.semanticProse.integrations[r.id];
+now.semanticIntegration.rules=now.semanticIntegration.rules.filter(r=>!(r.voc_review_wave>0));
 // Isolate the original money-only stage, excluding later category additions.
 const moneyTrine=now.semanticIntegration.rules.find(r=>r.id==="voc-venus-jupiter-enjoyment");
 moneyTrine.categories=["money"];moneyTrine.fallback_categories=["money"];

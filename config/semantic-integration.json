@@ -2763,6 +2763,212 @@
       ],
       "voc_companion_attention_reviewed": true,
       "voc_single_only": true
+    },
+    {
+      "id": "voc-express-money-thoughts",
+      "mode": "adjust",
+      "categories": [
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "考えや希望を言葉にして整理する力を、支出の優先順位や条件を明確にするために活かす。金額・契約内容の確認を残す。既存の太陽・水星の統合の金運補完。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "sun_mercury:conjunction",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、考えや会話を象徴する水星が重なる配置です。",
+            "guidance": "考えていることを言葉にしやすく、自分の意見がまとまりそうです。",
+            "hint": "頭の中にある考えを文章やメモにしてみましょう。伝えたいことがはっきりしそうです。"
+          },
+          "anchors": [
+            "expression",
+            "organize"
+          ]
+        }
+      ],
+      "fallback_categories": [
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 1
+    },
+    {
+      "id": "voc-connect-and-learn",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "learning",
+      "reason": "幅広い情報をつなげて理解を深め、身近なことに活かす意味を残す。情報を思い込みで判断しない確認を別に添える。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_jupiter:trine",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "幅広い情報をつなげて考えやすく、学びが深まりそうです。",
+            "hint": "読んだ内容をまとめたり、学んだことを身近な場面で試したりしてみましょう。"
+          },
+          "anchors": [
+            "information",
+            "learning"
+          ]
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 1
+    },
+    {
+      "id": "voc-enjoy-art-and-beauty",
+      "mode": "adjust",
+      "categories": [
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "優しさや美しさ、作品への喜びを味わい、自分が満足できる楽しみのための予算を考える。購入条件の確認を別に残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_neptune:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、夢や想像力を象徴する海王星が調和する配置です。",
+            "guidance": "優しさや美しさを感じることを、自然に楽しめそうです。",
+            "hint": "好きな作品や創作にじっくり時間を使い、心地よいひとときを過ごしてみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 1
+    },
+    {
+      "id": "voc-money-into-action",
+      "mode": "adjust",
+      "categories": [
+        "money"
+      ],
+      "topic": "resources",
+      "reason": "考えと行動をかみ合わせて作業を進める意味を、家計の記録・支払い予定・書類の整理に活かす。記録や条件を確かめる。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_mars:trine",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "考えと行動のまとまりがよく、作業をテンポよく進められそうです。",
+            "hint": "書類作成や練習など、考えたことを形にする作業に時間を使ってみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 1
+    },
+    {
+      "id": "voc-build-on-progress",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "work"
+      ],
+      "topic": "learning",
+      "reason": "積み重ねへの手応えを感じ、今までできるようになったことを土台に前向きに取り組む。思い込みや確認不足に気を配る。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "sun_jupiter:trine",
+          "basis": {
+            "meaning": "自分らしさを象徴する太陽と、成長や可能性を象徴する木星が調和する配置です。",
+            "guidance": "自分が積み重ねてきたことに手応えを感じ、前向きに取り組めそうです。",
+            "hint": "今までできるようになったことを土台にして、好きな活動を深めたり、興味のあることに取り組んだりしてみましょう。"
+          },
+          "anchors": [
+            "progress"
+          ]
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "work"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 1
     }
   ]
 }
