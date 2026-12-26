@@ -181,8 +181,12 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .period .star-title { text-align:left; font-size:19px; }
 /* Brief references use the same card, spacing, and typography as all
    other periods. Only arrange their additional labels and event times. */
-/* Importance marks an actual milestone, not a negative forecast. */
-.important-tag { display:inline-block; vertical-align:baseline; margin-inline-end:6px; padding:2px 10px; font-size:12px; font-family:var(--sans); font-weight:600; border-radius:100px; line-height:1.65; background:#eee2ca; color:var(--ink-strong); white-space:nowrap; }
+/* Reviewed practical impact, separate from astronomical importance. */
+.impact-tag { display:inline-block; vertical-align:baseline; margin-inline-end:6px; padding:2px 10px; font-size:12px; font-family:var(--sans); font-weight:600; border-radius:100px; line-height:1.65; white-space:nowrap; }
+.impact-chance { background:#dce9d9; color:#234a35; }
+.impact-caution { background:#f3e2bb; color:#654614; }
+.impact-change { background:#dde5ee; color:#234b70; }
+.impact-review { background:#e9e0ef; color:#59436b; }
 .short-context { margin:8px 0 16px; }
 
 .sign-footer { margin-top:33px; scroll-margin-top:28px; }

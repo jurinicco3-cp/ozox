@@ -42,7 +42,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       stats.shown++;stats.merged+=p.editorialBridges.length;
       if(i)assert.equal(periods[i-1].endTime,p.startTime);
       if(prior){
-        const strip=({shortPeriod,importantEvents,...original})=>original;
+        const strip=({shortPeriod,importantEvents,impactLabels,...original})=>original;
         assert.deepEqual(strip(p),strip(prior[i]),"presentation-only change");
       }
       const short=Date.parse(p.endTime)-Date.parse(p.startTime)<minimumAdviceMinutes*60000;
@@ -57,13 +57,16 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       }
       const eventKey=xs=>[...new Set(xs.map(x=>JSON.stringify(x)))].sort();
       assert.deepEqual(eventKey((p.importantEvents??[]).map(e=>[e.title,e.exactTime])),eventKey(expected));
-      const badges=n=>n.find("span").filter(el=>el.className==="important-tag");
-      assert.equal(badges(summary).length,expected.length?1:0);
-      assert.equal(badges(card).length,0,"importance tag belongs only in the timeline summary");
+      const names={chance:"チャンス",caution:"注意",change:"変化",review:"見直し"};
+      const badges=n=>n.find("span").filter(el=>el.className.startsWith("impact-tag "));
+      const labels=p.impactLabels??[];
+      assert.deepEqual(badges(summary).map(n=>n.textContent),labels.map(id=>names[id]));
+      assert.equal(badges(card).length,0,"impact labels belong only in the timeline summary");
+      assert.ok(!summary.find("span").some(el=>el.className==="important-tag"));
       assert.ok(!card.find("p").some(el=>["short-caption","important-caption"].includes(el.className)));
       if(expected.length){stats.important++;if(!short)stats.importantLong++;}
       assert.ok(!summary.textContent.includes("短い補足")&&!card.textContent.includes("短い補足"));
-      assert.equal(summary.textContent,formatRange(p,s.endTime)+(expected.length?"重要":"")+d.stars.join("・"));
+      assert.equal(summary.textContent,formatRange(p,s.endTime)+labels.map(id=>names[id]).join("")+d.stars.join("・"));
       assert.equal(summary.find("time").length,0,"point instants are only in the expanded details");
       if(!short){
         stats.regular++;
@@ -78,8 +81,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       if(important)assert.ok(p.shortPeriod.events.length);
       stats.eventRecords+=p.shortPeriod.events.length;
       assert.match(ui.className,important?/period-transition/:/period-note/);
-      if(important)assert.match(summary.textContent,/重要/);
-      else assert.equal(summary.textContent,formatRange(p,s.endTime)+d.stars.join("・"));
+      assert.ok(!labels.includes("chance"),"no chance prompt for short periods");
       for(const e of p.shortPeriod.events){
         assert.ok(d.influenceIds.includes(e.source_id)||d.milestones?.some(m=>m.source_id===e.source_id),"point source remains in the selected interpretation");
         assert.ok(!card.find("time").some(el=>el.dateTime===e.exactTime),"no duplicate point-time row in the short card");
@@ -100,7 +102,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       }
       if(category==="overall"&&sign===0&&formatRange(p,s.endTime)==="07:12〜07:15"&&a.getDate()===28&&a.getMonth()===11){
         assert.equal(p.shortPeriod.kind,"transition");
-        assert.equal(summary.textContent,"07:12〜07:15重要月の乙女座入り・月のボイドタイム終了");
+        assert.equal(summary.textContent,"07:12〜07:15月の乙女座入り・月のボイドタイム終了");
         assert.doesNotMatch(card.textContent,/07:12:50/);
         assert.equal(card.find("h3").filter(el=>el.className==="star-title"&&el.textContent==="月の乙女座入り・月のボイドタイム終了").length,1);
         assert.ok(p.shortPeriod.events.every(e=>e.exactTime==="2026-12-27T22:12:50.843939Z"));

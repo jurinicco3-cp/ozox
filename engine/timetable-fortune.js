@@ -384,6 +384,13 @@ export function presentationFortunes(schedule,signIndex,category="overall"){
     const {important,events}=describeImportantEvents(period);
     if(events.length)period.importantEvents=events;
     if(periodDuration(period)<minimumAdviceMinutes)period.shortPeriod={kind:important?"transition":"note",events};
+    // Label the final displayed advice, not an astronomical event or a
+    // hidden source. Equal-text merges may not enlarge a label's coverage.
+    // A reviewed bridge already verifies the displayed source is active.
+    const sameAdvice=period.sourceFortunes.filter(f=>signature(f)===signature(period));
+    const labels=(period.periodAdvice.impact_labels??[]).filter(id=>
+      (id!=="chance"||!period.shortPeriod)&&sameAdvice.every(f=>f.periodAdvice.impact_labels?.includes(id)));
+    if(labels.length)period.impactLabels=labels;
   }
   return result;
 }

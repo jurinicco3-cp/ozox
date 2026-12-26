@@ -36,7 +36,7 @@ export function formatRange(fortune,dayEnd){
 const node=(tag,cls,text)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
 };
-const importantTag=()=>node("span","important-tag","重要");
+const impactLabelNames={chance:"チャンス",caution:"注意",change:"変化",review:"見直し"};
 export function renderFortune(fortune,dayEnd){
   const brief=fortune.shortPeriod;
   const card=node("article",brief?"fortune-card fortune-card-short":"fortune-card");
@@ -71,9 +71,11 @@ export function renderFortune(fortune,dayEnd){
 export function renderPeriod(fortune,dayEnd){
   const brief=fortune.shortPeriod,details=node("details",brief?"period period-short period-"+brief.kind:"period"),summary=node("summary");
   const stars=node("span","summary-stars");
-  if(fortune.importantEvents?.length)stars.append(importantTag());
-  // One range, the status tag and the selected stars. Exact event
-  // timestamps remain in evidence; independent milestone notes retain time.
+  for(const id of fortune.impactLabels??[]){
+    if(Object.hasOwn(impactLabelNames,id))stars.append(node("span","impact-tag impact-"+id,impactLabelNames[id]));
+  }
+  // One range, reviewed impact labels (if any), and the selected stars.
+  // Astronomical milestone priority is separate from this presentation.
   stars.append(node("span","summary-primary",fortune.periodAdvice.stars.join("・")));
   summary.append(node("span","summary-time",formatRange(fortune,dayEnd)),stars);
   details.append(summary,renderFortune(fortune,dayEnd));
