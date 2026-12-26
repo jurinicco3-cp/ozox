@@ -140,8 +140,9 @@ if(file)await fs.writeFile(file,JSON.stringify({start,end,days,stats,issues,vocD
 // Retain the established release sample's stricter editorial guarantee.
 if(start==='2026-12-22'&&end==='2027-02-28'){
  assert.equal(empty.length,0,'Reviewed release range must have supported actions');
- for(const [id,cats] of fallbackCategories)for(const cat of cats)assert.ok(fallbackDisplay[[cat,id].join(' / ')]>0,'New fallback application appears in release range '+id+' '+cat);
- for(const [id,r] of Object.entries(c.semanticProse.integrations).filter(([id])=>id.startsWith('voc-')))for(const cat of Object.keys(r.applications)){
+ const annualVocRules=new Set(c.semanticIntegration.rules.filter(r=>r.voc_review_wave>=3).map(r=>r.id));
+ for(const [id,cats] of fallbackCategories)if(!annualVocRules.has(id))for(const cat of cats)assert.ok(fallbackDisplay[[cat,id].join(' / ')]>0,'New fallback application appears in release range '+id+' '+cat);
+ for(const [id,r] of Object.entries(c.semanticProse.integrations).filter(([id])=>id.startsWith('voc-')&&!annualVocRules.has(id)))for(const cat of Object.keys(r.applications)){
   assert.ok(vocDisplay[[cat,'semantic:'+id,'split'].join(' / ')]>0,'Reviewed VOC application appears in release range '+id+' '+cat);
  }
 }

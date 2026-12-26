@@ -49,6 +49,10 @@ const allowed=(f,category)=>{
  if(rule==="voc-try-a-first-step"&&category==="work"&&!f.quiet)return ["chance"];
  if(rule==="voc-act-on-enjoyment"&&category==="love"&&!f.quiet)return ["chance"];
  if(["voc-imagination-and-facts","voc-explore-changing-tastes"].includes(rule)&&category==="money")return ["caution"];
+ if(rule==="voc-express-passion"&&category==="love"&&!f.quiet)return ["chance"];
+ if(rule==="voc-put-thoughts-into-action"&&category==="work"&&!f.quiet)return ["chance"];
+ if(rule==="voc-direct-words-with-care"&&category==="love")return ["caution"];
+ if(rule==="voc-focus-without-forcing"&&category==="work")return ["caution"];
  if(rule==="aquarius-moon-pluto-change"&&category==="overall")return ["change"];
  if(rule==="review-before-concluding"&&["overall","work","money"].includes(category))return ["review"];
  if(!rule&&a.semanticTrace.hint.length===1&&a.semanticTrace.hint[0].application.source==="retrograde:mercury#application")return ["review"];
@@ -74,6 +78,10 @@ for(const quiet of [false,true]){
   assert.equal(synthetic(["ingress:moon:virgo"],c,quiet).periodAdvice.impact_labels,undefined,"no automatic milestone label");
  }
  for(const [aspect,category,labels] of [
+  ["venus_mars:conjunction","love",quiet?[]:["chance"]],
+  ["mercury_mars:trine","work",quiet?[]:["chance"]],
+  ["mercury_mars:square","love",["caution"]],
+  ["mars_pluto:square","work",["caution"]],
   ["mars_jupiter:conjunction","work",quiet?[]:["chance"]],
   ["venus_mars:trine","love",quiet?[]:["chance"]],
   ["mercury_neptune:square","money",["caution"]],

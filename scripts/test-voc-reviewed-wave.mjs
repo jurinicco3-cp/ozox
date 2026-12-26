@@ -22,7 +22,7 @@ const candidates=new Set([...rules.values()].map(r=>r.members.find(m=>m.id!=="vo
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 const fields={overall:"timetable",love:"loveTimetable",work:"workTimetable",money:"moneyTimetable"};
 const strip=({omitted,...p})=>p,visible=({semanticTrace,...a})=>({...a,semanticTrace:strip(semanticTrace)});
-const start=process.argv[3]??(wave===3?"2027-01-01":"2026-12-22"),end=process.argv[4]??(wave===3?"2027-12-31":"2027-02-28"),report=process.argv[5];
+const start=process.argv[3]??(wave>=3?"2027-01-01":"2026-12-22"),end=process.argv[4]??(wave>=3?"2027-12-31":"2027-02-28"),report=process.argv[5];
 assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(start)&&/^\d{4}-\d{2}-\d{2}$/.test(end)&&start<=end&&start>="2026-01-02"&&end<="2027-12-31");
 const fullSample=(start==="2026-12-22"&&end==="2027-02-28")||(start==="2027-01-01"&&end==="2027-12-31");
 const totals={priorTagged:0,nowTagged:0,priorShort:0,nowShort:0,priorEmptyShown:0,nowEmptyShown:0,priorBlankDays:0,nowBlankDays:0,days:0,raw:0,changed:{},beforeSingle:{},afterSingle:{},shown:{},examples:{},priorShown:0,nowShown:0},inc=(a,k,n=1)=>a[k]=(a[k]??0)+n;
