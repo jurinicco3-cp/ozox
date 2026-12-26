@@ -117,7 +117,7 @@ assert.ok(mercurySagittarius.anchors.some(a=>a.concept_id==="broaden_perspective
 // Reviewed semantic relationships: exact sources, caution and non-merging.
 {
 const relationIndex=index.semanticIntegration;
-assert.equal(relationIndex.rules.size,91);
+assert.equal(relationIndex.rules.size,99);
 const cand=(id,override={})=>{
   const p=semantic(id);
   return {id:id+"@test",interpretationId:id,type:p.placement.kind,
@@ -472,7 +472,7 @@ for(const rule of relationIndex.rules.values()){
     assert.equal(p.mode,rule.mode==="separate"?"single":rule.mode);
   }
 }
-console.log("PASS: 91 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
+console.log("PASS: 99 reviewed relationships, source preservation, attention, category/time gates and no inferred/transitive merge");
 
 }
 const distinct=["conjunction","sextile","square","trine","opposition"].map(a=>semantic("sun_jupiter:"+a));

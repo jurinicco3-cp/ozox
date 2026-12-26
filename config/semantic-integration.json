@@ -3360,6 +3360,357 @@
       "voc_companion_attention_reviewed": true,
       "voc_single_only": true,
       "voc_review_wave": 2
+    },
+    {
+      "id": "voc-try-a-first-step",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "identity",
+      "reason": "意欲が広がる特徴を小さな新しい取り組み・練習・準備に活かし、予定や必要な条件の確認を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mars_jupiter:conjunction",
+          "basis": {
+            "meaning": "行動力を象徴する火星と、成長や可能性を象徴する木星が重なる配置です。",
+            "guidance": "新しいことを試したい意欲が高まり、行動の幅を広げたくなりそうです。",
+            "hint": "関心のある分野の練習や準備など、無理なく始められることに力を使ってみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3
+    },
+    {
+      "id": "voc-express-within-conditions",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "communication",
+      "reason": "自分の考えと決まりの違いを整理し、守る条件と自分の希望を分けて伝える。相手や情報の確認を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_saturn:opposition",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、責任や努力を象徴する土星が向かい合う配置です。",
+            "guidance": "自分の考えと決まりや条件との違いが気になるかもしれません。",
+            "hint": "守るべき条件を確かめ、自分の考えをどう伝えればよいか整理してみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3,
+      "voc_companion_attention_reviewed": true
+    },
+    {
+      "id": "voc-imagination-and-facts",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "creativity",
+      "reason": "広がる想像力を表現に活かすが、聞いた話と想像を分けて事実を確かめる。カテゴリーの実用場面も明確にする。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_neptune:square",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、夢や想像力を象徴する海王星がぶつかり合う配置です。",
+            "guidance": "想像が先に広がり、聞いた話の意味を取り違えることがあるかもしれません。",
+            "hint": "気になった内容は元の情報を見直し、事実と自分の想像を分けて考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3,
+      "voc_companion_attention_reviewed": true
+    },
+    {
+      "id": "voc-deep-thinking-open-options",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "learning",
+      "reason": "深く集中する力を調査・分析に活かしつつ、特定の考えだけで結論を出さず、別の可能性と条件を確認する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_pluto:square",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、大きな変化を象徴する冥王星がぶつかり合う配置です。",
+            "guidance": "一つの考えに集中しすぎて、別の可能性を見落とすことがあるかもしれません。",
+            "hint": "異なる情報も確認し、結論を出す前にほかの見方がないか考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3,
+      "voc_companion_attention_reviewed": true
+    },
+    {
+      "id": "voc-act-on-enjoyment",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "topic": "creativity",
+      "reason": "気持ちと行動が自然にかみ合う特徴を好きな趣味、相手への好意、仕事の創作や工夫に活かす。既存の金運は変更しない。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_mars:trine",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、行動力を象徴する火星が調和する配置です。",
+            "guidance": "気持ちと行動が自然とかみ合い、好きなことを思いきり楽しめそうです。",
+            "hint": "創作や趣味など、夢中になれることに時間を使ってみましょう。人との時間にも自分らしさを活かせそうです。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3
+    },
+    {
+      "id": "voc-explore-changing-tastes",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "emotion",
+      "reason": "新鮮さに惹かれて気持ちが急に変わる特徴を選択肢の発見・小さな試行に活かし、予定や条件を確認する。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_uranus:square",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星がぶつかり合う配置です。",
+            "guidance": "新鮮なものに惹かれ、予定や気持ちが急に変わるかもしれません。",
+            "hint": "すぐに買ったり決めたりする必要はありません。まず候補として残して、使う時間や予算を確認してみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3,
+      "voc_companion_attention_reviewed": true
+    },
+    {
+      "id": "voc-warm-words-and-tastes",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "topic": "communication",
+      "reason": "好みや感謝を言葉や表現にできる特徴を自分の表現、交流、仕事の伝え方、感謝の費用に活かし、確認を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "mercury_venus:conjunction",
+          "basis": {
+            "meaning": "考えや会話を象徴する水星と、愛情や喜びを象徴する金星が重なる配置です。",
+            "guidance": "好みや感謝の気持ちを、言葉や表現にしやすくなりそうです。",
+            "hint": "伝えたいことに合う言葉を選んだり、文章や作品に自分らしさを加えたりしてみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "work",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3
+    },
+    {
+      "id": "voc-balance-company-and-freedom",
+      "mode": "adjust",
+      "categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "topic": "relationships",
+      "reason": "人と喜びを分かち合う希望と自由な時間の希望を両立させ、どちらか一方を否定しない。共有と個人の予定・費用の確認を残す。",
+      "shared_concepts": [],
+      "members": [
+        {
+          "id": "voc",
+          "basis": {
+            "meaning": "占星術では、月のボイドタイムは月の働きが弱まる時間帯とされています。",
+            "guidance": "判断やコミュニケーションでは、思い込みや確認不足に気をつけたい時間帯です。",
+            "hint": "大きな買い物や契約は条件をよく確認しましょう。普段通りの作業やセルフケアなど、自分のペースで取り組めることにも向いています。"
+          },
+          "anchors": [
+            "verify",
+            "conditions"
+          ]
+        },
+        {
+          "id": "venus_uranus:opposition",
+          "basis": {
+            "meaning": "愛情や喜びを象徴する金星と、変化や自由を象徴する天王星が向かい合う配置です。",
+            "guidance": "誰かと気持ちを分かち合いたい一方で、自由な時間も欲しくなりそうです。",
+            "hint": "一緒に過ごす楽しみと一人で過ごす楽しみを、それぞれ大切にできる予定を考えてみましょう。"
+          },
+          "anchors": []
+        }
+      ],
+      "fallback_categories": [
+        "overall",
+        "love",
+        "money"
+      ],
+      "voc_single_only": true,
+      "voc_review_wave": 3,
+      "voc_companion_attention_reviewed": true
     }
   ]
 }

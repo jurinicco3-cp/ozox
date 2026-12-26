@@ -46,6 +46,9 @@ const allowed=(f,category)=>{
  if(rule==="voc-build-on-progress"&&["overall","work"].includes(category)&&!f.quiet)return ["chance"];
  if(rule==="voc-speak-and-listen"&&category==="love")return ["caution"];
  if(["voc-dreams-and-reality","voc-check-big-ideas"].includes(rule)&&category==="money")return ["caution"];
+ if(rule==="voc-try-a-first-step"&&category==="work"&&!f.quiet)return ["chance"];
+ if(rule==="voc-act-on-enjoyment"&&category==="love"&&!f.quiet)return ["chance"];
+ if(["voc-imagination-and-facts","voc-explore-changing-tastes"].includes(rule)&&category==="money")return ["caution"];
  if(rule==="aquarius-moon-pluto-change"&&category==="overall")return ["change"];
  if(rule==="review-before-concluding"&&["overall","work","money"].includes(category))return ["review"];
  if(!rule&&a.semanticTrace.hint.length===1&&a.semanticTrace.hint[0].application.source==="retrograde:mercury#application")return ["review"];
@@ -70,6 +73,12 @@ for(const quiet of [false,true]){
   assert.equal(synthetic(["venus_jupiter:trine"],c,quiet).periodAdvice.impact_labels,undefined,"no automatic trine label");
   assert.equal(synthetic(["ingress:moon:virgo"],c,quiet).periodAdvice.impact_labels,undefined,"no automatic milestone label");
  }
+ for(const [aspect,category,labels] of [
+  ["mars_jupiter:conjunction","work",quiet?[]:["chance"]],
+  ["venus_mars:trine","love",quiet?[]:["chance"]],
+  ["mercury_neptune:square","money",["caution"]],
+  ["venus_uranus:square","money",["caution"]],
+ ])assert.deepEqual(synthetic(["voc",aspect],category,quiet).periodAdvice.impact_labels??[],labels);
  const f=synthetic(["voc","venus_jupiter:trine"],"money",quiet);
  assert.deepEqual(f.periodAdvice.impact_labels,quiet?["caution"]:["chance","caution"]);
  const tiny={...f,startTime:"2026-12-20T00:00:00Z",endTime:"2026-12-20T00:05:00Z"};
