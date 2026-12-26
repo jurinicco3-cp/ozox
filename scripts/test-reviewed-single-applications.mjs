@@ -12,10 +12,11 @@ import {renderSemanticAdvice,semanticHintSupportsAction,semanticQuietAllowed} fr
 import {presentationFortunes,selectPresentedFortune,minimumAdviceMinutes} from "../engine/timetable-fortune.js";
 import {requiredBoundary} from "../engine/period-advice.js";
 process.env.TZ="Asia/Tokyo";globalThis.location={href:"https://test.invalid/oz/index.html"};globalThis.fetch=async p=>new Response(await fs.readFile(p));
-const targets=[["venus_saturn:conjunction","overall"],["venus_saturn:conjunction","love"],["venus_saturn:conjunction","work"],["venus_pluto:opposition","love"],["sun_pluto:square","overall"],["sun_neptune:opposition","overall"],["mars_jupiter:sextile","overall"],["mars_jupiter:sextile","love"],["sun_mars:square","overall"],["venus_mars:opposition","overall"],["mercury_uranus:opposition","overall"],["sun_jupiter:square","work"],["sun_uranus:square","work"],["venus_uranus:square","overall"],["sun_pluto:opposition","overall"],["sun_saturn:sextile","love"],["mars_uranus:trine","love"],["mercury_saturn:trine","love"],["ingress:venus:aquarius","work"],["ingress:venus:aries","work"],["ingress:venus:cancer","work"],["ingress:venus:leo","work"],["ingress:mercury:cancer","overall"],["station:neptune:retrograde","overall"],["station:saturn:retrograde","overall"],["ingress:venus:libra","overall"],["ingress:sun:scorpio","overall"],["ingress:sun:scorpio","love"],["ingress:sun:scorpio","work"],["ingress:sun:scorpio","money"]];
+const historical=process.env.HISTORICAL_SINGLE_REVIEW==="1";
+const targets=historical?[["mars_jupiter:trine", "love"], ["venus_jupiter:trine", "work"], ["mars_pluto:conjunction", "overall"], ["mars_pluto:opposition", "overall"], ["mercury_jupiter:conjunction", "love"], ["mars_pluto:conjunction", "work"], ["sun_saturn:trine", "love"]]:[["venus_saturn:conjunction","overall"],["venus_saturn:conjunction","love"],["venus_saturn:conjunction","work"],["venus_pluto:opposition","love"],["sun_pluto:square","overall"],["sun_neptune:opposition","overall"],["mars_jupiter:sextile","overall"],["mars_jupiter:sextile","love"],["sun_mars:square","overall"],["venus_mars:opposition","overall"],["mercury_uranus:opposition","overall"],["sun_jupiter:square","work"],["sun_uranus:square","work"],["venus_uranus:square","overall"],["sun_pluto:opposition","overall"],["sun_saturn:sextile","love"],["mars_uranus:trine","love"],["mercury_saturn:trine","love"],["ingress:venus:aquarius","work"],["ingress:venus:aries","work"],["ingress:venus:cancer","work"],["ingress:venus:leo","work"],["ingress:mercury:cancer","overall"],["station:neptune:retrograde","overall"],["station:saturn:retrograde","overall"],["ingress:venus:libra","overall"],["ingress:sun:scorpio","overall"],["ingress:sun:scorpio","love"],["ingress:sun:scorpio","work"],["ingress:sun:scorpio","money"]];
 const cfg=await loadConfigs("./config/"),before=structuredClone(cfg);
 const key=(id,c)=>id+"|"+c,reviewed=new Set(targets.map(([id,c])=>key(id,c)));
-assert.equal(reviewed.size,30);
+assert.equal(reviewed.size,historical?7:30);
 for(const [id,cat] of targets){
  assert.equal(before.semanticProse.single_overrides[id].applications[cat].primary_only,true);
  delete before.semanticProse.single_overrides[id].applications[cat];
@@ -36,7 +37,7 @@ for(const [id,cat] of targets)for(const quiet of [false,true]){
  invariant(a,b);const app=cfg.semanticProse.single_overrides[id].applications[cat],v=app[quiet?"quiet":"day"];
  assert.equal(b.hint,v.hint);assert.deepEqual(b.actions.map(a=>a.id),v.actions);verifyActions(b,cat,quiet);
 }
-const start=process.argv[2]??"2027-01-01",end=process.argv[3]??"2027-12-31",report=process.argv[4];
+const start=process.argv[2]??(historical?"2026-01-02":"2027-01-01"),end=process.argv[3]??(historical?"2026-12-31":"2027-12-31"),report=process.argv[4];
 assert.ok(start>="2026-01-02"&&end<="2027-12-31"&&start<=end);
 const events=p=>p.flatMap(f=>(f.importantEvents??[]).map(e=>[e.title,e.exactTime,e.source_id]));
 for(let ms=Date.parse(start+"T00:00+09:00");ms<=Date.parse(end+"T00:00+09:00");ms+=86400000){
@@ -91,7 +92,15 @@ for(let ms=Date.parse(start+"T00:00+09:00");ms<=Date.parse(end+"T00:00+09:00");m
  if(stats.days===1||stats.days%20===0){console.log(date,stats.days,stats.raw,stats.oldEmpty,stats.newEmpty);if(report)await fs.writeFile(report,JSON.stringify({start,end,...stats},null,2));}
 }
 if(report)await fs.writeFile(report,JSON.stringify({start,end,...stats},null,2));
-if(start==="2027-01-01"&&end==="2027-12-31"){
+if(historical&&start==="2026-01-02"&&end==="2026-12-31"){
+ assert.equal(stats.oldEmptyShown,108,"historical pre-review baseline");
+ assert.equal(stats.newEmpty,0);assert.equal(stats.newEmptyShown,0);
+ assert.deepEqual(new Set(Object.keys(stats.shownByApplication)),reviewed);
+}
+if(historical&&start==="2027-01-01"&&end==="2027-12-31"){
+ assert.equal(stats.oldEmptyShown,0);assert.equal(stats.newEmpty,0);assert.equal(stats.newEmptyShown,0);
+}
+if(!historical&&start==="2027-01-01"&&end==="2027-12-31"){
  assert.equal(stats.oldEmptyShown,563,"pre-review baseline");
  assert.equal(stats.newEmpty,0);assert.equal(stats.newEmptyShown,0);
  assert.deepEqual(new Set(Object.keys(stats.shownByApplication)),reviewed);
