@@ -160,6 +160,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(v.caution_policy==="split"&&Object.keys(v.applications).length!==categories.length)fail("個別応用の注意点のカテゴリー "+id);
     for(const [category,a] of Object.entries(v.applications)){
       if(!categories.includes(category))fail("カテゴリー "+category);
+      if(a.primary_only!==undefined&&a.primary_only!==true)fail("個別応用の主軸限定 "+id+":"+category);
       checkApplication(a,category,id+":"+category,!needsAttention,id==="voc"||v.caution_policy==="split"?"required":"none",true);
     }
     overrides.set(id,v.applications);
@@ -232,9 +233,15 @@ function recipeFor(profile,category,index){
 // only tags actually stated. No forced category action. A night fallback
 // retains the advice as a way to plan a later time if no quiet action can
 // be grounded. The category-specific fallback rate is audited, not hidden.
-function singleApplication(profile,category,quiet,index){
+// An explicitly primary-only application does not rewrite independent
+// required context (which may be placed under a caution heading).
+function singleOverride(profile,category,index,context=false){
+  const a=index.semanticProse.overrides.get(profile.id)?.[category];
+  return context&&a?.primary_only?undefined:a;
+}
+function singleApplication(profile,category,quiet,index,context=false){
   const original=norm(profile.facets.application.text);
-  const override=index.semanticProse.overrides.get(profile.id)?.[category];
+  const override=singleOverride(profile,category,index,context);
   const match=recipeFor(profile,category,index);
   const variant=quiet?"quiet":"day";
   const chosen=override?.[variant]??match?.recipe.applications[category]?.[variant];
@@ -344,10 +351,10 @@ function compactExplanations(visible,symbolText){
   }
   return groups;
 }
-function singleGuidance(profile,category,index,application,variant){
+function singleGuidance(profile,category,index,application,variant,context=false){
   const original=profile.facets.tendency.text;
   if(application.guidance!==undefined)return {text:application.guidance,kind:"reviewed_variant",variant,purpose:application.purpose};
-  const override=index.semanticProse.overrides.get(profile.id)?.[category]?.guidance;
+  const override=singleOverride(profile,category,index,context)?.guidance;
   if(override)return {text:override,kind:"reviewed_category"};
   // An application purpose can contextualize but must never replace the
   // exact original tendency, especially cautions.
@@ -375,12 +382,12 @@ export function renderSemanticAdvice(fortune,plan,index){
   const app=integrated?integrated.applications[plan.category][variant]:singleApplication(primary.profile,plan.category,fortune.quiet,index);
   // Independent context gets its own sourced hint. Don't pretend optional
   // context is part of the reviewed combination or add unrelated tags.
-  const contexts=context.map(s=>({s,a:singleApplication(s.profile,plan.category,fortune.quiet,index)}));
+  const contexts=context.map(s=>({s,a:singleApplication(s.profile,plan.category,fortune.quiet,index,true)}));
   const primaryGuidance=integrated?(app.guidance!==undefined?
     {text:app.guidance,kind:"reviewed_integration_variant",variant,purpose:app.purpose,rule_id:plan.rule_id}:
     {text:integrated.applications[plan.category].guidance??integrated.guidance,kind:"reviewed_integration",rule_id:plan.rule_id}):
     singleGuidance(primary.profile,plan.category,index,app,variant);
-  const contextGuidance=contexts.map(({s,a})=>({s,g:singleGuidance(s.profile,plan.category,index,a,variant)}));
+  const contextGuidance=contexts.map(({s,a})=>({s,g:singleGuidance(s.profile,plan.category,index,a,variant,true)}));
   const guidance=join([primaryGuidance.text,...contextGuidance.map(({g})=>"また、"+g.text)]);
   // Match the two reviewed placements in either primary/context order.
   // The point event must actually occur inside the interval, and both

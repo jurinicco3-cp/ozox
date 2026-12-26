@@ -1061,7 +1061,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,179);
+assert.equal(applicationsForReview.length,190);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,34);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -1093,6 +1093,7 @@ invalid(d=>delete d.integrations["initiative-responsibility-pressure"].applicati
 invalid(d=>d.integrations["initiative-responsibility-pressure"].applications.overall.quiet.caution+="別の注意");
 invalid(d=>d.integrations["life-method-change"].applications.money.day.caution="不要な注意");
 invalid(d=>d.integrations["growth-curiosity"].caution_policy="split");
+invalid(d=>d.single_overrides["venus_pluto:opposition"].applications.love.primary_only=false);
 invalid(d=>delete d.single_overrides["retrograde:mercury"].applications.overall.quiet.caution);
 invalid(d=>d.single_overrides["retrograde:mercury"].applications.overall.quiet.caution+="別の注意");
 invalid(d=>delete d.single_overrides["retrograde:mercury"].applications.money);
