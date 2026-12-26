@@ -112,7 +112,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
   }
 }
 assert.ok(exampleNote&&exampleTransition);
-assert.equal(stats.raw,55296);assert.equal(stats.shown,20642);
-assert.equal(stats.note,386);assert.equal(stats.transition,288);
+assert.equal(stats.raw,55296);assert.equal(stats.shown,20843);
+assert.equal(stats.note,386);assert.equal(stats.transition,310);
 assert.ok(stats.regular>0&&stats.importantLong>0);
 console.log("PASS: unchanged chronology and source interpretations; brief references and exact transition times",stats);

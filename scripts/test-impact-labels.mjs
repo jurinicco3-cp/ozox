@@ -44,6 +44,8 @@ const allowed=(f,category)=>{
  if(rule==="voc-venus-jupiter-budget"&&category==="money")return ["caution"];
  if(rule==="voc-connect-and-learn"&&category==="work"&&!f.quiet)return ["chance"];
  if(rule==="voc-build-on-progress"&&["overall","work"].includes(category)&&!f.quiet)return ["chance"];
+ if(rule==="voc-speak-and-listen"&&category==="love")return ["caution"];
+ if(["voc-dreams-and-reality","voc-check-big-ideas"].includes(rule)&&category==="money")return ["caution"];
  if(rule==="aquarius-moon-pluto-change"&&category==="overall")return ["change"];
  if(rule==="review-before-concluding"&&["overall","work","money"].includes(category))return ["review"];
  if(!rule&&a.semanticTrace.hint.length===1&&a.semanticTrace.hint[0].application.source==="retrograde:mercury#application")return ["review"];

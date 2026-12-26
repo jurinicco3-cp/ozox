@@ -938,7 +938,7 @@ for(const c of categories){
   assert.deepEqual(b.actions.map(x=>x.id),expected.quietActions);
 }
 const vocPairs=[...index.semanticIntegration.rules.values()].filter(r=>r.member_ids.includes("voc"));
-assert.equal(vocPairs.length,14);
+assert.equal(vocPairs.length,23);
 for(const c of categories){
   const a=synthesized(["voc"],c,false),b=synthesized(["voc"],c,true);
   assert.ok(a.caution_hint&&a.caution_hint===b.caution_hint);
@@ -1061,7 +1061,7 @@ const japaneseCategory={overall:"総合",love:"恋愛対人",work:"仕事",money
 const reviewText=await fs.readFile("docs/advice-coherence-day-night-review.md","utf8");
 const reviewedKeys=new Set([...reviewText.matchAll(/^\|\d+\|(統合|個別|応用)\|([^|]+)\|(総合|恋愛対人|仕事|金運)\|/gm)].map(m=>m.slice(1,4).join("|")));
 assert.deepEqual(new Set(applicationsForReview.map(r=>[r.kind,r.id,japaneseCategory[r.category]].join("|"))),reviewedKeys);
-assert.equal(applicationsForReview.length,172);
+assert.equal(applicationsForReview.length,179);
 assert.equal(applicationsForReview.filter(r=>r.reviewedVariants).length,34);
 for(const id of ["interview_preparation","job_listing_search","resume_writing","social_media_posting","first_meeting"])assert.ok(seenActions.has(id),id+" new action represented");
 // Conjunction, sextile, trine and the two tension aspects no longer reuse
@@ -1119,7 +1119,8 @@ invalid(d=>d.single_overrides["moon_venus:trine"].applications.love.quiet.guidan
 const adjustmentDates=["2027-10-22","2026-02-15","2026-12-24","2026-06-06","2026-09-20","2027-10-19","2027-04-15","2027-09-15"];
 const seenAdjustmentApplications=new Set(),seenFallbackApplications=new Set();
 const newFallbackDates=["2026-12-30","2027-02-19","2027-01-04","2027-01-31","2027-02-28","2026-12-28","2027-01-25","2027-02-21","2027-01-02","2026-12-29","2026-12-31","2027-01-09","2027-01-15","2027-01-20","2027-02-07","2026-12-27","2027-01-07","2027-01-27","2027-02-11","2027-02-13"];
-const dates=[...new Set(["2027-02-10",...adjustmentDates,...newFallbackDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
+const continuousVocDates=Array.from({length:69},(_,i)=>new Date(Date.parse("2026-12-22T00:00+09:00")+i*86400000+9*3600000).toISOString().slice(0,10));
+const dates=[...new Set([...continuousVocDates,"2027-02-10",...adjustmentDates,...newFallbackDates,...Array.from({length:15},(_,i)=>"2026-12-"+(12+i)),"2026-12-29","2026-12-31","2027-01-01","2027-07-09","2027-12-15",...["2026","2027"].flatMap(y=>Array.from({length:12},(_,i)=>y+"-"+String(i+1).padStart(2,"0")+"-15"))])];
 let currentChecks=0,lifestyleChecks=0,milestoneChecks=0,historicMilestoneChecks=0;
 const noteBaselineConfig=structuredClone(configs);
 for(const r of noteBaselineConfig.semanticIntegration.rules.filter(r=>r.voc_review_wave>0))delete noteBaselineConfig.semanticProse.integrations[r.id];
@@ -1275,7 +1276,7 @@ for(const day of dates){
 assert.deepEqual(seenAdjustmentApplications,new Set(otherAdjustments.flatMap(r=>r.categories.map(c=>r.id+"|"+c))),"all reviewed adjustment applications appear in real displayed schedules");
 console.log("PASS: all "+seenAdjustmentApplications.size+" non-VOC adjustment applications appear in actual dates");
 const fallbackApplications=new Set([...index.semanticIntegration.rules.values()].flatMap(r=>r.fallback_categories.map(c=>r.id+"|"+c)));
-assert.equal(fallbackApplications.size,75);
+assert.equal(fallbackApplications.size,101);
 assert.deepEqual(seenFallbackApplications,fallbackApplications,"all new fallback applications appear on actual sampled dates");
 console.log("PASS: all "+seenFallbackApplications.size+" new fallback applications appear in actual dates");
 assert.ok(Object.values(semanticStats).every(st=>st.integrated&&st.raw&&st.empty/st.raw<0.06),"real samples include useful actions; no padding");
