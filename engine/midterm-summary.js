@@ -1,7 +1,7 @@
 // Review draft: transparent, solar whole-sign theme relevance; not a lucky/unlucky score.
 // Current influences are evaluated at the start of the reader's local day.
 // Only active influences are selected; no standalone future-event callouts.
-import {visibleMidtermPeriods} from "./midterm-flow.js";
+import {visibleMidtermPeriods,fullDate} from "./midterm-flow.js";
 import {planets,signNames,solarHouse} from "./midterm-text.js";
 import {overallDirection} from "./midterm-overall.js";
 import {loveDirection} from "./midterm-love.js";
@@ -110,6 +110,62 @@ function select(items,category){
   // retained within three points of the strongest. Maximum four for brevity.
   if(!items.length||items[0].score<6)return [];
   return items.filter(p=>p.score>=Math.max(6,items[0].score-4)).slice(0,category==="overall"?4:3);
+}
+// The daily interpretation changes only on the first local midnight at or
+// after a residence, station or retrograde-sign boundary. Compare the ordered
+// selected evidence, not the unfiltered astronomical periods.
+const periodCache=new WeakMap();
+const midnight=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const dayShift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function effectiveDay(iso){
+  const instant=new Date(iso),day=midnight(instant);
+  return +day<+instant?+dayShift(day,1):+day;
+}
+function summaryRuns(data,sign,category){
+  let cached=periodCache.get(data);
+  if(!cached){
+    const from=effectiveDay(data.coverage_start_utc),until=effectiveDay(data.coverage_end_utc);
+    const boundaries=new Set([from,until]);
+    for(const p of data.periods){
+      for(const part of [p,...(p.phases??[])]){
+        for(const iso of [part.start_utc,part.end_utc]){
+          if(iso===null)continue;
+          const day=effectiveDay(iso);
+          if(from<day&&day<until)boundaries.add(day);
+        }
+      }
+    }
+    cached={days:[...boundaries].sort((a,b)=>a-b),series:new Map()};
+    periodCache.set(data,cached);
+  }
+  const key=sign+"|"+category;
+  if(cached.series.has(key))return cached.series.get(key);
+  const runs=[];
+  for(let i=0;i<cached.days.length-1;i++){
+    const from=cached.days[i],until=cached.days[i+1];
+    const selection=select(evidenceAt(data,sign,category,from),category);
+    const signature=selection.map(p=>p.body+":"+p.sign+":"+p.retro).join("|");
+    if(runs.at(-1)?.signature===signature)runs.at(-1).until=until;
+    else runs.push({from,until,signature});
+  }
+  const first=cached.days[0],last=cached.days.at(-1);
+  const result=runs.map(r=>({...r,start:r.from===first?null:r.from,end:r.until===last?null:+dayShift(new Date(r.until),-1)}));
+  cached.series.set(key,result);
+  return result;
+}
+export function midtermSummaryPeriod(data,sign,category="overall",now=new Date()){
+  if(!Number.isInteger(sign)||sign<0||sign>11||!categoryOrder.includes(category))throw Error("中期運勢の指定が不正です");
+  const t=+midnight(now);
+  const r=summaryRuns(data,sign,category).find(r=>r.from<=t&&t<r.until);
+  if(!r?.signature)return null;
+  const a=r.start===null?null:new Date(r.start),b=r.end===null?null:new Date(r.end);
+  let label;
+  if(!a&&!b)label="期間の開始日・終了日は未収録";
+  else if(!a)label="開始日未収録〜"+fullDate(b);
+  else if(!b)label=fullDate(a)+"〜終了日未収録";
+  else if(+a===+b)label=fullDate(a);
+  else label=fullDate(a)+"〜"+(a.getFullYear()===b.getFullYear()?b.getMonth()+1+"月"+b.getDate()+"日":fullDate(b));
+  return {start:r.start,end:r.end,label};
 }
 function title(p){return planets[p.body][0]+"の"+signNames[p.sign]+(p.retro?"での逆行":"滞在");}
 // Short explanations preserve the selected house as well as the planet's direction.

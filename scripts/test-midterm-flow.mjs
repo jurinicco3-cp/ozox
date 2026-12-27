@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import {deriveMidtermData,validateMidtermData,midtermWindow,visibleMidtermPeriods,residenceBodies,retrogradeBodies,periodLabel,exactPeriodLabel} from "../engine/midterm-flow.js";
 import {describeMidterm,solarHouse,pageSignNames} from "../engine/midterm-text.js";
 import {renderMidterm} from "../engine/midterm-view.js";
-import {buildMidtermSummary,categoryLabels} from "../engine/midterm-summary.js";
+import {buildMidtermSummary,categoryLabels,midtermSummaryPeriod} from "../engine/midterm-summary.js";
 import {overallHeadline} from "../engine/midterm-overall.js";
 import {loveHeadline} from "../engine/midterm-love.js";
 import {moneyHeadline} from "../engine/midterm-money.js";
@@ -114,6 +114,37 @@ for(let day=new Date("2026-01-02T00:00:00+09:00");+day<end;day=midnight(day,1)){
   }
 }
 assert.equal(summaries,729*48);
+// Independently group the full rendered summaries day by day, including the
+// final supported local midnight; compare every day to the boundary-based interval.
+let periodChecks=0,openStart=0,openEnd=0;
+for(let i=0;i<12;i++)for(const c of cats){
+  const rows=[];
+  let first=midnight(new Date(start));
+  if(+first<start)first=midnight(first,1);
+  for(let day=first;+day<end;day=midnight(day,1)){
+    const view=buildMidtermSummary(data,i,c,day);
+    const key=JSON.stringify(view);
+    if(rows.at(-1)?.key===key)rows.at(-1).end=+day;
+    else rows.push({key,start:+day,end:+day,hasStars:view.stars.length>0});
+  }
+  for(const [index,row] of rows.entries()){
+    const a=index===0?null:row.start,b=index===rows.length-1?null:row.end;
+    for(let day=new Date(row.start);+day<=row.end;day=midnight(day,1)){
+      const actual=midtermSummaryPeriod(data,i,c,day);
+      if(!row.hasStars)assert.equal(actual,null);
+      else{
+        assert.equal(actual.start,a);assert.equal(actual.end,b);assert.ok(actual.label);
+        if(a===null)openStart++;if(b===null)openEnd++;
+      }
+      periodChecks++;
+    }
+  }
+}
+assert.ok(openStart>0&&openEnd>0);
+const samplePeriods={overall:"2026年12月14日〜2027年1月10日",love:"2026年12月14日〜2027年2月10日",money:"2026年12月14日〜2027年1月10日",work:"2026年12月12日〜2027年1月10日"};
+for(const c of cats)assert.equal(midtermSummaryPeriod(data,0,c,sample).label,samplePeriods[c]);
+assert.equal(midtermSummaryPeriod(data,0,"overall",new Date("2028-01-03T09:00:00+09:00")),null);
+console.log("PASS: "+periodChecks+" independent daily interpretation period checks; open coverage edges "+openStart+"/"+openEnd);
 const mixedMotion=buildMidtermSummary(data,8,"work",new Date("2027-05-15T09:00:00+09:00"));
 assert.match(mixedMotion.text,/自分から仕事を進めたい気持ち/);
 assert.match(mixedMotion.text,/仕事の情報や考え方の変化を振り返る/);
@@ -196,11 +227,15 @@ for(const body of retrogradeBodies)for(let house=1;house<=12;house++){
 assert.equal(Object.hasOwn(todayAries.overall,"next"),false);
 assert.doesNotMatch(todayAries.overall.text,/2027年1月10日/);
 for(let i=0;i<12;i++)for(const c of cats){
-  const elements=renderMidterm(data,i,c,sample),card=elements[0];
+  const elements=renderMidterm(data,i,c,sample),card=elements.find(e=>e.className==="midterm-card");
   assert.equal(card.className,"midterm-card");assert.equal(card.dataset.category,c);
   assert.equal(card.dataset.day,"2026-12-27");assert.match(card.textContent,new RegExp(categoryLabels[c]));
   const list=card.children.find(e=>e.className==="midterm-stars");
   const expected=buildMidtermSummary(data,i,c,sample);
+  const period=midtermSummaryPeriod(data,i,c,sample);
+  assert.equal(elements.length,period?2:1);
+  if(period){assert.equal(elements[0].className,"midterm-period");assert.equal(elements[0].textContent,period.label);}
+  assert.equal(!!period,!!expected.stars.length);
   assert.equal(list?.children.length??0,expected.stars.length);
   assert.ok(card.children.every(e=>e.tag!=="details"&&e.className!=="midterm-axis"&&e.className!=="midterm-upcoming"));
   for(const [idx,entry] of (list?.children??[]).entries())assert.equal(entry.dataset.body,expected.stars[idx].body);

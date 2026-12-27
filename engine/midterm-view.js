@@ -1,5 +1,5 @@
 import {validateMidtermData} from "./midterm-flow.js";
-import {buildMidtermSummary,categoryLabels} from "./midterm-summary.js";
+import {buildMidtermSummary,categoryLabels,midtermSummaryPeriod} from "./midterm-summary.js";
 const node=(tag,cls,text)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;
 };
@@ -22,7 +22,11 @@ export function renderMidterm(data,signIndex,category="overall",now=new Date()){
     }
     card.append(list);
   }
-  return [card];
+  const period=view.stars.length?midtermSummaryPeriod(data,signIndex,category,now):null;
+  if(!period)return [card];
+  const date=node("p","midterm-period",period.label);
+  date.setAttribute("aria-label","現在の解釈が続く期間："+period.label);
+  return [date,card];
 }
 
 // One shared selected category; the actual local day is independent of daily navigation.
