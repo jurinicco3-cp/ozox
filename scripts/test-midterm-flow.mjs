@@ -94,6 +94,9 @@ for(let day=new Date("2026-01-02T00:00:00+09:00");+day<end;day=midnight(day,1)){
   for(let i=0;i<12;i++)for(const c of cats){
     const v=buildMidtermSummary(data,i,c,day);
     assert.ok(v.available&&v.text);
+    assert.ok([...v.text.matchAll(/(?:時期|期間)です。/g)].length<=1,"avoid repeated period endings");
+    assert.ok([...v.text.matchAll(/みましょう。/g)].length<3,"avoid repeated suggestion endings");
+    assert.ok([...v.text.matchAll(/見(?:つめ)?直[すし]/g)].length<3,"avoid repeated review wording");
     assert.equal(v.category,c);assert.ok(v.stars.length<=(c==="overall"?4:3));
     assert.equal(new Set(v.stars.map(p=>p.body)).size,v.stars.length);
     for(const p of v.stars){
@@ -111,6 +114,10 @@ for(let day=new Date("2026-01-02T00:00:00+09:00");+day<end;day=midnight(day,1)){
   }
 }
 assert.equal(summaries,729*48);
+const mixedMotion=buildMidtermSummary(data,8,"work",new Date("2027-05-15T09:00:00+09:00"));
+assert.match(mixedMotion.text,/自分から仕事を進めたい気持ち/);
+assert.match(mixedMotion.text,/仕事の情報や考え方の変化を振り返る/);
+assert.match(mixedMotion.text,/個性や得意なことを仕事で着実に育てる/);
 const todayAries=Object.fromEntries(cats.map(c=>[c,buildMidtermSummary(data,0,c,sample)]));
 assert.deepEqual(todayAries.overall.stars.map(p=>p.body),["saturn","neptune","jupiter","mars"]);
 assert.deepEqual(todayAries.love.stars.map(p=>p.body),["jupiter","pluto"]);

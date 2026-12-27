@@ -38,7 +38,7 @@ const drafts=[
 ];
 const examples=new Map(drafts.map(([keys,heading,text])=>[keys.sort().join("|"),{heading,text}]));
 const normalSentences={
-  mars:"自分から取り組む意欲が高まりやすい時期です。持っている力をどう使いたいのか、具体的に考えてみましょう。",
+  mars:"自分の力を活かしたい気持ちが高まりやすくなっています。何から取り組むか具体的に考えてみましょう。",
   jupiter:"今ある経験や持っているものから、新しい活かし方を探すきっかけになりそうです。",
   saturn:"一度に大きく変えるより、実際に続けられる方法を選び、着実に取り組んでみましょう。",
   uranus:"これまでの方法にとらわれず、今の暮らしに合う選択肢を比べてみましょう。",
@@ -60,10 +60,10 @@ export function moneyDirection(current){
   const lead=current[0];
   const joint=hasLeadingSaturnNeptune(current);
   const heading=joint?({2:"自分にとって大切な価値を着実に育てる時期",8:"共有するお金を納得できる形に整える時期",10:"理想の働き方と収入の土台を育てる時期"}[lead.house]??moneyHeadline(lead)):moneyHeadline(lead);
-  let text=lead.theme[3]+"ことがテーマとなる時期です。";
+  let text=lead.theme[3]+"ことがテーマです。";
   text+=joint?"理想を思い描くだけでなく、実際のお金や能力、条件を確かめ、続けられる形にしていきましょう。":(lead.retro?backwardsSentences:normalSentences)[lead.body];
   const support=supportingText(current,moneyHeadline,joint);
-  text+=support||lead.theme[4]+"ことを意識してみましょう。";
+  text+=support||lead.theme[4]+"ことも大切です。";
   return {heading,text,reviewedDraft:false};
 }
 export function moneyStarExplanation(p){

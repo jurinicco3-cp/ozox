@@ -39,7 +39,7 @@ const drafts=[
 ];
 const examples=new Map(drafts.map(([keys,heading,text])=>[keys.sort().join("|"),{heading,text}]));
 const normalSentences={
-  mars:"自分から関わりを深めたり、気持ちを言葉にしたりする意欲が高まりやすい時期です。",
+  mars:"自分から関わりを深めたり、気持ちを伝えたりする意欲が高まりやすくなっています。",
   jupiter:"人との交流から、新しい気づきや楽しみが見つかりやすくなります。",
   saturn:"互いの希望や責任を確かめ、時間をかけて信頼を育てていきましょう。",
   uranus:"これまでとは違う関わり方にも目を向けてみましょう。",
@@ -62,9 +62,9 @@ export function loveDirection(current){
   const lead=current[0];
   const joint=hasLeadingSaturnNeptune(current);
   const heading=joint?({4:"安心できる関係を少しずつ形にする時期",5:"自分が望む恋愛を少しずつ形にする時期",7:"理想の関係を現実にしていく時期",8:"安心して気持ちを分かち合える関係を築く時期",11:"理想のつながりを着実に育てる時期"}[lead.house]??loveHeadline(lead)):loveHeadline(lead);
-  let text=lead.theme[3]+"ことがテーマとなる時期です。";
+  let text=lead.theme[3]+"ことがテーマです。";
   text+=joint?"自分が思い描く関係に近づけるよう、お互いができることや望むことを確かめてみましょう。":(lead.retro?backwardsSentences:normalSentences)[lead.body];
   const support=supportingText(current,loveHeadline,joint);
-  text+=support||lead.theme[4]+"ことを意識してみましょう。";
+  text+=support||lead.theme[4]+"ことも大切です。";
   return {heading,text,reviewedDraft:false};
 }

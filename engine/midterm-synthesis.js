@@ -34,12 +34,25 @@ export function supportingClauses(current,headline,jointLead=false){
   }
   return out;
 }
+// Use concrete descriptions in the body where several reflective influences
+// overlap. Keep headline selection and the underlying source clauses intact.
+const supportWording=new Map([
+  ["社会で実現したかった理想を見つめ直す","社会でどんなことを実現したかったか振り返る"],
+  ["理想と日々の生活の関係を見つめ直す","思い描いてきた暮らしと実際の日々を照らし合わせる"],
+  ["大切にしたい価値や理想を見つめ直す","大切にしたい価値や理想を改めて確かめる"],
+  ["自分にとっての価値を見つめ直す","これまで何に価値を感じてきたか振り返る"],
+  ["暮らしや身近なつながりの豊かさを見つめ直す","暮らしや身近な人との交流から得た喜びを振り返る"],
+  ["親しい関係に取り入れた変化を見直す","親しい人との関わり方を変えてきた結果を確かめる"],
+  ["身近な関係に取り入れた変化を見直す","身近な人との関わり方を変えてきた結果を確かめる"],
+  ["これまで変化してきたつながりを見直す","変化してきたつながりが今の自分に合うか確かめる"],
+  ["仕事の情報や伝え方を見直す","これまでの仕事の情報や伝え方を整理する"],
+]);
 export function supportingText(current,headline,jointLead=false){
-  const clauses=supportingClauses(current,headline,jointLead).map(p=>p.phrase);
+  const clauses=supportingClauses(current,headline,jointLead).map(p=>supportWording.get(p.phrase)??p.phrase);
   if(clauses.length===0)return "";
-  if(clauses.length===1)return "また、"+clauses[0]+"ことにも目を向けてみましょう。";
-  if(clauses.length===2)return "あわせて、"+clauses[0]+"ことや、"+clauses[1]+"ことも大切にしてみましょう。";
+  if(clauses.length===1)return "また、"+clauses[0]+"ことも大切です。";
+  if(clauses.length===2)return "あわせて、"+clauses[0]+"ことや、"+clauses[1]+"ことも大切です。";
   // Overall fortune may have three supporting themes. Keep each sentence
   // short rather than chaining three nominal clauses with repeated particles.
-  return "また、"+clauses[0]+"ことにも目を向けてみましょう。"+clauses[1]+"ことや、"+clauses[2]+"ことも今後の方向を考えるヒントにしてみましょう。";
+  return "また、"+clauses[0]+"ことも大切です。"+clauses[1]+"ことや、"+clauses[2]+"ことにも目を向けてみましょう。";
 }

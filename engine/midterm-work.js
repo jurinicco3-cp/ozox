@@ -38,7 +38,7 @@ const drafts=[
 ];
 const examples=new Map(drafts.map(([keys,heading,text])=>[keys.sort().join("|"),{heading,text}]));
 const normalSentences={
-  mars:"自分から手を動かし、具体的に進めていきたい気持ちが高まりやすい時期です。",
+  mars:"自分から仕事を進めたい気持ちが高まりやすくなっています。",
   jupiter:"仕事でこれまでとは違う可能性や、経験を広げる機会にも目を向けてみましょう。",
   saturn:"現実的に取り組めることを選び、時間をかけて力や仕組みを育てていきましょう。",
   uranus:"これまで当たり前にしてきた方法にとらわれず、より使いやすい方法を試してみましょう。",
@@ -60,10 +60,10 @@ export function workDirection(current){
   const lead=current[0];
   const joint=hasLeadingSaturnNeptune(current);
   const heading=joint?({1:"理想の働き方を着実に形にする時期",6:"理想の仕事の進め方を形にする時期",10:"仕事で実現したい理想を現実の目標にする時期",11:"仲間と共有する目標を具体的に形にする時期"}[lead.house]??workHeadline(lead)):workHeadline(lead);
-  let text=lead.theme[3]+"ことがテーマとなる時期です。";
+  let text=lead.theme[3]+"ことがテーマです。";
   text+=joint?"思い描いている仕事や働き方に近づけるよう、実際に続けられる方法や条件を確かめてみましょう。":(lead.retro?backwardsSentences:normalSentences)[lead.body];
   const support=supportingText(current,workHeadline,joint);
-  text+=support||lead.theme[4]+"ことを意識してみましょう。";
+  text+=support||lead.theme[4]+"ことも大切です。";
   return {heading,text,reviewedDraft:false};
 }
 export function workStarExplanation(p){
