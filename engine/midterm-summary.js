@@ -3,6 +3,7 @@
 // Only active influences are selected; no standalone future-event callouts.
 import {visibleMidtermPeriods} from "./midterm-flow.js";
 import {planets,signNames,solarHouse} from "./midterm-text.js";
+import {overallDirection} from "./midterm-overall.js";
 export const categoryLabels={overall:"総合運",love:"恋愛対人運",money:"金運",work:"仕事運"};
 // house: [relevance, subject, heading, direction, specific action]
 const themes={
@@ -146,6 +147,7 @@ export function buildMidtermSummary(data,sign,category="overall",now=new Date())
   const current=select(evidenceAt(data,sign,category,t),category);
   const stars=current.map(p=>({body:p.body,house:p.house,title:title(p),text:explanation(p,category)}));
   if(!current.length)return {available:true,category,heading:"",text:"現在の主な中期の星の動きからは、この運勢に特に強く結びつくテーマは見つかっていません。日々の運勢を参考にしてみましょう。",stars};
+  if(category==="overall"){const {heading,text}=overallDirection(current,sign);return {available:true,category,heading,text,stars};}
   const lead=current[0],other=current.find(p=>p.house!==lead.house);
   let heading=lead.theme[2];
   let text=lead.theme[3]+"ことがテーマとなる時期です。";
@@ -160,11 +162,6 @@ export function buildMidtermSummary(data,sign,category="overall",now=new Date())
     text+=approaches.length===1?"また、"+approaches[0]+"ことも、今後の方向を考える上で役立つでしょう。":"そのために、"+approaches.join("ことや、")+"ことも意識してみましょう。";
   }
   else text+=lead.theme[4]+"ことから始めてみましょう。";
-  // Reviewed demonstration: only when the actual selected evidence matches.
-  if(category==="overall"&&current.length===4&&current.some(p=>p.body==="saturn"&&p.house===1&&!p.retro)&&current.some(p=>p.body==="neptune"&&p.house===1&&!p.retro)&&current.some(p=>p.body==="jupiter"&&p.house===5&&p.retro)&&current.some(p=>p.body==="mars"&&p.house===6&&!p.retro)){
-    heading="自分の理想を現実にしていく時期";
-    text="自分がどうありたいのか、これから何を実現したいのかが大きなテーマとなる時期です。これまでの経験や自分の才能を活かし、やりたいことを具体的な形にしていくことに意識が向きやすくなっています。日々の習慣や取り組み方を見直し、自分が目指す未来につながる行動を積み重ねていきましょう。";
-  }
   const has=(body,house,isRetro)=>current.some(p=>p.body===body&&p.house===house&&p.retro===isRetro);
   // Explicit draft synthesis for recurring combinations, not date/sign-specific text.
   if(category==="love"&&current.length===2&&has("jupiter",5,true)&&has("pluto",11,false)){

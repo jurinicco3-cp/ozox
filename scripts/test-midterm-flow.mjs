@@ -4,6 +4,7 @@ import {deriveMidtermData,validateMidtermData,midtermWindow,visibleMidtermPeriod
 import {describeMidterm,solarHouse,pageSignNames} from "../engine/midterm-text.js";
 import {renderMidterm} from "../engine/midterm-view.js";
 import {buildMidtermSummary,categoryLabels} from "../engine/midterm-summary.js";
+import {overallHeadline} from "../engine/midterm-overall.js";
 import "../engine/ephemeris-store.js";
 process.env.TZ="Asia/Tokyo";
 const root=new URL("../",import.meta.url),base=new URL("data/ephemeris/",root);
@@ -111,6 +112,18 @@ assert.deepEqual(todayAries.overall.stars.map(p=>p.body),["saturn","neptune","ju
 assert.deepEqual(todayAries.love.stars.map(p=>p.body),["jupiter","pluto"]);
 assert.deepEqual(todayAries.money.stars.map(p=>p.body),["mars","jupiter"]);
 assert.deepEqual(todayAries.work.stars.map(p=>p.body),["mars","uranus","saturn"]);
+// The planet and its direction, not the house alone, determine the heading.
+const currentOverall=Array.from({length:12},(_,i)=>buildMidtermSummary(data,i,"overall",sample));
+assert.equal(new Set(currentOverall.map(v=>v.heading)).size,12);
+assert.equal(currentOverall[0].heading,"自分の理想を現実にしていく時期");
+assert.equal(currentOverall[2].heading,"自分に合う生き方を探る時期");
+assert.equal(currentOverall[4].heading,"自分の可能性を再発見する時期");
+assert.equal(currentOverall[5].heading,"自分の意思で行動する時期");
+assert.equal(currentOverall[10].heading,"自分の生き方を根本から見つめ直す時期");
+for(const body of retrogradeBodies)for(let house=1;house<=12;house++){
+  const retro=overallHeadline({body,house,retro:true});assert.ok(retro&&!retro.includes("undefined"));
+  if(residenceBodies.includes(body)){const direct=overallHeadline({body,house,retro:false});assert.ok(direct&&!direct.includes("undefined"));assert.notEqual(direct,retro);}
+}
 assert.equal(Object.hasOwn(todayAries.overall,"next"),false);
 assert.doesNotMatch(todayAries.overall.text,/2027年1月10日/);
 for(let i=0;i<12;i++)for(const c of cats){
