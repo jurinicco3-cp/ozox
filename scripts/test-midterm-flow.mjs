@@ -83,7 +83,7 @@ class Element{
 }
 globalThis.document={createElement:tag=>new Element(tag)};
 const cats=Object.keys(categoryLabels);
-let summaries=0,empty=0,future=0,max=0;
+let summaries=0,empty=0,max=0;
 for(let day=new Date("2026-01-02T00:00:00+09:00");+day<end;day=midnight(day,1)){
   if(day.getFullYear()>2027)break;
   for(let i=0;i<12;i++)for(const c of cats){
@@ -100,11 +100,7 @@ for(let day=new Date("2026-01-02T00:00:00+09:00");+day<end;day=midnight(day,1)){
       assert.equal(p.title.includes("逆行"),!!phase);
       assert.ok(p.text);
     }
-    if(v.next){
-      future++;const label=v.next.date;
-      const dates=data.periods.filter(q=>q.body===v.next.body).flatMap(q=>[q.start_utc,q.end_utc,...(q.phases??[]).map(x=>x.start_utc)]).filter(Boolean);
-      assert.ok(dates.some(x=>Date.parse(x)>+day&&Date.parse(x)<+midtermWindow(day).end&&new Date(x).toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"})===label));
-    }
+    assert.equal(Object.hasOwn(v,"next"),false,"no isolated future-event callout");
     if(!v.stars.length)empty++;
     max=Math.max(max,v.stars.length);summaries++;
   }
@@ -115,7 +111,8 @@ assert.deepEqual(todayAries.overall.stars.map(p=>p.body),["saturn","neptune","ju
 assert.deepEqual(todayAries.love.stars.map(p=>p.body),["jupiter","pluto"]);
 assert.deepEqual(todayAries.money.stars.map(p=>p.body),["mars","jupiter"]);
 assert.deepEqual(todayAries.work.stars.map(p=>p.body),["mars","uranus","saturn"]);
-assert.equal(todayAries.overall.next.title,"火星の逆行開始");
+assert.equal(Object.hasOwn(todayAries.overall,"next"),false);
+assert.doesNotMatch(todayAries.overall.text,/2027年1月10日/);
 for(let i=0;i<12;i++)for(const c of cats){
   const elements=renderMidterm(data,i,c,sample),card=elements[0];
   assert.equal(card.className,"midterm-card");assert.equal(card.dataset.category,c);
@@ -123,8 +120,8 @@ for(let i=0;i<12;i++)for(const c of cats){
   const list=card.children.find(e=>e.className==="midterm-stars");
   const expected=buildMidtermSummary(data,i,c,sample);
   assert.equal(list?.children.length??0,expected.stars.length);
-  assert.ok(card.children.every(e=>e.tag!=="details"&&e.className!=="midterm-axis"));
+  assert.ok(card.children.every(e=>e.tag!=="details"&&e.className!=="midterm-axis"&&e.className!=="midterm-upcoming"));
   for(const [idx,entry] of (list?.children??[]).entries())assert.equal(entry.dataset.body,expected.stars[idx].body);
 }
 assert.equal(buildMidtermSummary(data,0,"overall",new Date("2028-01-03T09:00:00+09:00")).available,false);
-console.log(`PASS: ${days} days, ${checks} exact state checks, ${interpretations} sign interpretations, ${summaries} category summaries (empty: ${empty}, future: ${future}, max current: ${max}), 48 category renderings, source dates and coverage boundaries.`);
+console.log(`PASS: ${days} days, ${checks} exact state checks, ${interpretations} sign interpretations, ${summaries} category summaries (empty: ${empty}, max current: ${max}), 48 category renderings, source dates and coverage boundaries.`);

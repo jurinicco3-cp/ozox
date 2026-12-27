@@ -1,7 +1,7 @@
 // Review draft: transparent, solar whole-sign theme relevance; not a lucky/unlucky score.
 // Current influences are evaluated at the start of the reader's local day.
-// Future changes are distinguished from today's influences and never treated as active.
-import {visibleMidtermPeriods,fullDate} from "./midterm-flow.js";
+// Only active influences are selected; no standalone future-event callouts.
+import {visibleMidtermPeriods} from "./midterm-flow.js";
 import {planets,signNames,solarHouse} from "./midterm-text.js";
 export const categoryLabels={overall:"総合運",love:"恋愛対人運",money:"金運",work:"仕事運"};
 // house: [relevance, subject, heading, direction, specific action]
@@ -139,38 +139,13 @@ function leadingSentence(p,category){
   };
   return sentences[p.body];
 }
-function upcoming(data,sign,category,t,end,current){
-  const changes=new Set();
-  for(const p of data.periods)for(const value of [p.start_utc,p.end_utc,...(p.phases??[]).map(s=>s.start_utc)]){
-    if(value){const x=Date.parse(value);if(x>t&&x<end&&x<Date.parse(data.coverage_end_utc))changes.add(x);}
-  }
-  // Compare actual transitions, not just a future period surviving in the window.
-  for(const x of [...changes].sort((a,b)=>a-b)){
-    const before=evidenceAt(data,sign,category,x-1),after=evidenceAt(data,sign,category,x);
-    const relevant=select(after,category).filter(p=>p.score>=8&&p.score>=((select(after,category)[0]?.score??0)-2));
-    for(const p of relevant){
-      const old=before.find(q=>q.body===p.body);
-      if(old&&old.sign===p.sign&&old.retro===p.retro)continue;
-      // Prioritize a new relevant theme or a genuine direction change.
-      // Avoid repeating an already-selected planet's unchanged theme.
-      const station=data.periods.find(q=>q.body===p.body&&q.kind==="retrograde"&&(Date.parse(q.start_utc)===x||Date.parse(q.end_utc)===x));
-      const event=station?(Date.parse(station.start_utc)===x?"逆行開始":"逆行終了"):signNames[p.sign]+"入り";
-      const name=planets[p.body][0];
-      return {body:p.body,date:fullDate(new Date(x)),title:name+"の"+event,theme:p.theme[1],
-        text:p.theme[1]+"について、"+(p.retro?retro[p.body][0]+"きっかけにしてみましょう。":direct[p.body][1]+"。"),
-        existing:current.some(q=>q.body===p.body)};
-    }
-  }
-  return null;
-}
 export function buildMidtermSummary(data,sign,category="overall",now=new Date()){
   if(!Number.isInteger(sign)||sign<0||sign>11||!categoryOrder.includes(category))throw Error("中期運勢の指定が不正です");
   const range=visibleMidtermPeriods(data,now),t=+range.window.today;
   if(!range.available)return {available:false};
   const current=select(evidenceAt(data,sign,category,t),category);
-  const next=upcoming(data,sign,category,t,+range.window.end,current);
   const stars=current.map(p=>({body:p.body,house:p.house,title:title(p),text:explanation(p,category)}));
-  if(!current.length)return {available:true,category,heading:"",text:"現在の主な中期の星の動きからは、この運勢に特に強く結びつくテーマは見つかっていません。日々の運勢を参考にしてみましょう。",stars,next};
+  if(!current.length)return {available:true,category,heading:"",text:"現在の主な中期の星の動きからは、この運勢に特に強く結びつくテーマは見つかっていません。日々の運勢を参考にしてみましょう。",stars};
   const lead=current[0],other=current.find(p=>p.house!==lead.house);
   let heading=lead.theme[2];
   let text=lead.theme[3]+"ことがテーマとなる時期です。";
@@ -204,5 +179,5 @@ export function buildMidtermSummary(data,sign,category="overall",now=new Date())
     heading="目指す働き方に向けて仕事を整える時期";
     text="仕事の手順や仕組みを整え、目指したい働き方を実現する時期です。新しい道具や方法を試すだけでなく、今まで取り入れてきた仕組みが本当に使いやすいかも見直してみましょう。身につけたい技能やこれから担いたい仕事を考え、日々の改善を積み重ねていきましょう。";
   }
-  return {available:true,category,heading,text,stars,next};
+  return {available:true,category,heading,text,stars};
 }

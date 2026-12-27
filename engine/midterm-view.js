@@ -12,11 +12,6 @@ export function renderMidterm(data,signIndex,category="overall",now=new Date()){
   card.append(node("p","midterm-category",categoryLabels[category]));
   if(view.heading)card.append(node("h3","midterm-theme",view.heading));
   card.append(node("p","midterm-summary",view.text));
-  if(view.next){
-    const next=node("p","midterm-upcoming");
-    next.append(node("strong","midterm-upcoming-title",view.next.date+"："+view.next.title),node("span","",view.next.text));
-    card.append(next);
-  }
   if(view.stars.length){
     card.append(node("h3","midterm-label","影響している主な星"));
     const list=node("ul","midterm-stars");
