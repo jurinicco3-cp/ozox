@@ -5,6 +5,7 @@ import {describeMidterm,solarHouse,pageSignNames} from "../engine/midterm-text.j
 import {renderMidterm} from "../engine/midterm-view.js";
 import {buildMidtermSummary,categoryLabels} from "../engine/midterm-summary.js";
 import {overallHeadline} from "../engine/midterm-overall.js";
+import {loveHeadline} from "../engine/midterm-love.js";
 import "../engine/ephemeris-store.js";
 process.env.TZ="Asia/Tokyo";
 const root=new URL("../",import.meta.url),base=new URL("data/ephemeris/",root);
@@ -113,6 +114,15 @@ assert.deepEqual(todayAries.love.stars.map(p=>p.body),["jupiter","pluto"]);
 assert.deepEqual(todayAries.money.stars.map(p=>p.body),["mars","jupiter"]);
 assert.deepEqual(todayAries.work.stars.map(p=>p.body),["mars","uranus","saturn"]);
 // The planet and its direction, not the house alone, determine the heading.
+const currentLove=Array.from({length:12},(_,i)=>buildMidtermSummary(data,i,"love",sample));
+assert.equal(new Set(currentLove.map(v=>v.heading)).size,12);
+assert.equal(currentLove[1].heading,"恋愛や人との交流に積極的になる時期");
+assert.equal(currentLove[3].heading,"親しい人との関係を深く見つめる時期");
+assert.equal(currentLove[4].heading,"これからの関係を根本から見つめ直す時期");
+for(const body of retrogradeBodies)for(const house of [1,3,4,5,7,8,11,12]){
+  const r=loveHeadline({body,house,retro:true});assert.ok(r&&!r.includes("undefined"));
+  if(residenceBodies.includes(body)){const d=loveHeadline({body,house,retro:false});assert.ok(d&&!d.includes("undefined"));assert.notEqual(d,r);}
+}
 const currentOverall=Array.from({length:12},(_,i)=>buildMidtermSummary(data,i,"overall",sample));
 assert.equal(new Set(currentOverall.map(v=>v.heading)).size,12);
 assert.equal(currentOverall[0].heading,"自分の理想を現実にしていく時期");
