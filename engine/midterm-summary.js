@@ -6,6 +6,7 @@ import {planets,signNames,solarHouse} from "./midterm-text.js";
 import {overallDirection} from "./midterm-overall.js";
 import {loveDirection} from "./midterm-love.js";
 import {moneyDirection,moneyStarExplanation} from "./midterm-money.js";
+import {workDirection,workStarExplanation} from "./midterm-work.js";
 export const categoryLabels={overall:"総合運",love:"恋愛対人運",money:"金運",work:"仕事運"};
 // house: [relevance, subject, heading, direction, specific action]
 const themes={
@@ -125,27 +126,10 @@ function explanation(p,category){
     return loveTopic+"について、"+effects[p.body]+"。";
   }
   if(category==="money")return moneyStarExplanation(p);
-  if(p.body==="mars"&&p.house===6&&!p.retro)return category==="money"?"日々の仕事や生活の効率を高め、暮らしの土台を整える。":"仕事の進め方や生活習慣を改善する。";
-  if(category==="work"&&p.house===3&&p.body==="uranus"&&p.retro)return "これまで取り入れた道具や方法が自分に合うか見直す。";
-  if(category==="work"&&p.house===1&&p.body==="saturn"&&!p.retro)return "目指したい働き方や目標を現実的に考える。";
+  if(category==="work")return workStarExplanation(p);
+  if(p.body==="mars"&&p.house===6&&!p.retro)return "仕事の進め方や生活習慣を改善する。";
   // The specific life area remains visible, even for less frequent combinations.
   return topic+"について、"+(p.retro?retro[p.body]:direct[p.body])[1]+"。";
-}
-function leadingSentence(p,category){
-  if(p.retro){
-    if(p.body==="jupiter"&&category==="love")return "これまでの人との交流から、自分が大切にしたい関わり方を見つけてみましょう。";
-    if(p.body==="jupiter"&&category==="money")return "これまで身につけた力をどう活かせるか、改めて考えてみましょう。";
-    return (retro[p.body][0])+"機会にしてみましょう。";
-  }
-  const sentences={
-    mars:"自分から取り組む意欲が高まりやすい時期です。",
-    jupiter:"今までとは違う可能性にも目を向けてみましょう。",
-    saturn:"時間をかけて取り組める方法を考えてみましょう。",
-    uranus:"これまでとは違う方法も試してみましょう。",
-    neptune:"自分が思い描く理想を具体的に考えてみましょう。",
-    pluto:"これまで当然だと思っていたことも含め、根本から見つめ直す機会にしてみましょう。"
-  };
-  return sentences[p.body];
 }
 export function buildMidtermSummary(data,sign,category="overall",now=new Date()){
   if(!Number.isInteger(sign)||sign<0||sign>11||!categoryOrder.includes(category))throw Error("中期運勢の指定が不正です");
@@ -157,25 +141,5 @@ export function buildMidtermSummary(data,sign,category="overall",now=new Date())
   if(category==="overall"){const {heading,text}=overallDirection(current,sign);return {available:true,category,heading,text,stars};}
   if(category==="love"){const {heading,text}=loveDirection(current);return {available:true,category,heading,text,stars};}
   if(category==="money"){const {heading,text}=moneyDirection(current);return {available:true,category,heading,text,stars};}
-  const lead=current[0],other=current.find(p=>p.house!==lead.house);
-  let heading=lead.theme[2];
-  let text=lead.theme[3]+"ことがテーマとなる時期です。";
-  const shared=current.filter(p=>p.house===lead.house);
-  if(shared.some(p=>p.body==="saturn"&&!p.retro)&&shared.some(p=>p.body==="neptune"&&!p.retro)){
-    text+="思い描いている理想を、実際に続けられる目標へと結びつけていきましょう。";
-  }else{
-    text+=leadingSentence(lead,category);
-  }
-  if(other){
-    const approaches=[...new Map(current.filter(p=>p.house!==lead.house).map(p=>[p.house,p.theme[4]])).values()];
-    text+=approaches.length===1?"また、"+approaches[0]+"ことも、今後の方向を考える上で役立つでしょう。":"そのために、"+approaches.join("ことや、")+"ことも意識してみましょう。";
-  }
-  else text+=lead.theme[4]+"ことから始めてみましょう。";
-  const has=(body,house,isRetro)=>current.some(p=>p.body===body&&p.house===house&&p.retro===isRetro);
-  // Explicit draft synthesis for recurring combinations, not date/sign-specific text.
-  if(category==="work"&&current.length===3&&has("mars",6,false)&&has("uranus",3,true)&&has("saturn",1,false)){
-    heading="目指す働き方に向けて仕事を整える時期";
-    text="仕事の手順や仕組みを整え、目指したい働き方を実現する時期です。新しい道具や方法を試すだけでなく、今まで取り入れてきた仕組みが本当に使いやすいかも見直してみましょう。身につけたい技能やこれから担いたい仕事を考え、日々の改善を積み重ねていきましょう。";
-  }
-  return {available:true,category,heading,text,stars};
+  const {heading,text}=workDirection(current);return {available:true,category,heading,text,stars};
 }
