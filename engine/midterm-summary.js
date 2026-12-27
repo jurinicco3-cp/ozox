@@ -5,6 +5,7 @@ import {visibleMidtermPeriods} from "./midterm-flow.js";
 import {planets,signNames,solarHouse} from "./midterm-text.js";
 import {overallDirection} from "./midterm-overall.js";
 import {loveDirection} from "./midterm-love.js";
+import {moneyDirection,moneyStarExplanation} from "./midterm-money.js";
 export const categoryLabels={overall:"総合運",love:"恋愛対人運",money:"金運",work:"仕事運"};
 // house: [relevance, subject, heading, direction, specific action]
 const themes={
@@ -123,7 +124,7 @@ function explanation(p,category){
     const effects=p.retro?{mercury:"これまでのやり取りや伝え方を振り返る",venus:"何に喜びを感じるかを見つめ直す",mars:"力を注いできた関わり方を見直す",jupiter:"これまでの交流から得た気づきを活かす",saturn:"引き受けてきた責任や約束を見直す",uranus:"取り入れてきた変化が互いに合うかを確かめる",neptune:"思い描いてきた理想と実際の関係を見つめる",pluto:"これまでの変化を振り返り、本当に大切なものを見極める"}:{mars:"自分から行動したい気持ちが高まる",jupiter:"交流から新しい可能性を見つける",saturn:"時間をかけて信頼を育てる",uranus:"互いに合う新しい関わり方を探す",neptune:"理想とする関係を思い描く",pluto:"本当に大切にしたいことを深く見つめ直す"};
     return loveTopic+"について、"+effects[p.body]+"。";
   }
-  if(category==="money"&&p.house===5&&p.body==="jupiter")return "趣味や創作で培った得意なことを活かす方法を考える。";
+  if(category==="money")return moneyStarExplanation(p);
   if(p.body==="mars"&&p.house===6&&!p.retro)return category==="money"?"日々の仕事や生活の効率を高め、暮らしの土台を整える。":"仕事の進め方や生活習慣を改善する。";
   if(category==="work"&&p.house===3&&p.body==="uranus"&&p.retro)return "これまで取り入れた道具や方法が自分に合うか見直す。";
   if(category==="work"&&p.house===1&&p.body==="saturn"&&!p.retro)return "目指したい働き方や目標を現実的に考える。";
@@ -152,9 +153,10 @@ export function buildMidtermSummary(data,sign,category="overall",now=new Date())
   if(!range.available)return {available:false};
   const current=select(evidenceAt(data,sign,category,t),category);
   const stars=current.map(p=>({body:p.body,house:p.house,title:title(p),text:explanation(p,category)}));
-  if(!current.length)return {available:true,category,heading:"",text:"現在の主な中期の星の動きからは、この運勢に特に強く結びつくテーマは見つかっていません。日々の運勢を参考にしてみましょう。",stars};
+  if(!current.length)return {available:true,category,heading:"",text:category==="money"?"今はお金に特に強く関わる中期の星の動きは目立っていません。日々のお金の使い方は、時間割運勢を参考にしてみましょう。":"現在の主な中期の星の動きからは、この運勢に特に強く結びつくテーマは見つかっていません。日々の運勢を参考にしてみましょう。",stars};
   if(category==="overall"){const {heading,text}=overallDirection(current,sign);return {available:true,category,heading,text,stars};}
   if(category==="love"){const {heading,text}=loveDirection(current);return {available:true,category,heading,text,stars};}
+  if(category==="money"){const {heading,text}=moneyDirection(current);return {available:true,category,heading,text,stars};}
   const lead=current[0],other=current.find(p=>p.house!==lead.house);
   let heading=lead.theme[2];
   let text=lead.theme[3]+"ことがテーマとなる時期です。";
@@ -171,10 +173,6 @@ export function buildMidtermSummary(data,sign,category="overall",now=new Date())
   else text+=lead.theme[4]+"ことから始めてみましょう。";
   const has=(body,house,isRetro)=>current.some(p=>p.body===body&&p.house===house&&p.retro===isRetro);
   // Explicit draft synthesis for recurring combinations, not date/sign-specific text.
-  if(category==="money"&&current.length===2&&has("mars",6,false)&&has("jupiter",5,true)){
-    heading="得意なことを暮らしの土台に活かす時期";
-    text="日々の仕事や暮らしの効率を高め、持っている力を生活の土台づくりに活かしたい時期です。繰り返し発生する出費や作業を見直すとともに、これまで好きなことを通じて培ってきた力を収入につなげる方法を考えてみましょう。";
-  }
   if(category==="work"&&current.length===3&&has("mars",6,false)&&has("uranus",3,true)&&has("saturn",1,false)){
     heading="目指す働き方に向けて仕事を整える時期";
     text="仕事の手順や仕組みを整え、目指したい働き方を実現する時期です。新しい道具や方法を試すだけでなく、今まで取り入れてきた仕組みが本当に使いやすいかも見直してみましょう。身につけたい技能やこれから担いたい仕事を考え、日々の改善を積み重ねていきましょう。";
