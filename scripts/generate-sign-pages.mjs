@@ -143,6 +143,11 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
       <div id="timeSchedule" aria-live="polite"><p class="status">時間別の運勢を読み込んでいます…</p></div>
       <noscript><p>運勢の表示にはJavaScriptを有効にしてください。</p></noscript>
     </section>
+    <section class="midterm" aria-labelledby="midtermTitle">
+      <div class="timeline-divider" aria-hidden="true">${art(23)}</div>
+      <div class="timeline-heading midterm-heading"><h2 id="midtermTitle">大きな星の流れ</h2></div>
+      <div id="midtermSchedule" aria-live="polite"><p class="status">星の流れを読み込んでいます…</p></div>
+    </section>
     <section id="sign-list" class="sign-footer" aria-labelledby="signListTitle">
       <h2 id="signListTitle" class="section-rule">12星座一覧</h2>
       ${grid("./",i)}

@@ -62,6 +62,9 @@ jobs:
             python scripts/generate_ephemeris.py --year "$year" --kernel de440s.bsp --output "data/ephemeris/$year"
           done
 
+      - name: Generate medium-term periods
+        run: node scripts/generate-midterm-periods.mjs
+
       - name: Assemble public files
         shell: bash
         run: |
@@ -103,13 +106,13 @@ jobs:
           mkdir "$test_dir/scripts"
           # The repository is dependency-free; set ESM mode only for the test harness.
           printf '%s\n' '{"type":"module"}' > "$test_dir/package.json"
-          cp scripts/test-{ephemeris-store.cjs,fortune-interpretations.mjs,json-schedule.mjs,fortune-page.mjs,love-fortune.mjs,work-fortune.mjs,money-fortune.mjs,four-category-review.mjs} "$test_dir/scripts/"
+          cp scripts/test-{ephemeris-store.cjs,fortune-interpretations.mjs,json-schedule.mjs,fortune-page.mjs,love-fortune.mjs,work-fortune.mjs,money-fortune.mjs,four-category-review.mjs,midterm-flow.mjs} "$test_dir/scripts/"
           # Review manifest is required by the test harness, not the published site.
           mkdir "$test_dir/docs"
           cp docs/advice-coherence-day-night-review.md "$test_dir/docs/"
           cd "$test_dir"
           node scripts/test-ephemeris-store.cjs
-          for test in fortune-interpretations json-schedule fortune-page love-fortune work-fortune money-fortune four-category-review; do
+          for test in fortune-interpretations json-schedule fortune-page love-fortune work-fortune money-fortune four-category-review midterm-flow; do
             node "scripts/test-$test.mjs"
           done
 

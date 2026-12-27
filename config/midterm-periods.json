@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "coverage_start_utc": "2026-01-01T00:00:00.000Z",
+  "coverage_end_utc": "2028-01-01T00:00:00.000Z",
+  "periods": [
+    {
+      "kind": "retrograde",
+      "body": "mercury",
+      "start_utc": "2026-02-26T06:48:09.881905Z",
+      "end_utc": "2026-03-20T19:32:50.131137Z",
+      "phases": [
+        {
+          "sign_index": 11,
+          "start_utc": "2026-02-26T06:48:09.881905Z",
+          "end_utc": "2026-03-20T19:32:50.131137Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "mercury",
+      "start_utc": "2026-06-29T17:35:55.099262Z",
+      "end_utc": "2026-07-23T22:57:51.422411Z",
+      "phases": [
+        {
+          "sign_index": 3,
+          "start_utc": "2026-06-29T17:35:55.099262Z",
+          "end_utc": "2026-07-23T22:57:51.422411Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "mercury",
+      "start_utc": "2026-10-24T07:12:42.329280Z",
+      "end_utc": "2026-11-13T15:53:52.355043Z",
+      "phases": [
+        {
+          "sign_index": 7,
+          "start_utc": "2026-10-24T07:12:42.329280Z",
+          "end_utc": "2026-11-13T15:53:52.355043Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "mercury",
+      "start_utc": "2027-02-09T17:36:05.017092Z",
+      "end_utc": "2027-03-03T12:32:01.207296Z",
+      "phases": [
+        {
+          "sign_index": 11,
+          "start_utc": "2027-02-09T17:36:05.017092Z",
+          "end_utc": "2027-02-18T12:15:33.468095Z"
+        },
+        {
+          "sign_index": 10,
+          "start_utc": "2027-02-18T12:15:33.468095Z",
+          "end_utc": "2027-03-03T12:32:01.207296Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "mercury",
+      "start_utc": "2027-06-10T18:15:13.894192Z",
+      "end_utc": "2027-07-04T19:39:22.364898Z",
+      "phases": [
+        {
+          "sign_index": 3,
+          "start_utc": "2027-06-10T18:15:13.894192Z",
+          "end_utc": "2027-06-26T07:19:12.854580Z"
+        },
+        {
+          "sign_index": 2,
+          "start_utc": "2027-06-26T07:19:12.854580Z",
+          "end_utc": "2027-07-04T19:39:22.364898Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "mercury",
+      "start_utc": "2027-10-07T14:37:03.840671Z",
+      "end_utc": "2027-10-28T14:10:37.804937Z",
+      "phases": [
+        {
+          "sign_index": 7,
+          "start_utc": "2027-10-07T14:37:03.840671Z",
+          "end_utc": "2027-10-16T07:36:25.665434Z"
+        },
+        {
+          "sign_index": 6,
+          "start_utc": "2027-10-16T07:36:25.665434Z",
+          "end_utc": "2027-10-28T14:10:37.804937Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "venus",
+      "start_utc": "2026-10-03T07:15:54.590478Z",
+      "end_utc": "2026-11-14T00:27:27.532780Z",
+      "phases": [
+        {
+          "sign_index": 7,
+          "start_utc": "2026-10-03T07:15:54.590478Z",
+          "end_utc": "2026-10-25T09:09:47.702037Z"
+        },
+        {
+          "sign_index": 6,
+          "start_utc": "2026-10-25T09:09:47.702037Z",
+          "end_utc": "2026-11-14T00:27:27.532780Z"
+        }
+      ]
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 9,
+      "start_utc": null,
+      "end_utc": "2026-01-23T09:16:45.197258Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 10,
+      "start_utc": "2026-01-23T09:16:45.197258Z",
+      "end_utc": "2026-03-02T14:15:50.205415Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 11,
+      "start_utc": "2026-03-02T14:15:50.205415Z",
+      "end_utc": "2026-04-09T19:36:09.217645Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 0,
+      "start_utc": "2026-04-09T19:36:09.217645Z",
+      "end_utc": "2026-05-18T22:25:27.762183Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 1,
+      "start_utc": "2026-05-18T22:25:27.762183Z",
+      "end_utc": "2026-06-28T19:29:14.382036Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 2,
+      "start_utc": "2026-06-28T19:29:14.382036Z",
+      "end_utc": "2026-08-11T08:30:30.547693Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 3,
+      "start_utc": "2026-08-11T08:30:30.547693Z",
+      "end_utc": "2026-09-28T02:48:52.185411Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 4,
+      "start_utc": "2026-09-28T02:48:52.185411Z",
+      "end_utc": "2026-11-25T23:37:05.437363Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 5,
+      "start_utc": "2026-11-25T23:37:05.437363Z",
+      "end_utc": "2027-02-21T14:13:29.081899Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 4,
+      "start_utc": "2027-02-21T14:13:29.081899Z",
+      "end_utc": "2027-05-14T14:47:24.405279Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 5,
+      "start_utc": "2027-05-14T14:47:24.405279Z",
+      "end_utc": "2027-07-15T05:40:24.749459Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 6,
+      "start_utc": "2027-07-15T05:40:24.749459Z",
+      "end_utc": "2027-09-02T01:52:09.504652Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 7,
+      "start_utc": "2027-09-02T01:52:09.504652Z",
+      "end_utc": "2027-10-15T23:13:54.664501Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 8,
+      "start_utc": "2027-10-15T23:13:54.664501Z",
+      "end_utc": "2027-11-25T18:38:07.679458Z"
+    },
+    {
+      "kind": "residence",
+      "body": "mars",
+      "sign_index": 9,
+      "start_utc": "2027-11-25T18:38:07.679458Z",
+      "end_utc": null
+    },
+    {
+      "kind": "retrograde",
+      "body": "mars",
+      "start_utc": "2027-01-10T12:59:11.237924Z",
+      "end_utc": "2027-04-01T14:08:16.463317Z",
+      "phases": [
+        {
+          "sign_index": 5,
+          "start_utc": "2027-01-10T12:59:11.237924Z",
+          "end_utc": "2027-02-21T14:13:29.081899Z"
+        },
+        {
+          "sign_index": 4,
+          "start_utc": "2027-02-21T14:13:29.081899Z",
+          "end_utc": "2027-04-01T14:08:16.463317Z"
+        }
+      ]
+    },
+    {
+      "kind": "residence",
+      "body": "jupiter",
+      "sign_index": 3,
+      "start_utc": null,
+      "end_utc": "2026-06-30T05:52:21.789544Z"
+    },
+    {
+      "kind": "residence",
+      "body": "jupiter",
+      "sign_index": 4,
+      "start_utc": "2026-06-30T05:52:21.789544Z",
+      "end_utc": "2027-07-26T04:49:10.989828Z"
+    },
+    {
+      "kind": "residence",
+      "body": "jupiter",
+      "sign_index": 5,
+      "start_utc": "2027-07-26T04:49:10.989828Z",
+      "end_utc": null
+    },
+    {
+      "kind": "retrograde",
+      "body": "jupiter",
+      "start_utc": null,
+      "end_utc": "2026-03-11T03:29:53.103183Z",
+      "phases": [
+        {
+          "sign_index": 3,
+          "start_utc": null,
+          "end_utc": "2026-03-11T03:29:53.103183Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "jupiter",
+      "start_utc": "2026-12-13T00:56:35.751903Z",
+      "end_utc": "2027-04-13T02:11:21.759597Z",
+      "phases": [
+        {
+          "sign_index": 4,
+          "start_utc": "2026-12-13T00:56:35.751903Z",
+          "end_utc": "2027-04-13T02:11:21.759597Z"
+        }
+      ]
+    },
+    {
+      "kind": "residence",
+      "body": "saturn",
+      "sign_index": 11,
+      "start_utc": null,
+      "end_utc": "2026-02-14T00:11:39.015334Z"
+    },
+    {
+      "kind": "residence",
+      "body": "saturn",
+      "sign_index": 0,
+      "start_utc": "2026-02-14T00:11:39.015334Z",
+      "end_utc": null
+    },
+    {
+      "kind": "retrograde",
+      "body": "saturn",
+      "start_utc": "2026-07-26T19:56:14.367013Z",
+      "end_utc": "2026-12-10T23:31:10.563247Z",
+      "phases": [
+        {
+          "sign_index": 0,
+          "start_utc": "2026-07-26T19:56:14.367013Z",
+          "end_utc": "2026-12-10T23:31:10.563247Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "saturn",
+      "start_utc": "2027-08-09T18:06:11.115644Z",
+      "end_utc": "2027-12-24T02:46:29.180353Z",
+      "phases": [
+        {
+          "sign_index": 0,
+          "start_utc": "2027-08-09T18:06:11.115644Z",
+          "end_utc": "2027-12-24T02:46:29.180353Z"
+        }
+      ]
+    },
+    {
+      "kind": "residence",
+      "body": "uranus",
+      "sign_index": 1,
+      "start_utc": null,
+      "end_utc": "2026-04-26T00:51:32.409553Z"
+    },
+    {
+      "kind": "residence",
+      "body": "uranus",
+      "sign_index": 2,
+      "start_utc": "2026-04-26T00:51:32.409553Z",
+      "end_utc": null
+    },
+    {
+      "kind": "retrograde",
+      "body": "uranus",
+      "start_utc": null,
+      "end_utc": "2026-02-04T02:33:11.834084Z",
+      "phases": [
+        {
+          "sign_index": 1,
+          "start_utc": null,
+          "end_utc": "2026-02-04T02:33:11.834084Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "uranus",
+      "start_utc": "2026-09-10T18:27:08.959837Z",
+      "end_utc": "2027-02-08T12:29:30.254906Z",
+      "phases": [
+        {
+          "sign_index": 2,
+          "start_utc": "2026-09-10T18:27:08.959837Z",
+          "end_utc": "2027-02-08T12:29:30.254906Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "uranus",
+      "start_utc": "2027-09-15T09:09:08.507439Z",
+      "end_utc": null,
+      "phases": [
+        {
+          "sign_index": 2,
+          "start_utc": "2027-09-15T09:09:08.507439Z",
+          "end_utc": null
+        }
+      ]
+    },
+    {
+      "kind": "residence",
+      "body": "neptune",
+      "sign_index": 11,
+      "start_utc": null,
+      "end_utc": "2026-01-26T17:34:38.445282Z"
+    },
+    {
+      "kind": "residence",
+      "body": "neptune",
+      "sign_index": 0,
+      "start_utc": "2026-01-26T17:34:38.445282Z",
+      "end_utc": null
+    },
+    {
+      "kind": "retrograde",
+      "body": "neptune",
+      "start_utc": "2026-07-07T10:54:57.092558Z",
+      "end_utc": "2026-12-12T22:18:08.134714Z",
+      "phases": [
+        {
+          "sign_index": 0,
+          "start_utc": "2026-07-07T10:54:57.092558Z",
+          "end_utc": "2026-12-12T22:18:08.134714Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "neptune",
+      "start_utc": "2027-07-09T22:41:21.993700Z",
+      "end_utc": "2027-12-15T09:07:09.143251Z",
+      "phases": [
+        {
+          "sign_index": 0,
+          "start_utc": "2027-07-09T22:41:21.993700Z",
+          "end_utc": "2027-12-15T09:07:09.143251Z"
+        }
+      ]
+    },
+    {
+      "kind": "residence",
+      "body": "pluto",
+      "sign_index": 10,
+      "start_utc": null,
+      "end_utc": null
+    },
+    {
+      "kind": "retrograde",
+      "body": "pluto",
+      "start_utc": "2026-05-06T15:34:17.212956Z",
+      "end_utc": "2026-10-16T02:39:43.144937Z",
+      "phases": [
+        {
+          "sign_index": 10,
+          "start_utc": "2026-05-06T15:34:17.212956Z",
+          "end_utc": "2026-10-16T02:39:43.144937Z"
+        }
+      ]
+    },
+    {
+      "kind": "retrograde",
+      "body": "pluto",
+      "start_utc": "2027-05-08T12:56:11.904316Z",
+      "end_utc": "2027-10-18T03:50:11.856218Z",
+      "phases": [
+        {
+          "sign_index": 10,
+          "start_utc": "2027-05-08T12:56:11.904316Z",
+          "end_utc": "2027-10-18T03:50:11.856218Z"
+        }
+      ]
+    }
+  ],
+  "source": [
+    {
+      "year": 2026,
+      "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "events_sha256": "793669274e8664dc20c1a4010fb00a66e34b0c47eeffc7a1dde945c87f6b06f8",
+      "positions_sha256": "003b2adcb9f1cb808b299732017fc4e4583011f6ddceeb3c63e22d90aaa3abd7"
+    },
+    {
+      "year": 2027,
+      "kernel_sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+      "events_sha256": "9d0e0c823cd627256ec0c7d71bd118696ca722d2771af110d8e9ab8a11238a76",
+      "positions_sha256": "9739eeff5f6643f9d4becb8ad8e22843ff338e3f81d08056544e1217e2c613b9"
+    }
+  ]
+}

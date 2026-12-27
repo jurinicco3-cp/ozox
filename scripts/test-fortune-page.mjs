@@ -107,6 +107,7 @@ for(const slug of slugs){
   assertFooter(html);
   assert.ok(!html.includes('href="#sign-list"'),"Unneeded top navigation link");
   assert.ok(html.includes('id="sign-list"'),"Missing bottom zodiac list");
+  assert.ok(html.indexOf('id="timeSchedule"')<html.indexOf('id="midtermSchedule"')&&html.indexOf('id="midtermSchedule"')<html.indexOf('id="sign-list"'),"Medium-term section must follow daily timeline");
   await assertPagePaths(html,slug+".html");
 }
 for(const filename of ["privacy.html"]){
@@ -141,7 +142,7 @@ class Element{
   click(){if(!this.disabled)this.events.click?.();}
   querySelectorAll(tag){return this.children.flatMap(x=>[...(x.tag===tag?[x]:[]),...x.querySelectorAll(tag)]);}
 }
-const ids=["currentTimeFortune","timeSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory","workCategory","moneyCategory","moneyNote"];
+const ids=["currentTimeFortune","timeSchedule","midtermSchedule","viewDate","prevDay","nextDay","returnToday","openAll","closeAll","currentIntro","currentSection","currentRange","planetArt","overallCategory","loveCategory","workCategory","moneyCategory","moneyNote"];
 const els=Object.fromEntries(ids.map(id=>[id,new Element("div")]));
 const links=slugs.map(slug=>({href:"https://test.invalid/oz/"+slug+".html"}));
 globalThis.document={body:{dataset:{sign:"aries"}},getElementById:id=>els[id],createElement:tag=>new Element(tag),querySelectorAll:()=>links,addEventListener(){}};
@@ -165,6 +166,8 @@ async function waitFor(date){
   throw Error("Date not loaded: "+date+" "+els.timeSchedule.textContent);
 }
 await waitFor("2026-12-19");
+for(let i=0;i<100&&!els.midtermSchedule.querySelectorAll("details").length;i++)await new Promise(resolve=>realTimeout(resolve,20));
+const midtermInitial=els.midtermSchedule.querySelectorAll("details");assert.ok(midtermInitial.length>0);midtermInitial[0].open=true;
 assert.equal(els.currentSection.hidden,false);
 const card=els.currentTimeFortune.children[0];
 const matching=periods().map(p=>p.children[1]).find(c=>c.dataset.startTime===card.dataset.startTime);
@@ -206,6 +209,7 @@ assert.ok(periods().every(p=>!p.open));
 els.openAll.click();assert.ok(periods().every(p=>p.open));
 els.closeAll.click();assert.ok(periods().every(p=>!p.open));
 els.prevDay.click();await waitFor("2026-12-18");assert.equal(els.currentSection.hidden,true);assert.equal(els.currentIntro.hidden,true);
+assert.equal(els.midtermSchedule.querySelectorAll("details")[0],midtermInitial[0]);assert.equal(midtermInitial[0].open,true);
 assert.ok(links.every((l,i)=>new URL(l.href).searchParams.get("category")==="love"&&new URL(l.href).searchParams.get("date")==="2026-12-18"&&new URL(l.href).pathname==="/oz/"+slugs[i]+".html"));
 els.overallCategory.click();assert.equal(els.currentSection.hidden,true);
 els.workCategory.click();assert.equal(els.currentSection.hidden,true);
@@ -224,6 +228,8 @@ currentTime=+new realDate("2026-12-19T23:59:00+09:00");await tick();
 assert.notEqual(els.currentTimeFortune.children[0].dataset.startTime,card.dataset.startTime);
 currentTime=+new realDate("2026-12-20T00:01:00+09:00");await tick();await waitFor("2026-12-20");
 assert.equal(els.currentSection.hidden,false);
+assert.notEqual(els.midtermSchedule.querySelectorAll("details")[0],midtermInitial[0]);
+assert.match(els.midtermSchedule.textContent,/2026年11月20日〜2027年2月20日/);
 // The new reviewed surrounding VOC applications make the exact solar
 // ingress an independent short period instead of a redundant note.
 currentTime=+new realDate("2026-12-22T05:49:00+09:00");await tick();await waitFor("2026-12-22");

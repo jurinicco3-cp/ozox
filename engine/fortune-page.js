@@ -1,6 +1,7 @@
 import {loadConfigs} from "./config-loader.js";
 import {buildJsonSchedule} from "./json-schedule-engine.js";
 import {presentationFortunes} from "./timetable-fortune.js";
+import {createMidtermController} from "./midterm-view.js";
 
 const signs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
 const planetNames=["sun","moon","mercury","venus","mars","jupiter","saturn","uranus","neptune","pluto"];
@@ -104,6 +105,7 @@ export function startFortunePage(){
   const ephemeris=globalThis.EphemerisStore.create(new URL("data/ephemeris/",root).href);
   const byId=id=>document.getElementById(id);
   const current=byId("currentTimeFortune"),timetable=byId("timeSchedule"),date=byId("viewDate");
+  const refreshMidterm=createMidtermController(byId("midtermSchedule"),chosen,root);
   const previous=byId("prevDay"),next=byId("nextDay"),returnToday=byId("returnToday");
   const openAll=byId("openAll"),closeAll=byId("closeAll");
   const overallCategory=byId("overallCategory"),loveCategory=byId("loveCategory"),workCategory=byId("workCategory"),moneyCategory=byId("moneyCategory"),moneyNote=byId("moneyNote");
@@ -174,6 +176,9 @@ export function startFortunePage(){
   }
   async function refresh(force=false){
     const now=new Date(),day=syncDate(now);
+    // The medium-term view always represents today, independent of the
+    // selected date/category, and never blocks the primary timetable.
+    refreshMidterm(now);
     if(!force&&dayKey===day.key&&(schedule||pending||error)){
       if(schedule)updateCurrent(now,day.isToday);
       return;
