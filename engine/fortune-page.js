@@ -177,8 +177,8 @@ export function startFortunePage(){
   async function refresh(force=false){
     const now=new Date(),day=syncDate(now);
     // The medium-term view always represents today, independent of the
-    // selected date/category, and never blocks the primary timetable.
-    refreshMidterm(now);
+    // selected date, and shares the fortune category without blocking the timetable.
+    refreshMidterm(now,category);
     if(!force&&dayKey===day.key&&(schedule||pending||error)){
       if(schedule)updateCurrent(now,day.isToday);
       return;
@@ -216,6 +216,7 @@ export function startFortunePage(){
     if(nextCategory===category)return;
     category=nextCategory;
     const now=new Date(),day=syncDate(now);
+    refreshMidterm(now,category);
     if(schedule&&day.key===dayKey)render(now,day.isToday);
     else refresh();
   }

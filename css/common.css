@@ -189,47 +189,20 @@ h1, h2, h3, h4 { color: var(--ink-strong); line-height: 1.55; }
 .impact-review { background:#e9e0ef; color:#59436b; }
 .short-context { margin:8px 0 16px; }
 
-/* Medium-term timeline: an independent, compact view of today ± months. */
+/* Compact medium-term direction: same serif, gold border and navy ink as the timetable. */
 .midterm { margin-top:30px; }
-.midterm-heading { margin-bottom:5px; }
-.midterm-range { text-align:center; font-size:13px; margin:0 0 8px; }
-.midterm-axis { position:relative; margin:4px 11px 6px; height:32px; font:12px/1.2 Georgia,var(--serif); font-variant-numeric:tabular-nums; color:var(--ink-strong); }
-.midterm-axis-first,.midterm-axis-today,.midterm-axis-next,.midterm-axis-last { position:absolute; bottom:17px; white-space:nowrap; }
-.midterm-axis-first { left:0; }
-.midterm-axis-today { left:var(--today); transform:translateX(-50%); font-weight:600; }
-.midterm-axis-next { left:var(--next); transform:translateX(-50%); }
-.midterm-axis-last { right:0; }
-.midterm-axis-rule { position:absolute; bottom:1px; left:0; right:0; height:1px; background:var(--gold-line); }
-.midterm-axis-pointer,.midterm-marker { position:absolute; left:var(--today); width:11px; background:var(--ink-strong); clip-path:polygon(50% 100%,0 0,50% 23%,100% 0); transform:translateX(-50%); pointer-events:none; }
-.midterm-axis-pointer { bottom:2px; height:13px; }
-.midterm-entry { border:1px solid var(--gold-line); border-radius:5px; margin-bottom:6px; }
-.midterm-entry summary { display:grid; grid-template-columns:minmax(0,1fr) auto 13px; align-items:center; column-gap:7px; row-gap:8px; list-style:none; cursor:pointer; padding:7px 10px 9px; color:var(--ink-strong); line-height:1.4; }
-.midterm-entry summary::-webkit-details-marker { display:none; }
-.midterm-entry summary::after { content:""; grid-column:3; grid-row:1; width:9px; height:9px; border-right:1.7px solid currentColor; border-bottom:1.7px solid currentColor; transform:rotate(45deg); justify-self:center; margin-bottom:4px; }
-.midterm-entry[open] summary::after { transform:rotate(225deg); margin-top:4px; margin-bottom:0; }
-.midterm-name { grid-column:1; grid-row:1; font-size:14px; font-weight:600; overflow-wrap:anywhere; }
-.midterm-dates { grid-column:2; grid-row:1; font-size:11px; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink); }
-.midterm-track { grid-row:2; grid-column:1/-1; position:relative; height:12px; background:var(--gold-soft); border-radius:100px; }
-.midterm-bar { position:absolute; inset-block:0; left:var(--start); width:calc(var(--end) - var(--start)); background:var(--gold); border-radius:100px; }
-.midterm-continues-before::before,.midterm-continues-after::after { position:absolute; top:50%; transform:translateY(-50%); font:14px/10px var(--sans); color:var(--paper-light); }
-.midterm-continues-before::before { content:"‹"; left:3px; }
-.midterm-continues-after::after { content:"›"; right:3px; }
-.midterm-gridline { position:absolute; left:var(--next); inset-block:0; width:1px; background:#153b6520; }
-.midterm-marker { height:15px; top:-5px; z-index:1; }
-.midterm-detail { border-top:1px solid #dec9a0; padding:9px 10px 11px; font-size:14px; line-height:1.65; }
-.midterm-full-dates { font-size:12px; margin-bottom:8px; }
-.midterm-label { font-size:14px; margin:0 0 4px; }
-.midterm-label:not(:first-child) { margin-top:8px; }
-.midterm-copy { margin:0 0 8px; }
-.midterm-copy:last-child { margin-bottom:0; }
-.midterm-phase { font-size:12px; font-weight:600; margin:5px 0 3px; }
-.midterm-note { font-size:12px; text-align:center; margin:7px 0; line-height:1.6; }
-@media (max-width:360px) {
-  .midterm-range { font-size:12px; }
-  .midterm-entry summary { padding-inline:8px; column-gap:5px; }
-  .midterm-axis { margin-inline:9px; }
-  .midterm-name { font-size:13px; }
-}
+.midterm-heading { margin-bottom:13px; }
+.midterm-card { border:1px solid var(--gold-line); border-radius:5px; padding:17px 16px 18px; }
+.midterm-category { font-size:13px; font-weight:600; text-align:center; }
+.midterm-theme { font-size:clamp(17px,4.5vw,21px); text-align:center; margin:5px 0 12px; }
+.midterm-summary { line-height:1.85; font-size:15px; overflow-wrap:anywhere; }
+.midterm-upcoming { border-left:2px solid var(--gold-line); padding-left:10px; margin-top:12px; font-size:14px; line-height:1.7; }
+.midterm-upcoming-title { display:block; color:var(--ink-strong); }
+.midterm-label { font-size:15px; margin:16px 0 8px; padding-top:12px; border-top:1px solid #dec9a0; }
+.midterm-stars { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+.midterm-name { display:block; color:var(--ink-strong); font-size:14px; font-weight:600; }
+.midterm-copy { font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
+@media(max-width:360px){ .midterm-card { padding:13px 11px 14px; } }
 
 .sign-footer { margin-top:33px; scroll-margin-top:28px; }
 .sign-footer .zodiac-list { gap:10px; }

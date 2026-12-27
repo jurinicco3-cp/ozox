@@ -145,7 +145,7 @@ for(const [i,[slug,symbol,name]] of signs.entries()){
     </section>
     <section class="midterm" aria-labelledby="midtermTitle">
       <div class="timeline-divider" aria-hidden="true">${art(23)}</div>
-      <div class="timeline-heading midterm-heading"><h2 id="midtermTitle">大きな星の流れ</h2></div>
+      <div class="timeline-heading midterm-heading"><h2 id="midtermTitle">今のあなたの星の流れ</h2></div>
       <div id="midtermSchedule" aria-live="polite"><p class="status">星の流れを読み込んでいます…</p></div>
     </section>
     <section id="sign-list" class="sign-footer" aria-labelledby="signListTitle">
