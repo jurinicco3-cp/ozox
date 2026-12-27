@@ -1,3 +1,4 @@
+import {hasLeadingSaturnNeptune,supportingText} from "./midterm-synthesis.js";
 // Love & relationships: keep the life area, planet and retrograde direction
 // separate. Interpretations apply to both romantic and other relationships.
 const houses=[1,3,4,5,7,8,11,12];
@@ -58,12 +59,12 @@ const backwardsSentences={
 export function loveDirection(current){
   const match=examples.get(signature(current));
   if(match)return {...match,reviewedDraft:true};
-  const lead=current[0],same=current.filter(p=>p.house===lead.house),other=[...new Map(current.filter(p=>p.house!==lead.house).map(p=>[p.house,p])).values()];
-  const joint=same.some(p=>p.body==="saturn"&&!p.retro)&&same.some(p=>p.body==="neptune"&&!p.retro);
+  const lead=current[0];
+  const joint=hasLeadingSaturnNeptune(current);
   const heading=joint?({4:"安心できる関係を少しずつ形にする時期",5:"自分が望む恋愛を少しずつ形にする時期",7:"理想の関係を現実にしていく時期",8:"安心して気持ちを分かち合える関係を築く時期",11:"理想のつながりを着実に育てる時期"}[lead.house]??loveHeadline(lead)):loveHeadline(lead);
   let text=lead.theme[3]+"ことがテーマとなる時期です。";
   text+=joint?"自分が思い描く関係に近づけるよう、お互いができることや望むことを確かめてみましょう。":(lead.retro?backwardsSentences:normalSentences)[lead.body];
-  if(other.length)text+="また、"+other.map(p=>p.theme[4]).join("ことや、")+"ことも、今後の関係を育てる上で役立ちそうです。";
-  else text+=lead.theme[4]+"ことから始めてみましょう。";
+  const support=supportingText(current,loveHeadline,joint);
+  text+=support||lead.theme[4]+"ことを意識してみましょう。";
   return {heading,text,reviewedDraft:false};
 }

@@ -1,3 +1,4 @@
+import {hasLeadingSaturnNeptune,supportingText} from "./midterm-synthesis.js";
 // Medium-term overall fortune: the house supplies the life area; the planet
 // and its direction supply the actual tendency. Titles are not house-only.
 import {describeMidterm} from "./midterm-text.js";
@@ -48,9 +49,9 @@ export function overallDirection(current,readerSign){
   if(!current.length)throw Error("総合運の星の選定が空です");
   const exact=reviewed.get(signature(current));
   if(exact)return {...exact,reviewedDraft:true};
-  const lead=current[0],partners=current.filter(p=>p.house===lead.house);
+  const lead=current[0];
   let heading=overallHeadline(lead);
-  const saturnNeptune=partners.some(p=>p.body==="saturn"&&!p.retro)&&partners.some(p=>p.body==="neptune"&&!p.retro);
+  const saturnNeptune=hasLeadingSaturnNeptune(current);
   if(saturnNeptune){
     const joint={1:"自分の理想を現実にしていく時期",2:"自分にとって大切な価値を着実に育てる時期",4:"理想の暮らしを形にしていく時期",7:"理想の人間関係を形にしていく時期",10:"社会での理想を現実にしていく時期"};
     heading=joint[lead.house]??heading;
@@ -59,12 +60,6 @@ export function overallDirection(current,readerSign){
   let text=primary[0]+"。";
   if(saturnNeptune)text+="思い描いてきた理想を、実際に取り組める形にしていきましょう。";
   else if(primary[1])text+=primary[1]+"。";
-  const supports=[...new Map(current.filter(p=>p.house!==lead.house).map(p=>[p.house,p])).values()];
-  // Connect supporting house themes to concrete actions rather than listing
-  // one paragraph per planet. Each retained theme remains grounded in evidence.
-  if(supports.length){
-    const actions=supports.map(p=>p.theme[4]);
-    text+=actions.length===1?"また、"+actions[0]+"ことも、これからの方向を考えるヒントになりそうです。":"そのために、"+actions.join("ことや、")+"ことも大切にしてみましょう。";
-  }
+  text+=supportingText(current,overallHeadline,saturnNeptune);
   return {heading,text,reviewedDraft:false};
 }

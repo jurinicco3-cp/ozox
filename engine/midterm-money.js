@@ -1,3 +1,4 @@
+import {hasLeadingSaturnNeptune,supportingText} from "./midterm-synthesis.js";
 // Money themes are symbolic directions for managing existing resources and
 // developing skills. They are never return forecasts or investment signals.
 const houses=[2,5,6,8,10];
@@ -56,13 +57,13 @@ const backwardsSentences={
 };
 export function moneyDirection(current){
   const match=examples.get(signature(current));if(match)return {...match,reviewedDraft:true};
-  const lead=current[0],same=current.filter(p=>p.house===lead.house),others=[...new Map(current.filter(p=>p.house!==lead.house).map(p=>[p.house,p])).values()];
-  const joint=same.some(p=>p.body==="saturn"&&!p.retro)&&same.some(p=>p.body==="neptune"&&!p.retro);
+  const lead=current[0];
+  const joint=hasLeadingSaturnNeptune(current);
   const heading=joint?({2:"自分にとって大切な価値を着実に育てる時期",8:"共有するお金を納得できる形に整える時期",10:"理想の働き方と収入の土台を育てる時期"}[lead.house]??moneyHeadline(lead)):moneyHeadline(lead);
   let text=lead.theme[3]+"ことがテーマとなる時期です。";
   text+=joint?"理想を思い描くだけでなく、実際のお金や能力、条件を確かめ、続けられる形にしていきましょう。":(lead.retro?backwardsSentences:normalSentences)[lead.body];
-  if(others.length)text+="また、"+others.map(p=>p.theme[4]).join("ことや、")+"ことにも目を向けてみましょう。";
-  else text+=lead.theme[4]+"ことから始めてみましょう。";
+  const support=supportingText(current,moneyHeadline,joint);
+  text+=support||lead.theme[4]+"ことを意識してみましょう。";
   return {heading,text,reviewedDraft:false};
 }
 export function moneyStarExplanation(p){

@@ -1,3 +1,4 @@
+import {hasLeadingSaturnNeptune,supportingText} from "./midterm-synthesis.js";
 // Work/career: the house indicates the area of work; planet and motion
 // indicate the kind of tendency. No promised promotion, success, or income.
 const houses=[1,2,3,5,6,7,8,9,10,11];
@@ -56,13 +57,13 @@ const backwardsSentences={
 };
 export function workDirection(current){
   const match=examples.get(signature(current));if(match)return {...match,reviewedDraft:true};
-  const lead=current[0],same=current.filter(p=>p.house===lead.house),others=[...new Map(current.filter(p=>p.house!==lead.house).map(p=>[p.house,p])).values()];
-  const joint=same.some(p=>p.body==="saturn"&&!p.retro)&&same.some(p=>p.body==="neptune"&&!p.retro);
+  const lead=current[0];
+  const joint=hasLeadingSaturnNeptune(current);
   const heading=joint?({1:"理想の働き方を着実に形にする時期",6:"理想の仕事の進め方を形にする時期",10:"仕事で実現したい理想を現実の目標にする時期",11:"仲間と共有する目標を具体的に形にする時期"}[lead.house]??workHeadline(lead)):workHeadline(lead);
   let text=lead.theme[3]+"ことがテーマとなる時期です。";
   text+=joint?"思い描いている仕事や働き方に近づけるよう、実際に続けられる方法や条件を確かめてみましょう。":(lead.retro?backwardsSentences:normalSentences)[lead.body];
-  if(others.length)text+="また、"+others.map(p=>p.theme[4]).join("ことや、")+"ことも、これからの仕事につながりそうです。";
-  else text+=lead.theme[4]+"ことから始めてみましょう。";
+  const support=supportingText(current,workHeadline,joint);
+  text+=support||lead.theme[4]+"ことを意識してみましょう。";
   return {heading,text,reviewedDraft:false};
 }
 export function workStarExplanation(p){

@@ -8,6 +8,7 @@ import {overallHeadline} from "../engine/midterm-overall.js";
 import {loveHeadline} from "../engine/midterm-love.js";
 import {moneyHeadline} from "../engine/midterm-money.js";
 import {workHeadline} from "../engine/midterm-work.js";
+import {hasLeadingSaturnNeptune,supportingClauses,supportingText} from "../engine/midterm-synthesis.js";
 import "../engine/ephemeris-store.js";
 process.env.TZ="Asia/Tokyo";
 const root=new URL("../",import.meta.url),base=new URL("data/ephemeris/",root);
@@ -116,6 +117,35 @@ assert.deepEqual(todayAries.love.stars.map(p=>p.body),["jupiter","pluto"]);
 assert.deepEqual(todayAries.money.stars.map(p=>p.body),["mars","jupiter"]);
 assert.deepEqual(todayAries.work.stars.map(p=>p.body),["mars","uranus","saturn"]);
 // The planet and its direction, not the house alone, determine the heading.
+// Actual combinations with an unchanged main planet but a changed supporting motion.
+const samples=[
+  [5,"overall","2027-02-22","2027-04-02","mars",/心に残る思いへの向き合い方を見直す/,/心に残ることに向き合う/],
+  [8,"love","2026-09-12","2026-08-12","uranus",/変化してきた関係を見つめ直す/,/お互いに合う新しい関係を探す/]
+];
+for(const [sign,c,dateR,dateD,body,rxText,directText] of samples){
+  const r=buildMidtermSummary(data,sign,c,new Date(dateR+"T09:00:00+09:00"));
+  const d=buildMidtermSummary(data,sign,c,new Date(dateD+"T09:00:00+09:00"));
+  assert.equal(r.heading,d.heading);
+  assert.ok(r.stars.find(p=>p.body===body).title.includes("逆行"));
+  assert.ok(!d.stars.find(p=>p.body===body).title.includes("逆行"));
+  assert.match(r.text,rxText);assert.match(d.text,directText);assert.notEqual(r.text,d.text);
+}
+const planet=(body,house,retro=false)=>({body,house,retro,theme:[3,"仕事や生活"]});
+const lead=planet("uranus",10);
+for(const sr of [false,true])for(const nr of [false,true]){
+  const sat=planet("saturn",8,sr),nep=planet("neptune",8,nr),mars=planet("mars",12,true),current=[lead,sat,nep,mars];
+  assert.equal(hasLeadingSaturnNeptune(current),false);
+  const clauses=supportingClauses(current,overallHeadline);
+  assert.deepEqual(clauses.flatMap(p=>p.sources),[sat,nep,mars]);
+  assert.equal(clauses.length,2);
+  assert.ok(supportingText(current,overallHeadline).includes(clauses[0].phrase));
+}
+const jointLead=[planet("saturn",1),planet("neptune",1),planet("mars",6)];
+assert.equal(hasLeadingSaturnNeptune(jointLead),true);
+assert.deepEqual(supportingClauses(jointLead,overallHeadline,true).flatMap(p=>p.sources),[jointLead[2]]);
+const nonJoint=[planet("mars",1),planet("saturn",1),planet("neptune",1)];
+assert.equal(hasLeadingSaturnNeptune(nonJoint),false);
+assert.equal(supportingClauses(nonJoint,overallHeadline).flatMap(p=>p.sources).length,2);
 const currentWork=Array.from({length:12},(_,i)=>buildMidtermSummary(data,i,"work",sample));
 assert.equal(new Set(currentWork.map(v=>v.heading)).size,12);
 assert.equal(currentWork[0].heading,"目指す働き方に向けて仕事を整える時期");
