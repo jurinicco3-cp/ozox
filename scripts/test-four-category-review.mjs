@@ -160,7 +160,11 @@ console.log("PASS semantic plans:",JSON.stringify({semanticChecks,semanticStats,
 process.env.TZ="Asia/Tokyo";
 globalThis.location={href:"https://test.invalid/oz/index.html"};
 globalThis.fetch=async p=>new Response(await fs.readFile(p));
-const configs=await loadConfigs("./config/"),index=createInterpretationIndex(configs);
+const configs=await loadConfigs("./config/");
+// This historical regression asserts the exact pre-2027 editorial rules.
+// The current reviewed dictionary is exhaustively tested in test-reviewed-release.mjs.
+for(const key of ["reviewedOverall","reviewedLove","reviewedMoney","reviewedWork"])delete configs[key];
+const index=createInterpretationIndex(configs);
 const categories=["overall","love","work","money"],fields={overall:"timetable",love:"loveTimetable",work:"workTimetable",money:"moneyTimetable"};
 const store=EphemerisStore.create("./data/ephemeris/",async u=>new Response(await fs.readFile("."+u.pathname.replace(/^\/oz/,""))));
 const words=/起きている時間なら|のもおすすめです。|必ず成功|絶対にうまく/;

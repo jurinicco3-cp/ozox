@@ -438,6 +438,32 @@ export function renderSemanticAdvice(fortune,plan,index){
       break;
     }
   }
+  // Keep all explicitly reviewed combinations and required context intact.
+  // Only a truly single source receives the new text and reviewed tags.
+  const reviewedSingle=!integrated&&visible.length===1?
+    index.reviewedSingles?.get(primary.interpretationId)?.[plan.category]?.[variant]:null;
+  if(milestoneCandidate){
+    // Its existing exact-pair review is still valid; compare adjacent
+    // periods against the new single-source text, not the retired version.
+    const b=milestoneCandidate.base;
+    const base=visible.find(s=>s.id===b.source_id);
+    const r=index.reviewedSingles?.get(base.interpretationId)?.[plan.category]?.[variant];
+    if(r)Object.assign(b,{guidance:r[0],hint:r[1],caution_hint:r[2],hint_label:positive,actions:r[3].map(e=>e[0])});
+  }
+  if(reviewedSingle){
+    const [guidance,hint,cautionHint,evidence]=reviewedSingle;
+    const revisedActions=evidence.map(([id,field,cue])=>({
+      ...makeAction(id,[primary],index,plan.category),reviewedEvidence:{field:field===1?"hint":"caution_hint",cue}
+    }));
+    const labels=(app.impact_labels??[]).filter(id=>id!=="chance"||revisedActions.length);
+    trace.rendered_tendency=[{source_ids:[primary.id],text:guidance,kind:"reviewed_single",variant}];
+    trace.hint=[{source_id:primary.id,facet_ids:[primary.profile.facets.application.id],application:{
+      kind:"reviewed_single",source:primary.profile.facets.application.id,variant}}];
+    trace.caution={source_ids:[primary.id],condition_ids:plan.required_conditions,rule_id:null,text:cautionHint};
+    return {anchorId:plan.primary_id,ruleId:"semantic:single",influenceIds:[primary.id],stars:[primary.candidate.title],
+      meaning,guidance,hint,hint_label:positive,caution_hint:cautionHint,actions:revisedActions,semanticTrace:trace,
+      ...(labels.length?{impact_labels:labels}:{})};
+  }
   // Independent context can change the meaning: only a reviewed full
   // application may label it. Do not inherit labels from omitted sources.
   const impactLabels=(reviewedApp??(!context.length?app:null))?.impact_labels??[];

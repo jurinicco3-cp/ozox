@@ -1,3 +1,4 @@
+import {compileReviewedSingles} from "./reviewed-single.js";
 import {compileSemanticProse} from "./semantic-prose.js";
 import {compileSemanticIntegration} from "./semantic-integration-data.js";
 import {compileSemanticProfiles} from "./semantic-data.js";
@@ -124,10 +125,11 @@ export function createInterpretationIndex(configs) {
   }
   const semantic=compileSemanticProfiles(configs,{actions:actionMap,states:stateMap,aspects:aspectMap,planets,signs,aspectRules:aspects},blockedActionIds);
   const semanticIntegration=compileSemanticIntegration(configs.semanticIntegration,semantic.profiles,semantic.concepts,configs.fortuneCategories.categories);
+  const reviewedSingles=compileReviewedSingles(configs,semantic.profiles,actionMap,blockedActionIds,quietActionIds);
   const semanticProse=compileSemanticProse(configs.semanticProse,semantic.profiles,semanticIntegration,actionMap,blockedActionIds,quietActionIds,planets);
   return {
     actions: actionMap, states: stateMap, aspects: aspectMap, planets, signs, aspectRules: aspects,
-    semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts, semanticIntegration, semanticProse,
+    semanticProfiles:semantic.profiles, semanticConcepts:semantic.concepts, semanticIntegration, semanticProse, reviewedSingles,
     integration: integration.rules,
     aspectId(bodies, aspectType) {
       const pair = pairMap.get([...bodies].sort().join("_"));

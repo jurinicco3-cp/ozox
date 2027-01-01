@@ -21,7 +21,11 @@ const CONFIG_PATHS = {
   moneyInterpretations: "money-interpretations.json",
   semanticAnnotations: "semantic-annotations.json",
   semanticIntegration: "semantic-integration.json",
-  semanticProse: "semantic-prose.json"
+  semanticProse: "semantic-prose.json",
+  reviewedOverall: "reviewed-single-overall.json",
+  reviewedLove: "reviewed-single-love.json",
+  reviewedMoney: "reviewed-single-money.json",
+  reviewedWork: "reviewed-single-work.json"
 };
 
 /**
