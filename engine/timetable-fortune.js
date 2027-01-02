@@ -258,7 +258,7 @@ export function selectCurrentFortune(schedule,signIndex,now=new Date()){
 // selected important event. Raw fortunes and timestamps remain available.
 export const minimumAdviceMinutes=10;
 const signature=f=>JSON.stringify([f.periodAdvice.stars,f.periodAdvice.meaning,f.periodAdvice.guidance,
-  f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.caution_hint??null,f.periodAdvice.actions.map(a=>[a.id,a.label])]);
+  f.periodAdvice.hint_label,f.periodAdvice.hint,f.periodAdvice.caution_hint??null,f.periodAdvice.companion_hint??null,f.periodAdvice.actions.map(a=>[a.id,a.label])]);
 const periodDuration=f=>(ms(f.endTime)-ms(f.startTime))/60000;
 const visibleBoundary=(f,category)=>f.allInfluences.some(c=>requiredBoundary(c)&&(category==="overall"||f.periodAdvice.influenceIds.includes(c.id)));
 function supportsNeighbour(short,neighbour,edge){

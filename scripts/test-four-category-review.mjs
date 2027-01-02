@@ -161,6 +161,9 @@ process.env.TZ="Asia/Tokyo";
 globalThis.location={href:"https://test.invalid/oz/index.html"};
 globalThis.fetch=async p=>new Response(await fs.readFile(p));
 const configs=await loadConfigs("./config/");
+// This regression retains the exact previously published compound prose.
+// The live compound dictionary is separately validated by test-reviewed-combined.mjs.
+configs.semanticProse=JSON.parse(await fs.readFile("docs/semantic-prose-pre-compound-review.json","utf8"));
 // This historical regression asserts the exact pre-2027 editorial rules.
 // The current reviewed dictionary is exhaustively tested in test-reviewed-release.mjs.
 for(const key of ["reviewedOverall","reviewedLove","reviewedMoney","reviewedWork"])delete configs[key];

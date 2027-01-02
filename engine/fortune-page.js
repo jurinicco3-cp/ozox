@@ -59,6 +59,7 @@ export function renderFortune(fortune,dayEnd){
   }
   section.append(node("h4","fortune-label","運勢と過ごし方"),node("p","fortune-guidance",advice.guidance),
     node("h4","fortune-label",advice.hint_label),node("p","fortune-hint",advice.hint));
+  if(advice.companion_hint)section.append(node("h4","fortune-label","星と上手に付き合うヒント"),node("p","fortune-hint",advice.companion_hint));
   if(advice.caution_hint)section.append(node("h4","fortune-label","星と上手に付き合うヒント"),node("p","fortune-hint",advice.caution_hint));
   if(advice.actions.length){
     section.append(node("h4","fortune-label",brief?"参考になる行動":"おすすめの行動"));

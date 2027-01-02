@@ -73,7 +73,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
   // The canonical user-facing symbol is defined once in planets.json.
   const symbolText=Object.fromEntries([...planets].map(([id,p])=>[id,p.display_symbol+"を象徴する"+p.name]));
 
-  const checkApplication=(a,category,label,allowReviewedVariants=false,cautionPolicy="none",allowImpactLabels=false)=>{
+  const checkApplication=(a,category,label,allowReviewedVariants=false,cautionPolicy="none",allowImpactLabels=false,allowCompanion=false,allowEvidence=false)=>{
     for(const key of ["guidance","focus"])if(a?.[key]!==undefined&&(!text(a[key])||forbidden.test(a[key])))fail(label+" "+key);
     // A reviewed lifestyle-specific bundle contains a purpose and guidance
     // alongside the hint and actions in BOTH variants. Unreviewed records
@@ -84,6 +84,9 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     if(variants.some(v=>v?.caution!==undefined)||cautionPolicy==="required"){
       if(cautionPolicy==="none"||variants.some(v=>!text(v?.caution)||forbidden.test(v.caution)||v.caution===v.hint)||
         a.day.caution!==a.quiet.caution)fail(label+" 独立した注意");
+    }
+    if(variants.some(v=>v?.companion!==undefined)){
+      if(!allowCompanion||cautionPolicy!=="none"||variants.some(v=>!text(v?.companion)||forbidden.test(v.companion)||v.companion===v.hint))fail(label+" 補足ヒント");
     }
     const reviewed=variants.some(p=>p?.purpose!==undefined||p?.guidance!==undefined);
     if(reviewed&&(!allowReviewedVariants||config.schema_version!==2||variants.some(p=>
@@ -98,8 +101,10 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
         p.impact_labels.some(id=>!impactLabelIds.has(id))||
         (p.impact_labels.includes("caution")&&!text(p.caution))||
         (p.impact_labels.includes("chance")&&!p.actions.length)))fail(label+" "+key+" 影響ラベル");
+      const evidence=p.action_evidence??[];
+      if(!Array.isArray(evidence)||(!allowEvidence&&p.action_evidence!==undefined)||uniq(evidence.map(e=>e?.[0])).length!==evidence.length||evidence.some(e=>!Array.isArray(e)||e.length!==3||!p.actions.includes(e[0])||!["hint","caution","companion"].includes(e[1])||!text(e[2])||!p[e[1]]?.includes(e[2])))fail(label+" 行動の根拠");
       for(const id of p.actions)if(!actions.get(id)?.categories.includes(category)||blocked.has(id)||
-        (key==="quiet"&&!semanticQuietAllowed(id,category,quietIds))||!semanticHintSupportsAction(p.hint,id))fail(label+" "+key+" 行動 "+id+" / "+p.hint);
+        (key==="quiet"&&!semanticQuietAllowed(id,category,quietIds))||(!semanticHintSupportsAction(p.hint,id)&&!evidence.some(e=>e[0]===id)))fail(label+" "+key+" 行動 "+id+" / "+p.hint);
     }
   };
   const integrations=new Map();
@@ -130,7 +135,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
       fail(rule.id+" 注意点の表示方針");
     const cautionPolicy=vocRule||p.caution_policy==="split"?"required":"none";
     for(const category of rule.categories){
-      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust",cautionPolicy,true);
+      checkApplication(p.applications[category],category,rule.id+":"+category,rule.mode!=="adjust",cautionPolicy,true,true,true);
       if(category!=="overall"&&!text(p.applications[category].guidance))fail(rule.id+" カテゴリー別傾向 "+category);
     }
     integrations.set(rule.id,p);
@@ -182,6 +187,13 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     for(const [category,a] of Object.entries(r.applications))if(!categories.includes(category)||
       !text(a.base_hint)||!text(a.event_hint)||forbidden.test(a.base_hint+a.event_hint)||
       (base.id==="voc"&&(!text(a.base_caution)||forbidden.test(a.base_caution))))fail("節目補足の応用 "+r.id+":"+category);
+    for(const [category,a] of Object.entries(r.applications)){
+      if(a.reviewed_display!==undefined){
+        const d=a.reviewed_display;
+        if(!text(d?.guidance)||!text(d?.note)||forbidden.test(d.guidance+d.note))fail(r.id+" 節目補足の表示");
+        checkApplication(d,category,r.id+":"+category+":display",false,"required",false,false,true);
+      }
+    }
     milestoneIds.add(r.id);milestones.push(r);
   }
   // A required point event can share practical advice with VOC without
@@ -201,7 +213,7 @@ export function compileSemanticProse(config,profiles,integration,actions,blocked
     }
     for(const [category,a] of Object.entries(r.applications)){
       if(!categories.includes(category)||a.guidance!==undefined||a.focus!==undefined)fail("必須文脈のカテゴリー "+r.id+":"+category);
-      checkApplication(a,category,r.id+":"+category,false,"required",true);
+      checkApplication(a,category,r.id+":"+category,false,"required",true,false,true);
     }
     contextIds.add(r.id);pairs.add(pair);contextOverrides.push(r);
   }
@@ -405,7 +417,12 @@ export function renderSemanticAdvice(fortune,plan,index){
   const hint=reviewedApp?.hint??join([app.hint,...contexts.filter(c=>!separated||!contextIsCaution(c)||c.a.caution)
     .map(({a})=>"また、"+(separated?a.hint:join([a.hint,a.caution])))]);
   const cautionHint=separated?(reviewedApp?.caution??join([app.caution,...contexts.filter(contextIsCaution).map(({a})=>"また、"+(a.caution??a.hint))])):null;
-  const actions=(reviewedApp??app).actions.map(id=>makeAction(id,reviewedApp?visible:active,index,plan.category));
+  const applicationActions=(a,sources)=>a.actions.map(id=>{
+    const action=makeAction(id,sources,index,plan.category),e=a.action_evidence?.find(e=>e[0]===id);
+    return e?{...action,reviewedEvidence:{field:e[1]==="caution"?"caution_hint":e[1]==="companion"?"companion_hint":"hint",cue:e[2]}}:action;
+  });
+  const actions=applicationActions(reviewedApp??app,reviewedApp?visible:active);
+  const companionHint=app.companion??null;
   // The UI may intentionally have zero tags when no supported action fits.
   const trace={mode:plan.mode,rule_id:plan.rule_id,
     explanation:visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.explanation.id]})),
@@ -416,9 +433,10 @@ export function renderSemanticAdvice(fortune,plan,index){
     hint:reviewedContext?visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.application.id],application:{kind:"reviewed_context",review_id:reviewedContext.id}})):[...active.map(s=>({source_id:s.id,facet_ids:integrated?[s.profile.facets.application.id]:app.facet_ids,application:integrated?{kind:"reviewed_integration",rule_id:plan.rule_id}:app.trace})),
       ...contexts.map(({s,a})=>({source_id:s.id,facet_ids:a.facet_ids,application:a.trace}))],
     required_conditions:plan.required_conditions,omitted:plan.omitted,
+    ...(companionHint?{companion:{rule_id:plan.rule_id,text:companionHint}}:{}),
     ...(separated?{caution:{source_ids:uniq(plan.required_conditions.map(c=>c.source_id)),
       condition_ids:plan.required_conditions,rule_id:plan.rule_id,text:cautionHint}}:{})};
-  let milestoneCandidate=null;
+  let milestoneCandidate=null,milestoneDisplay=null;
   if(!reviewedContext&&!integrated&&visible.length===2){
     const individual=new Map([[primary.id,{guidance:primaryGuidance.text,app}],...contexts.map(({s,a})=>[s.id,{
       guidance:contextGuidance.find(x=>x.s.id===s.id).g.text,app:a}])]);
@@ -426,7 +444,17 @@ export function renderSemanticAdvice(fortune,plan,index){
       const reviewed=rule.applications[plan.category],base=visible.find(s=>s.interpretationId===rule.base_id),event=visible.find(s=>s.interpretationId===rule.event_id);
       if(!reviewed||!base||!event||event.attention||event.condition_ids.length)continue;
       const actual=event.candidate.evidence.event,basePart=individual.get(base.id),eventPart=individual.get(event.id);
-      if(!actual?.exactTime||basePart?.app.hint!==reviewed.base_hint||(basePart?.app.caution??null)!==(reviewed.base_caution??null)||eventPart?.app.hint!==reviewed.event_hint)continue;
+      if(!actual?.exactTime)continue;
+      // The revised standalone card is specific to the exact reviewed
+      // overlap. It does not grant permission to merge adjacent periods.
+      if(reviewed.reviewed_display&&compatibleTime(base.candidate,event.candidate)&&
+        Date.parse(fortune.startTime)<=Date.parse(actual.exactTime)&&Date.parse(actual.exactTime)<Date.parse(fortune.endTime)){
+        const d=reviewed.reviewed_display;
+        milestoneDisplay={rule_id:rule.id,guidance:guidance+d.guidance,
+          hint:d[variant].hint+d.note,caution_hint:join([d[variant].caution,basePart.app.caution]),
+          actions:applicationActions(d[variant],visible)};
+      }
+      if(basePart?.app.hint!==reviewed.base_hint||(basePart?.app.caution??null)!==(reviewed.base_caution??null)||eventPart?.app.hint!==reviewed.event_hint)continue;
       const baseMeaning=explanationGroups.find(g=>g.source_ids.length===1&&g.source_ids[0]===base.id)?.text;
       const eventMeaning=explanationGroups.find(g=>g.source_ids.length===1&&g.source_ids[0]===event.id)?.text;
       if(!baseMeaning||!eventMeaning)continue;
@@ -435,6 +463,7 @@ export function renderSemanticAdvice(fortune,plan,index){
         original_hint:eventPart.app.hint,facet_ids:event.facet_ids,
         base:{source_id:base.id,meaning:baseMeaning,guidance:basePart.guidance,hint:basePart.app.hint,
           hint_label:!basePart.app.caution&&(base.attention||base.condition_ids.length)?caution:positive,caution_hint:basePart.app.caution??null,actions:basePart.app.actions}};
+      if(milestoneDisplay)milestoneCandidate.guidance=eventPart.guidance+reviewed.reviewed_display.note;
       break;
     }
   }
@@ -467,10 +496,16 @@ export function renderSemanticAdvice(fortune,plan,index){
   // Independent context can change the meaning: only a reviewed full
   // application may label it. Do not inherit labels from omitted sources.
   const impactLabels=(reviewedApp??(!context.length?app:null))?.impact_labels??[];
+  if(milestoneDisplay){
+    trace.milestone_review_id=milestoneDisplay.rule_id;
+    trace.rendered_tendency.push({source_ids:visible.map(s=>s.id),text:milestoneDisplay.guidance.slice(guidance.length),kind:"reviewed_milestone"});
+    trace.hint=visible.map(s=>({source_id:s.id,facet_ids:[s.profile.facets.application.id],application:{kind:"reviewed_milestone",review_id:milestoneDisplay.rule_id}}));
+    trace.caution={source_ids:uniq(plan.required_conditions.map(c=>c.source_id)),condition_ids:plan.required_conditions,rule_id:null,text:milestoneDisplay.caution_hint};
+  }
   return {anchorId:plan.primary_id,ruleId:integrated?"semantic:"+plan.rule_id:"semantic:single",
-    influenceIds:visible.map(s=>s.id),stars:visible.map(s=>s.candidate.title),meaning,guidance,hint,
-    hint_label:!separated&&profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,
-    ...(separated?{caution_hint:cautionHint}:{}),actions,semanticTrace:trace,
+    influenceIds:visible.map(s=>s.id),stars:visible.map(s=>s.candidate.title),meaning,guidance:milestoneDisplay?.guidance??guidance,hint:milestoneDisplay?.hint??hint,
+    hint_label:!milestoneDisplay&&!companionHint&&!separated&&profiles.some(s=>s.attention||s.condition_ids.length)?caution:positive,
+    ...(separated||milestoneDisplay?{caution_hint:milestoneDisplay?.caution_hint??cautionHint}:{}),...(companionHint?{companion_hint:companionHint}:{}),actions:milestoneDisplay?.actions??actions,semanticTrace:trace,
     ...(impactLabels.length?{impact_labels:[...impactLabels]}:{}),
     ...(milestoneCandidate?{milestoneCandidate}:{})};
 }

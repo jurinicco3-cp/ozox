@@ -106,15 +106,16 @@ jobs:
           mkdir "$test_dir/scripts"
           # The repository is dependency-free; set ESM mode only for the test harness.
           printf '%s\n' '{"type":"module"}' > "$test_dir/package.json"
-          cp scripts/test-{ephemeris-store.cjs,fortune-interpretations.mjs,json-schedule.mjs,fortune-page.mjs,love-fortune.mjs,work-fortune.mjs,money-fortune.mjs,four-category-review.mjs,midterm-flow.mjs,reviewed-release.mjs} "$test_dir/scripts/"
+          cp scripts/test-{ephemeris-store.cjs,fortune-interpretations.mjs,json-schedule.mjs,fortune-page.mjs,love-fortune.mjs,work-fortune.mjs,money-fortune.mjs,four-category-review.mjs,midterm-flow.mjs,reviewed-release.mjs,reviewed-combined.mjs} "$test_dir/scripts/"
           # Review manifest is required by the test harness, not the published site.
           mkdir "$test_dir/docs"
-          cp docs/advice-coherence-day-night-review.md "$test_dir/docs/"
+          cp docs/advice-coherence-day-night-review.md docs/semantic-prose-pre-compound-review.json "$test_dir/docs/"
           cd "$test_dir"
           node scripts/test-ephemeris-store.cjs
           for test in fortune-interpretations json-schedule fortune-page love-fortune work-fortune money-fortune four-category-review midterm-flow reviewed-release; do
             node "scripts/test-$test.mjs"
           done
+          ASTRO_TEST_START=2027-01-01 ASTRO_TEST_END=2027-01-04 node scripts/test-reviewed-combined.mjs docs/semantic-prose-pre-compound-review.json --annual
 
       - name: Save downloadable release preview
         uses: actions/upload-artifact@v4
@@ -148,4 +149,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

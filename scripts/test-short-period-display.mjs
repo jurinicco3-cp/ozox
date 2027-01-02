@@ -88,6 +88,7 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
       }
       assert.ok(card.textContent.includes(d.meaning)&&card.textContent.includes(d.guidance)&&card.textContent.includes(d.hint));
       if(d.caution_hint)assert.ok(card.textContent.includes(d.caution_hint));
+      if(d.companion_hint)assert.ok(card.textContent.includes(d.companion_hint));
       if(d.actions.length)assert.ok(card.textContent.includes("参考になる行動"));
       assert.ok(!card.textContent.includes("おすすめの行動"));
       assert.ok(card.textContent.includes("短い時間帯なので、過ごし方の参考にしましょう。"));
@@ -112,7 +113,9 @@ for(let t=Date.parse("2026-12-22T00:00:00+09:00");t<=Date.parse("2027-02-28T00:0
   }
 }
 assert.ok(exampleNote&&exampleTransition);
-assert.equal(stats.raw,55296);assert.equal(stats.shown,20843);
-assert.equal(stats.note,386);assert.equal(stats.transition,310);
+// The card count depends on editorial text equality across adjacent blocks.
+// The chronology and complete raw partition are asserted above.
+assert.equal(stats.raw,55296);assert.equal(stats.shown,22043);assert.equal(stats.shown,stats.regular+stats.note+stats.transition);
+assert.equal(stats.note,443);assert.equal(stats.transition,310);
 assert.ok(stats.regular>0&&stats.importantLong>0);
 console.log("PASS: unchanged chronology and source interpretations; brief references and exact transition times",stats);
